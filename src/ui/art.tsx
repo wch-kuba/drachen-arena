@@ -400,6 +400,41 @@ export function CaveMouth({ land, locked = false }: { land: string; locked?: boo
   )
 }
 
+/**
+ * The Arena's mouth on the path (Part 18): a dark cave with the Tintenkrake lurking inside, only
+ * its pale spots and cold eyes catching the light. Locked: the same lock as a closed grotto.
+ */
+export function ArenaMouth({ locked = false }: { locked?: boolean }) {
+  const p = pic('boss/krake')
+  return (
+    <span class="land-mouth arena-mouth" data-locked={locked ? '' : undefined} aria-hidden="true">
+      <span class="arena-mouth-dark">{p && <img src={p.src} width={p.w} height={p.h} alt="" draggable={false} />}</span>
+      {locked && (
+        <svg class="land-lock" viewBox="0 0 32 40" stroke="var(--foam)" stroke-width="4" fill="none">
+          <rect x="2" y="16" width="28" height="22" rx="4" fill="var(--rock-3)" />
+          <path d="M8 16v-6a8 8 0 0 1 16 0v6" />
+        </svg>
+      )}
+    </span>
+  )
+}
+
+/** Arena trophy (Part 18): a gold cup with a turquoise gem, drawn like the coins (ink outline, gold faces). */
+export function Trophy({ class: cls }: { class?: string }) {
+  return (
+    <svg class={cls ? `trophy ${cls}` : 'trophy'} viewBox="0 0 40 44" aria-hidden="true">
+      <g stroke="var(--ink)" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M10 6h20v8c0 7-4.5 12-10 12S10 21 10 14z" fill="var(--gold-500)" />
+        <path d="M10 9H5c0 6 2.5 9 6.5 9.5M30 9h5c0 6-2.5 9-6.5 9.5" fill="none" stroke-linecap="round" />
+        <path d="M17 26h6l1 7h-8z" fill="var(--gold-600)" />
+        <rect x="11" y="33" width="18" height="6" rx="2" fill="var(--gold-500)" />
+        <path d="M20 10l4 4-4 5-4-5z" fill="var(--tq-300)" stroke-width="2" />
+      </g>
+      <path d="M14 9c0 5 1 8 3 10" stroke="var(--gold-100)" stroke-width="2" fill="none" stroke-linecap="round" />
+    </svg>
+  )
+}
+
 /* ---------- Icons: one stroke family, 24 grid, round caps ---------- */
 
 const icon = {

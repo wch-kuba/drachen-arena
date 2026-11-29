@@ -1,4 +1,4 @@
-import type { ComponentChildren, JSX } from 'preact'
+import type { ComponentChildren, JSX, RefObject } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { play } from '../engine/sfx.ts'
 import type { Attempt } from '../engine/attempt.ts'
@@ -11,6 +11,7 @@ import { Speak } from '../ui/Speak.tsx'
 import { BigSmall } from './ex/BigSmall.tsx'
 import { LautChoice, ShortLong } from './ex/Choice.tsx'
 import { Pearls } from './ex/Pearls.tsx'
+import { Satzfalle } from './ex/Satzfalle.tsx'
 import { Sentence } from './ex/Sentence.tsx'
 import { Typed } from './ex/Typed.tsx'
 
@@ -42,9 +43,20 @@ function viewFor(item: Item): (p: Play) => JSX.Element {
       return Pearls
     case 'gross':
       return BigSmall
+    case 'satz':
+      return Satzfalle
+    // Arena: Fehlerzauber and Zauberspruch are typed (their spell is drawn in Typed).
     default:
       return Typed
   }
+}
+
+/** What a custom progress bar gets (the Arena's fight strip): its slots must be the children of `track`. */
+export interface BarProps {
+  track: RefObject<HTMLDivElement | null>
+  /** Gems landed in their slots so far. */
+  landed: number
+  total: number
 }
 
 interface Props {
@@ -52,9 +64,13 @@ interface Props {
   onItemDone: (r: Result) => void
   onRoundDone: (r: Round) => void
   onExit: () => void
+  /** Replaces the gem track (Arena, Part 18). The close button stays. */
+  bar?: (p: BarProps) => JSX.Element
+  /** A wrong try (not "almost"): the Arena's monster blocks. */
+  onWrong?: () => void
 }
 
-export function RoundPlayer({ items, onItemDone, onRoundDone, onExit }: Props) {
+export function RoundPlayer({ items, onItemDone, onRoundDone, onExit, bar, onWrong }: Props) {
   const [round, setRound] = useState(() => startRound(items))
   const [flight, setFlight] = useState<string | null>(null)
   const [landed, setLanded] = useState(0)
@@ -114,6 +130,7 @@ export function RoundPlayer({ items, onItemDone, onRoundDone, onExit }: Props) {
   const submit = (given: string) => {
     const res = answer(round, given)
     setRound(res.round)
+    if (res.round.attempt.wrongs > round.attempt.wrongs) onWrong?.()
     if (res.finished) {
       onItemDone(res.finished)
       flyGem()
@@ -125,16 +142,20 @@ export function RoundPlayer({ items, onItemDone, onRoundDone, onExit }: Props) {
   const View = viewFor(item)
 
   return (
-    <div class="ex grotto" data-ex={item.type}>
+    <div class="ex grotto" data-ex={item.type} data-arena={bar ? '' : undefined}>
       <div class="ex-bar">
         <button type="button" class="btn-round" aria-label={T.exit} onClick={onExit}>
           <IconClose />
         </button>
-        <div class="gem-track" ref={trackRef} aria-label={T.progress(done, round.items.length)}>
-          {round.items.map((_, i) => (
-            <Gem filled={i < landed} class={i === landed - 1 ? 'gem-landed' : undefined} />
-          ))}
-        </div>
+        {bar ? (
+          bar({ track: trackRef, landed, total: round.items.length })
+        ) : (
+          <div class="gem-track" ref={trackRef} aria-label={T.progress(done, round.items.length)}>
+            {round.items.map((_, i) => (
+              <Gem filled={i < landed} class={i === landed - 1 ? 'gem-landed' : undefined} />
+            ))}
+          </div>
+        )}
       </div>
 
       <View
@@ -168,8 +189,8 @@ export function Feedback({ tone, say, children }: { tone: 'right' | 'almost'; sa
 }
 
 /** Right answer: a praise line, in turn, picked once when the pane appears. */
-export function RightFeedback() {
-  const [line] = useState(() => pick(PRAISE))
+export function RightFeedback({ line: own }: { line?: string } = {}) {
+  const [line] = useState(() => own ?? pick(PRAISE))
   useEffect(() => play('right'), [])
   return <Feedback tone="right">{line}</Feedback>
 }

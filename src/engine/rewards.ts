@@ -8,14 +8,14 @@
 // Every step (hatch, young, grown) opens the next land.
 
 import { DRAGONS } from '../content/dragons.ts'
-import type { Dragon, ExerciseType, Profile } from './types.ts'
+import type { Dragon, ExerciseType, LandType, Profile } from './types.ts'
 
 /** Crystals for each step: the egg, and each growth step after it. */
 export const STEP_COST = 100
 export const ROUND_BONUS = 10
 
 /** Mehrzahl first, then its two umlaut lands: umlaut plurals are the child's biggest gap. One more land per step. */
-export const UNLOCK_ORDER: ExerciseType[] = ['mehrzahl', 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang']
+export const UNLOCK_ORDER: LandType[] = ['mehrzahl', 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang']
 
 /** Lands open from the start on every profile, outside the unlock order (Walbucht, Part 16). */
 export const ALWAYS_OPEN: ReadonlySet<ExerciseType> = new Set(['gross'])
@@ -58,7 +58,7 @@ export function goalOf(p: Profile): Goal {
 }
 
 /** The next land to open, if any. */
-export const nextLand = (p: Profile): ExerciseType | undefined =>
+export const nextLand = (p: Profile): LandType | undefined =>
   UNLOCK_ORDER.find((l) => !p.unlockedWorlds.includes(l) && !BLOCKED.has(l))
 
 const openNext = (p: Profile): Profile => {
@@ -69,9 +69,16 @@ const openNext = (p: Profile): Profile => {
 /**
  * After a finished round: bonus and round count, then at most one step if the goal is full.
  */
-export function endRound(p: Profile, land: ExerciseType): Profile {
-  return takeStep({ ...addCrystals(p, ROUND_BONUS), rounds: p.rounds + 1, lastLand: land })
+export function endRound(p: Profile, land?: LandType): Profile {
+  return takeStep({ ...addCrystals(p, ROUND_BONUS), rounds: p.rounds + 1, lastLand: land ?? p.lastLand })
 }
+
+/** The Arena opens once the child has a dragon to fight with (Part 18). */
+export const arenaOpen = (p: Profile) => p.dragons.length > 0
+
+/** A monster beaten in the Arena becomes a trophy. Display only; a second win adds nothing. */
+export const beatMonster = (p: Profile, id: string): Profile =>
+  p.trophies?.includes(id) ? p : { ...p, trophies: [...(p.trophies ?? []), id] }
 
 /** A full goal with no step waiting to be shown: Home takes the step (e.g. after leaving a round early). */
 export const stepDue = (p: Profile): boolean =>

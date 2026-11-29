@@ -85,7 +85,20 @@ export function gapParts(prompt: string): [string, string] {
 /** The whole word of an item, as it is spoken. */
 export function wordOf(item: Item): string {
   if (item.type === 'luecke') return gapParts(item.prompt).join(item.answer)
+  // Arena: the prompt is the misspelled spell; the word is the answer.
+  if (item.type === 'fehler' || item.type === 'diktat' || item.type === 'satz') return item.answer
   return item.prompt
+}
+
+/** Satzfalle: the words of the sentence, and the bare word (without punctuation) at a place. */
+export const sentenceWords = (item: Item) => item.prompt.split(' ')
+export const bare = (token: string) => token.replace(/[.,!?;:]+$/, '')
+
+/** Arena: the monster's misspelled word (Fehlerzauber, Satzfalle); none for Zauberspruch. */
+export function spellOf(item: Item): string | undefined {
+  if (item.type === 'fehler') return item.prompt
+  if (item.type === 'satz') return bare(sentenceWords(item)[item.at ?? 0] ?? '')
+  return undefined
 }
 
 /** The word an item teaches, for a dragon's card: the plural, the filled-in word, the ie word.

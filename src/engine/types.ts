@@ -2,7 +2,14 @@
 
 import type { Stage } from './rewards.ts'
 
-export type ExerciseType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'gross' | 'luecke' | 'kurzlang' | 'ie'
+/** The lands: one grotto chamber per exercise (see lands.ts). */
+export type LandType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'gross' | 'luecke' | 'kurzlang' | 'ie'
+/** Arena formats (Part 18): not lands, they open nothing. */
+export type ArenaType = 'fehler' | 'diktat' | 'satz'
+export type ExerciseType = LandType | ArenaType
+
+/** The spelling pattern an Arena word trains (Part 18); picks its made mistake and its rule. */
+export type SpellPattern = 'au' | 'ei' | 'eu' | 'ie' | 'i' | 'sz' | 'ss' | 'double' | 'ck' | 'tz' | 'nk' | 'ng' | 'chk' | 'ch' | 'ae'
 
 /** Walbucht: the word kind, named after the answer (Part 16). */
 export type WordKind = 'Nomen' | 'Verb' | 'Adjektiv'
@@ -23,6 +30,8 @@ export interface Item {
   article?: 'der' | 'die' | 'das'
   /** Walbucht (gross): the word kind, shown and spoken after the answer. */
   kind?: WordKind
+  /** Arena: the spelling pattern of the word. */
+  pattern?: SpellPattern
   /** Kurz oder lang: index of the target vowel in `prompt`. Default: the first vowel. */
   at?: number
   /** E.g. ["umlaut-plural"]. */
@@ -77,11 +86,13 @@ export interface Profile {
   /** A dragon that just grew (and the land that opened), until the child has seen it grow. */
   pendingGrowth?: { id: string; land?: ExerciseType }
   /** Land of the last round, for the start button. */
-  lastLand?: ExerciseType
+  lastLand?: LandType
   dragons: Dragon[]
   unlockedWorlds: ExerciseType[]
   /** Sound effects on (the child's mute toggle on Home). */
   sound: boolean
+  /** Monsters beaten in the Arena (Part 18), by id. Display only. */
+  trophies?: string[]
   /** Grotto ambience on Home. Off by default. */
   ambient: boolean
 }

@@ -23,6 +23,8 @@ export function askOf(item: Item): string {
  */
 export function askParts(item: Item): string[] {
   if (item.type === 'ie' && item.image) return [askOf(item)]
+  // Satzfalle: reading the word would point at it.
+  if (item.type === 'satz') return [askOf(item)]
   return [askOf(item), wordOf(item)]
 }
 
@@ -81,6 +83,13 @@ export function spokenRoles(items: Item[]): { narrator: string[]; words: string[
     T.flyHint,
     T.foundEggSay,
     T.landed,
+    T.arenaRises,
+    T.arenaStory,
+    T.arenaWonSay,
+    T.trophyNew,
+    T.trophyAgain,
+    T.spellBroken,
+    T.trapKeep,
     ...DRAGONS.flatMap((d) => cardSay(d.id)),
     T.almostNoun,
     T.almostCase,

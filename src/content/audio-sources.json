@@ -50,6 +50,12 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "April": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "au": [
     "kermy",
     "hopsi",
@@ -57,6 +63,18 @@
     "knurps"
   ],
   "äu": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Auge": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Auto": [
     "kermy",
     "hopsi",
     "emmy",
@@ -91,7 +109,25 @@
     "emmy",
     "knurps"
   ],
+  "Bank": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Bär": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Bären": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Bauch": [
     "kermy",
     "hopsi",
     "emmy",
@@ -142,6 +178,12 @@
     "emmy",
     "knurps"
   ],
+  "Bein": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Bekommt das a zwei Punkte?": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -181,6 +223,12 @@
     "emmy",
     "knurps"
   ],
+  "bitten": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Blätter": [
     "kermy",
     "hopsi",
@@ -198,13 +246,30 @@
     "emmy",
     "knurps"
   ],
+  "Brich den Zauber! Schreib das Wort richtig.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Brief": [
     "kermy",
     "hopsi",
     "emmy",
     "knurps"
   ],
+  "Briefe": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Brille": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "bringen": [
     "kermy",
     "hopsi",
     "emmy",
@@ -256,6 +321,36 @@
     "emmy",
     "knurps"
   ],
+  "Butter": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Chaos": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Chlor": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Chor": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Christbaum": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Dächer": [
     "kermy",
     "hopsi",
@@ -266,6 +361,12 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Dank": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
   ],
   "das Auto": [
     "kermy",
@@ -346,6 +447,12 @@
     "knurps"
   ],
   "das Schaf": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Daumen": [
     "kermy",
     "hopsi",
     "emmy",
@@ -743,6 +850,16 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Die Tintenkrake ist wieder geflohen!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Die Tintenkrake taucht auf!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "die Töpfe": [
     "kermy",
     "hopsi",
@@ -797,6 +914,29 @@
     "emmy",
     "knurps"
   ],
+  "Diebe": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Dienstag": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Dieses Wort ist richtig. Such weiter!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Drachen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Dreht das Wasser zu einem wilden Strudel.": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -825,7 +965,36 @@
     "emmy",
     "knurps"
   ],
+  "Eimer": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Ein Hai schwimmt im Meer.": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Ein Wort ist falsch. Tipp darauf.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Eis": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Engel": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Enkel": [
     "kermy",
     "hopsi",
     "emmy",
@@ -906,6 +1075,12 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Essen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "eu": [
     "kermy",
     "hopsi",
@@ -922,6 +1097,12 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Euro": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
   ],
   "Fast! Achte auf große und kleine Buchstaben.": [
     "knurps (cheerful)",
@@ -944,6 +1125,12 @@
     "knurps (warmly)"
   ],
   "Feuer": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Fieber": [
     "kermy",
     "hopsi",
     "emmy",
@@ -994,6 +1181,12 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Floß": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Flügel": [
     "kermy",
     "hopsi",
@@ -1004,6 +1197,12 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Fluss": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
   ],
   "Freund": [
     "kermy",
@@ -1018,6 +1217,12 @@
     "knurps"
   ],
   "Füchse": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Fuß": [
     "kermy",
     "hopsi",
     "emmy",
@@ -1057,6 +1262,17 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Gesicht": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Gewonnen! Die Tintenkrake flieht in die Tiefe!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Gießkanne": [
     "kermy",
     "hopsi",
@@ -1074,6 +1290,12 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Glatze": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Gleich hast du es!": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -1088,6 +1310,12 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "grüßen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
   ],
   "Gut geflogen!": [
     "knurps (cheerful)",
@@ -1155,7 +1383,24 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Hecke": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Himmel": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Hör gut zu. Kurz oder lang?": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Hör gut zu. Schreib das Wort.": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -1334,6 +1579,12 @@
     "emmy",
     "knurps"
   ],
+  "Kirche": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Kirsche": [
     "kermy",
     "hopsi",
@@ -1341,6 +1592,12 @@
     "knurps"
   ],
   "Kissen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Klasse": [
     "kermy",
     "hopsi",
     "emmy",
@@ -1363,7 +1620,25 @@
     "emmy",
     "knurps"
   ],
+  "Klinge": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Klinke": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Knie": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Koffer": [
     "kermy",
     "hopsi",
     "emmy",
@@ -1458,6 +1733,24 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Leiter": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "lieben": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "liegen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Löffel": [
     "kermy",
     "hopsi",
@@ -1498,6 +1791,12 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Maus": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Mäuse": [
     "kermy",
     "hopsi",
@@ -1516,6 +1815,12 @@
     "knurps"
   ],
   "Mein Hund bellt laut.": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Messer": [
     "kermy",
     "hopsi",
     "emmy",
@@ -1574,6 +1879,12 @@
     "emmy",
     "knurps"
   ],
+  "Mutter": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Mütze": [
     "kermy",
     "hopsi",
@@ -1604,6 +1915,11 @@
     "knurps"
   ],
   "Nest ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Neue Trophäe: die Tintenkrake!": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -1698,6 +2014,12 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Puppe": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Räder": [
     "kermy",
     "hopsi",
@@ -1710,6 +2032,12 @@
     "knurps (warmly)"
   ],
   "Radiergummi": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Reise": [
     "kermy",
     "hopsi",
     "emmy",
@@ -1811,6 +2139,18 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Schaukel": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Schiene": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Schiff": [
     "kermy",
     "hopsi",
@@ -1822,6 +2162,18 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Schlüssel": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Schnecke": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "schnell": [
     "kermy",
     "hopsi",
@@ -1832,6 +2184,12 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Schrank": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
   ],
   "Schreib das Wort.": [
     "knurps (cheerful)",
@@ -1917,6 +2275,11 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Sie hat die Wörter verzaubert. Schreib sie richtig, dann trifft dein Drache!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Sieb": [
     "kermy",
     "hopsi",
@@ -1954,13 +2317,31 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Sommer": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Sonne": [
     "kermy",
     "hopsi",
     "emmy",
     "knurps"
   ],
+  "Spaß": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Spiegel": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Spinne": [
     "kermy",
     "hopsi",
     "emmy",
@@ -1976,6 +2357,12 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Stange": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
   ],
   "Stark gemacht!": [
     "knurps (cheerful)",
@@ -2000,7 +2387,19 @@
     "emmy",
     "knurps"
   ],
+  "Stift": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "still": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Straße": [
     "kermy",
     "hopsi",
     "emmy",
@@ -2017,6 +2416,12 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Suppe": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "süß": [
     "kermy",
     "hopsi",
@@ -2027,6 +2432,18 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Taube": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Teller": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
   ],
   "Teufel": [
     "kermy",
@@ -2135,6 +2552,11 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Tipp: Ein Merkwort: Man hört k, aber man schreibt Ch.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Tipp: Ein Vogel, viele Vögel: Aus o wird ö.": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -2155,6 +2577,31 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Tipp: Hier schreibt man ä, nicht e.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Hier schreibt man ch.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Hör genau hin: Hier schreibt man au.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Hör genau hin: Hier schreibt man ng.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Hör genau hin: Hier schreibt man nk.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Tipp: ie ist immer lang.": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -2165,7 +2612,57 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Tipp: Kurzes i schreibt man nur mit i.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Langes i schreibt man ie.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Tipp: Langes i schreibt man ie. Kurzes i schreibt man i.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Lies jedes Wort ganz genau.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Man hört ai, aber man schreibt ei.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Man hört oi, aber man schreibt eu.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Nach einem kurzen Laut schreibt man ss.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Nach einem kurzen Selbstlaut kommt oft ein doppelter Mitlaut.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Nach einem kurzen Selbstlaut schreibt man ck.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Nach einem kurzen Selbstlaut schreibt man tz.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Nach einem langen Laut schreibt man ß.": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -2175,7 +2672,17 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Tipp: Sprich das Wort langsam mit.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Tipp: Sprich das Wort langsam und hör genau hin.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Sprich das Wort langsam. Wo steckt der Fehler?": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -2227,6 +2734,12 @@
     "emmy",
     "knurps"
   ],
+  "Tochter": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Toll gemacht!": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -2242,6 +2755,12 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Treppe": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
   ],
   "Türen": [
     "kermy",
@@ -2327,6 +2846,12 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Wange": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "warm": [
     "kermy",
     "hopsi",
@@ -2343,6 +2868,12 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Wasser": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Welche Buchstaben fehlen?": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -2352,6 +2883,12 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Wetter": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
   ],
   "Wie heißt du?": [
     "knurps (cheerful)",
@@ -2379,6 +2916,12 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "winken": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
   ],
   "Wir spielen mit dem Ball.": [
     "kermy",
@@ -2420,6 +2963,17 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Zangen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Zauber gebrochen!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Zaun": [
     "kermy",
     "hopsi",
@@ -2433,6 +2987,12 @@
     "knurps"
   ],
   "Ziege": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Ziegel": [
     "kermy",
     "hopsi",
     "emmy",

@@ -7,6 +7,14 @@
     "rows": 2,
     "ms": 1125
   },
+  "flasche": {
+    "src": "img/flap/flasche.webp",
+    "w": 340,
+    "h": 286,
+    "cols": 12,
+    "rows": 2,
+    "ms": 1292
+  },
   "auster": {
     "src": "img/flap/auster.webp",
     "w": 340,

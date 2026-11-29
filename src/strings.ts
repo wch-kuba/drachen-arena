@@ -163,6 +163,7 @@ export const DEFAULT_HINT: Record<ExerciseType, string> = {
   kurzlang: 'Sprich das Wort laut. Klingt der Selbstlaut kurz oder lang?',
   // The land mixes ie and short-i words, so the rule names both and gives neither away.
   ie: 'Langes i schreibt man ie. Kurzes i schreibt man i.',
+  lesen: 'Lies den ganzen Satz. Was passt?',
 }
 
 /** Spoken instruction per exercise (the read-aloud button on the task plaque). */
@@ -175,7 +176,13 @@ export const ASK: Record<ExerciseType, string> = {
   luecke: 'Welcher Buchstabe fehlt?',
   kurzlang: 'Hör gut zu. Kurz oder lang?',
   ie: 'Schreib das Wort.',
+  lesen: 'Lies den Satz. Welches Wort passt?',
 }
+
+/** Flaschenpost, a sentence start with a picture: pick the ending. */
+export const ASK_ENDE = 'Schau auf das Bild. Wie geht der Satz weiter?'
+/** Flaschenpost, rule hint for a wrong ending. */
+export const HINT_ENDE = 'Schau genau auf das Bild. Was passiert da?'
 
 /** Laute in sentence mode (school-test style). */
 export const ASK_SATZ = 'Tipp auf die Buchstaben. Dann auf die Farbe.'

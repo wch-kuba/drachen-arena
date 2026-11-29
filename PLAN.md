@@ -32,6 +32,8 @@ Product facts live in [PRODUCT.md](PRODUCT.md).
   Austernbank (does the vowel get dots?) and Strudel (plural → singular), each with its own dragon.
 - [ ] **Part 16 – Walbucht (Groß oder klein?)** → [plan/v1-16-walbucht.md](plan/v1-16-walbucht.md)
   Open from the start: short nouns, verbs, adjectives; pick a big or small first letter; the answer names the word kind.
+- [ ] **Part 17 – Reading grotto** → [plan/v1-17-reading-grotto.md](plan/v1-17-reading-grotto.md)
+  Flaschenpost: read sentences, pick the ending that fits the picture or the right word of a look-alike pair. Open from the start.
 
 ## v2 – Parent panel
 

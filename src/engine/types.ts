@@ -2,7 +2,7 @@
 
 import type { Stage } from './rewards.ts'
 
-export type ExerciseType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'gross' | 'luecke' | 'kurzlang' | 'ie'
+export type ExerciseType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'gross' | 'luecke' | 'kurzlang' | 'ie' | 'lesen'
 
 /** Walbucht: the word kind, named after the answer (Part 16). */
 export type WordKind = 'Nomen' | 'Verb' | 'Adjektiv'
@@ -21,6 +21,9 @@ export interface Item {
   hint?: string
   /** Strudel (einzahl): the singular's article, shown before the answer cells. */
   article?: 'der' | 'die' | 'das'
+  /** Flaschenpost (lesen): the choices shown, the answer among them. A prompt with "_" is a
+   *  sentence with a gap (pick the word); without, it is a sentence start (pick the ending). */
+  options?: string[]
   /** Walbucht (gross): the word kind, shown and spoken after the answer. */
   kind?: WordKind
   /** Kurz oder lang: index of the target vowel in `prompt`. Default: the first vowel. */

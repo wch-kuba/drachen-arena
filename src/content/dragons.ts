@@ -16,6 +16,7 @@ export interface DragonKind {
 
 export const DRAGONS: DragonKind[] = [
   { id: 'perle', land: 'mehrzahl', card: { art: 'Perlendrache', power: 'Findet jede Perle im Meer.', home: 'Perlenriff', lives: 'Er wohnt im Perlenriff.' } },
+  { id: 'flasche', land: 'lesen', card: { art: 'Krakendrache', power: 'Seine Tinte schreibt geheime Botschaften.', home: 'Flaschenpost', lives: 'Er hütet die Flaschenpost.' } },
   { id: 'auster', land: 'umlaut', card: { art: 'Krabbendrache', power: 'Seine Scheren knacken jede Muschel.', home: 'Austernbank', lives: 'Er wohnt auf der Austernbank.' } },
   { id: 'strudel', land: 'einzahl', card: { art: 'Hammerdrache', power: 'Dreht das Wasser zu einem wilden Strudel.', home: 'Strudel', lives: 'Er wohnt im Strudel.' } },
   { id: 'wal', land: 'gross', card: { art: 'Pottwaldrache', power: 'Sein Brüllen hört man in der ganzen Bucht.', home: 'Walbucht', lives: 'Er wohnt in der Walbucht.' } },

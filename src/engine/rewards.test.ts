@@ -80,11 +80,12 @@ describe('egg', () => {
       p = hatch(p, `D${n}`, n)
       p = { ...p, dragons: p.dragons.map((x) => ({ ...x, stage: 'grown' as const })) }
     }
-    // Land dragons come first, in land order; the always-open Walbucht's dragon sits after Strudel's.
+    // Land dragons come first, in land order; the always-open lands' dragons sit next to their
+    // neighbors: Flaschenpost's after Perlenriff's, Walbucht's after Strudel's.
     const landDragons = DRAGONS.filter((d) => d.land)
     expect(DRAGONS.slice(0, landDragons.length)).toEqual(landDragons)
     expect(landDragons.filter((d) => !ALWAYS_OPEN.has(d.land!)).map((d) => d.land)).toEqual(UNLOCK_ORDER)
-    expect(landDragons.map((d) => d.id).slice(2, 4)).toEqual(['strudel', 'wal'])
+    expect(landDragons.map((d) => d.id).slice(0, 5)).toEqual(['perle', 'flasche', 'auster', 'strudel', 'wal'])
   })
 })
 

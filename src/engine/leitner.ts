@@ -32,7 +32,7 @@ export function record(
 }
 
 /** Tags that put a new item ahead of other new items (the child's known mistakes first). */
-export const PRIORITY: Record<string, number> = { 'missed-on-test': 2, 'umlaut-plural': 1 }
+export const PRIORITY: Record<string, number> = { 'own-mistake': 3, 'missed-on-test': 2, 'umlaut-plural': 1 }
 const priority = (i: Item) => Math.max(0, ...(i.tags ?? []).map((t) => PRIORITY[t] ?? 0))
 
 export const isSeen = (p: Progress | undefined): p is Progress => !!p && p.lastSeen > 0
@@ -50,12 +50,13 @@ export const MAX_BOX1 = ROUND_SIZE / 2
 export function pickRound(
   items: Item[],
   progress: Record<string, Progress>,
-  type: ExerciseType,
+  type: ExerciseType | readonly ExerciseType[],
   now: number,
   size = ROUND_SIZE,
   rand: () => number = Math.random,
 ): Item[] {
-  const pool = items.filter((i) => i.active && i.type === type)
+  const types: readonly ExerciseType[] = typeof type === 'string' ? [type] : type
+  const pool = items.filter((i) => i.active && types.includes(i.type))
   const seen = pool.filter((i) => isSeen(progress[i.id]))
   const p = (i: Item) => progress[i.id]!
   const overdue = (i: Item) => now - p(i).lastSeen - BOX_INTERVAL[p(i).box]

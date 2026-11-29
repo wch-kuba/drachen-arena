@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'preact/hooks'
 import { LANDS, type LandId } from '../lands.ts'
 import { T } from '../strings.ts'
-import { CaveMouth, GemPic, HoardScene, IconMusic, IconSoundOff, IconSpeaker, type OnHoard } from '../ui/art.tsx'
+import { ArenaMouth, CaveMouth, GemPic, HoardScene, IconMusic, IconSoundOff, IconSpeaker, type OnHoard } from '../ui/art.tsx'
 
 interface Props {
   name: string
@@ -23,6 +23,9 @@ interface Props {
   ambient: boolean
   onSound: (on: boolean) => void
   onAmbient: (on: boolean) => void
+  /** The Arena at the end of the path (Part 18): open once a dragon has hatched; beaten once. */
+  arena?: { open: boolean; beaten: boolean }
+  onArena?: () => void
 }
 
 /** The winding path through the chambers: one S-bend per land, alternating sides, 100 units apart. */
@@ -35,7 +38,7 @@ const PATH =
     return ` S${x} ${y - 60} ${x} ${y}`
   }).join('')
 
-export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient }: Props) {
+export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arena, onArena }: Props) {
   // The path's ends sit on the first and last mouth centers, measured, so its bends stay on
   // the mouths whatever the labels' height (seven lands since Part 15).
   const landsRef = useRef<HTMLDivElement>(null)
@@ -138,6 +141,15 @@ export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint,
               </button>
             )
           })}
+          {arena && (
+            <button type="button" class="land land-arena" data-locked={arena.open ? undefined : ''} disabled={!arena.open} onClick={onArena}>
+              <ArenaMouth locked={!arena.open} />
+              <span>
+                <span class="land-name">{T.arena}</span>
+                <span class="land-what">{!arena.open ? T.arenaLocked : arena.beaten ? T.arenaBeaten : T.arenaWhat}</span>
+              </span>
+            </button>
+          )}
           <p class="build-tag">v{__APP_BUILD__}</p>
         </div>
       </section>

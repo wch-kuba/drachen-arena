@@ -3,7 +3,7 @@ import { speak } from '../engine/audio.ts'
 import { atmosphereHere, play } from '../engine/sfx.ts'
 import type { Stage } from '../engine/rewards.ts'
 import { T } from '../strings.ts'
-import { Coin, DragonPic, EggPic, Gem, GemPic, HoardLedge, STAGE_SCALE } from '../ui/art.tsx'
+import { Coin, DragonPic, EggPic, Gem, GemPic, HoardLedge, STAGE_SCALE, Trophy } from '../ui/art.tsx'
 
 // End of a round: the round's crystals drop onto the hoard, and the one goal shows how close it
 // is (one meter gem per 10 crystals): the egg, or the dragon being fed. When the goal is full,
@@ -38,6 +38,8 @@ interface Props {
   onHome: () => void
   /** The goal is full: on to the hatching or the growing. */
   onReady: () => void
+  /** Arena (Part 18): the beaten monster, as a trophy line under the score. */
+  trophy?: { name: string; line: string }
 }
 
 const MAX_DROPS = 5
@@ -46,7 +48,7 @@ const METER = 10
 const RAIN = [6, 58, 24, 86, 40, 72, 14, 94, 50, 32, 80, 66, 20, 44, 10, 62, 36, 90, 54, 28].map((x, i) => ({ x, size: 1.5 + ((i * 7) % 5) * 0.28, delay: 200 + i * 75, coin: i % 3 !== 1 }))
 const ROAR_PITCH = { hatchling: 1.3, young: 1.12, grown: 1 } as const
 
-export function Reward({ score, total, crystals, bonus, goal, filled, of, ready, perfect = false, onAgain, onHome, onReady }: Props) {
+export function Reward({ score, total, crystals, bonus, goal, filled, of, ready, perfect = false, onAgain, onHome, onReady, trophy }: Props) {
   useEffect(() => play('round'), [])
   const roarAs = 'dragon' in goal ? goal.dragon.stage : 'done' in goal ? goal.done?.stage : undefined
   useEffect(() => {
@@ -90,6 +92,12 @@ export function Reward({ score, total, crystals, bonus, goal, filled, of, ready,
           <GemPic class="inline-gem" /> {T.roundCrystals(crystals + bonus)}
         </p>
         {bonus > 0 && <p class="reward-bonus">{T.roundBonus(bonus)}</p>}
+        {trophy && (
+          <p class="reward-trophy">
+            <Trophy />
+            {trophy.line}
+          </p>
+        )}
       </div>
       <div class="reward-art">
         {/* The goal rests on the hoard; the round's crystals drop onto the pile around it. */}

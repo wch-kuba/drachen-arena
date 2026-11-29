@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { SEED } from '../src/content/seed.ts'
+import { ARENA } from '../src/content/arena-words.ts'
 import { spokenRoles } from '../src/content/speech.ts'
 
 /** Voices from the ElevenLabs voice library (German), chosen by the parent. */
@@ -108,7 +109,7 @@ const credits = async () => (await client.user.subscription.get()).characterCoun
 
 async function generate() {
   mkdirSync(OUT_DIR, { recursive: true })
-  const { narrator, words } = spokenRoles(SEED)
+  const { narrator, words } = spokenRoles([...SEED, ...ARENA])
   const jobs: Job[] = [
     ...narrator.flatMap((text) => NARRATOR_TONES.map((tone) => ({ text, voice: NARRATOR, tone }))),
     ...words.flatMap((text) => WORD_VOICES.map((voice) => ({ text, voice }))),

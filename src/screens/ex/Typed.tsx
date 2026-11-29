@@ -3,7 +3,7 @@ import { askOf, askParts, becauseLine, ruleOf } from '../../content/speech.ts'
 import { revealCount } from '../../engine/attempt.ts'
 import { speak } from '../../engine/audio.ts'
 import { play } from '../../engine/sfx.ts'
-import { becauseOf, gapParts, indefinite, singularChange, umlautChange, withoutArticle, wordOf } from '../../engine/words.ts'
+import { bare, becauseOf, gapParts, sentenceWords, indefinite, singularChange, umlautChange, withoutArticle, wordOf } from '../../engine/words.ts'
 import { T } from '../../strings.ts'
 import { Keyboard } from '../../ui/Keyboard.tsx'
 import { Speak } from '../../ui/Speak.tsx'
@@ -25,8 +25,13 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
   const word = wordOf(item)
   const plural = item.type === 'mehrzahl' || item.type === 'umlaut'
   const single = item.type === 'einzahl'
+  // Arena: the monster's misspelled spell stands on the plaque; the child types the word right.
+  // Satzfalle: the spell sits in its sentence. Zauberspruch: the spell is only heard.
+  const spell = item.type === 'fehler'
+  const trap = item.type === 'satz'
+  const heard = item.type === 'diktat'
   // Wörter mit ie without a picture yet (Part 7): the spoken word carries the task.
-  const listenFirst = item.type === 'ie' && !hasPicture(item.image)
+  const listenFirst = (item.type === 'ie' && !hasPicture(item.image)) || item.type === 'diktat'
 
   const [text, setText] = useState('')
   const [upper, setUpper] = useState(startUpper)
@@ -34,8 +39,10 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
   // Editing after feedback hides the verdict until the next try.
   const [fresh, setFresh] = useState(false)
 
+  // Fehlerzauber without a picture: the word is read, so the spell can't pass for another word.
+  const saySpell = spell && !hasPicture(item.image)
   useEffect(() => {
-    if (listenFirst) speak([askOf(item), word])
+    if (listenFirst || saySpell) speak([askOf(item), word])
   }, [])
 
   const verdict = a.last
@@ -104,7 +111,7 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
   let feedback = null
   const because = single && right ? becauseOf(item) : undefined
   if (because) feedback = <BecauseFeedback item={item} />
-  else if (right) feedback = <RightFeedback />
+  else if (right) feedback = spell || trap || heard ? <RightFeedback line={T.spellBroken} /> : <RightFeedback />
   else if (showVerdict && verdict.kind === 'almost')
     feedback = <Feedback tone="almost">{verdict.reason === 'noun-case' ? T.almostNoun : T.almostCase}</Feedback>
   else if (a.hint === 1)
@@ -136,7 +143,23 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
             <Speak text={askParts(item)} />
             {askOf(item)}
           </div>
-          {listenFirst ? <Speak big text={[word]} label={T.listen} /> : <WordPicture image={item.image} label={plural || single ? word : T.picture} />}
+          {spell ? (
+            <>
+              <WordPicture image={item.image} label={word} />
+              <Spell text={item.prompt} broken={right} />
+            </>
+          ) : trap ? (
+            <TrapSentence item={item} broken={right} />
+          ) : heard ? (
+            <p class="spell spell-heard" data-broken={right ? '' : undefined}>
+              <SpellBlot />
+              <Speak big text={[word]} label={T.listen} />
+            </p>
+          ) : listenFirst ? (
+            <Speak big text={[word]} label={T.listen} />
+          ) : (
+            <WordPicture image={item.image} label={plural || single ? word : T.picture} />
+          )}
           {single && (
             <p class="ex-word strudel-word" data-right={right ? '' : undefined}>
               <span class="nw">
@@ -229,6 +252,47 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
         )}
       </div>
     </>
+  )
+}
+
+/**
+ * Fehlerzauber: the monster's spell, the word as it wrote it, in dark ink on a blot of ink.
+ * Broken (the child typed it right): the ink cracks and drains away, the letters fall apart.
+ */
+const SpellBlot = () => (
+  <svg class="spell-blot" viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M14 40c-6-14 6-28 24-30 12-8 34-6 46-2 16-6 40-6 54 0 18-4 40 2 46 16 10 10 8 26-4 34-6 12-26 16-42 12-14 6-38 6-52 0-16 6-40 4-50-6-16 0-26-12-22-24z" />
+  </svg>
+)
+
+/** Satzfalle, typing step: the sentence with the found word as the monster's spell in it. */
+function TrapSentence({ item, broken }: { item: Play['item']; broken: boolean }) {
+  return (
+    <p class="trap-line" lang="de">
+      {sentenceWords(item).map((t, i) =>
+        i === item.at ? (
+          <>
+            <Spell text={bare(t)} broken={broken} small />
+            {t.length > bare(t).length && <span class="trap-punct">{t.slice(bare(t).length)}</span>}{' '}
+          </>
+        ) : (
+          <>{t} </>
+        ),
+      )}
+    </p>
+  )
+}
+
+function Spell({ text, broken, small = false }: { text: string; broken: boolean; small?: boolean }) {
+  return (
+    <span class="spell" data-small={small ? '' : undefined} data-broken={broken ? '' : undefined} lang="de">
+      <SpellBlot />
+      <span class="spell-word">
+        {[...text].map((ch, i) => (
+          <span style={{ '--i': i }}>{ch}</span>
+        ))}
+      </span>
+    </span>
   )
 }
 

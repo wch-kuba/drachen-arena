@@ -5,7 +5,7 @@
 
 import { check, normalize, type Verdict } from './check.ts'
 import type { Item, Mistake } from './types.ts'
-import { pluralMistake } from './words.ts'
+import { pluralMistake, spellOf } from './words.ts'
 
 export type HintLevel = 0 | 1 | 2 | 3
 
@@ -69,6 +69,15 @@ export function revealCount(item: Item): number {
   if (item.type === 'ie') return len > 1 ? 1 : 0
   if (item.type === 'luecke') return len > 1 ? 1 : 0
   if (item.type === 'einzahl') return len > 2 ? 1 : 0
+  // Arena: the word up to and including the first letter the spell got wrong (that is the help:
+  // where the spell breaks), never the whole word.
+  if (item.type === 'diktat') return Math.max(1, Math.ceil([...normalize(item.answer)].length / 3))
+  if (item.type === 'fehler' || item.type === 'satz') {
+    const a = [...normalize(item.answer)]
+    const p = [...normalize(spellOf(item) ?? '')]
+    const at = a.findIndex((ch, i) => ch !== p[i])
+    return Math.max(1, Math.min(a.length - 1, (at === -1 ? a.length : at) + 1))
+  }
   if (item.type !== 'mehrzahl' && item.type !== 'umlaut') return 0
   const answer = [...normalize(item.answer)]
   const cap = Math.floor(answer.length / 2)

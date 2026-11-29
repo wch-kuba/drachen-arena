@@ -1,6 +1,6 @@
 // Child-facing German text, kept in one place so it can be reviewed (and translated later).
 
-import type { ExerciseType } from './engine/types.ts'
+import type { ExerciseType, SpellPattern } from './engine/types.ts'
 
 export const T = {
   updateReady: 'Neue Version verfügbar',
@@ -126,6 +126,27 @@ export const T = {
   flipCard: 'Karte umdrehen',
   card: { art: 'Art', power: 'Kraft', home: 'Zuhause', size: 'Größe', word: 'Lieblingswort' },
   cardSize: { hatchling: 'Klein wie eine Katze', young: 'Groß wie ein Pferd', grown: 'Groß wie ein Haus' },
+  /** The Arena (Part 18). Spoken lines are name-free: clips are made at build time. */
+  arena: 'Arena',
+  arenaWhat: 'Kampf gegen die Tintenkrake',
+  arenaLocked: 'Erst brauchst du einen Drachen.',
+  arenaBeaten: 'Besiegt! Noch einmal kämpfen?',
+  arenaRises: 'Die Tintenkrake taucht auf!',
+  arenaStory: 'Sie hat die Wörter verzaubert. Schreib sie richtig, dann trifft dein Drache!',
+  arenaGo: 'Kämpfen!',
+  arenaVs: (dragon: string) => `${dragon} gegen die Tintenkrake`,
+  crit: 'Volltreffer!',
+  blocked: 'Abgewehrt!',
+  spellBroken: 'Zauber gebrochen!',
+  monsterLeft: (n: number) => (n === 1 ? 'Noch 1 Treffer!' : `Noch ${n} Treffer`),
+  arenaWon: 'Die Tintenkrake flieht!',
+  arenaWonSay: 'Gewonnen! Die Tintenkrake flieht in die Tiefe!',
+  trophyNew: 'Neue Trophäe: die Tintenkrake!',
+  trophyAgain: 'Die Tintenkrake ist wieder geflohen!',
+  trophies: 'Trophäen',
+  trophyOpen: 'Noch nicht besiegt',
+  trapKeep: 'Dieses Wort ist richtig. Such weiter!',
+  trapRing: 'Schau auf das Wort mit dem goldenen Ring.',
 } as const
 
 /** Praise for a right answer. Rotates, never the same line twice in a row. */
@@ -163,7 +184,29 @@ export const DEFAULT_HINT: Record<ExerciseType, string> = {
   kurzlang: 'Sprich das Wort laut. Klingt der Selbstlaut kurz oder lang?',
   // The land mixes ie and short-i words, so the rule names both and gives neither away.
   ie: 'Langes i schreibt man ie. Kurzes i schreibt man i.',
+  fehler: 'Sprich das Wort langsam. Wo steckt der Fehler?',
+  diktat: 'Sprich das Wort langsam mit.',
+  satz: 'Lies jedes Wort ganz genau.',
   lesen: 'Lies den ganzen Satz. Was passt?',
+}
+
+/** Arena: the rule for each spelling pattern (the first hint). Our own wording. */
+export const SPELL_RULE: Record<SpellPattern, string> = {
+  au: 'Hör genau hin: Hier schreibt man au.',
+  ei: 'Man hört ai, aber man schreibt ei.',
+  eu: 'Man hört oi, aber man schreibt eu.',
+  ie: 'Langes i schreibt man ie.',
+  i: 'Kurzes i schreibt man nur mit i.',
+  sz: 'Nach einem langen Laut schreibt man ß.',
+  ss: 'Nach einem kurzen Laut schreibt man ss.',
+  double: 'Nach einem kurzen Selbstlaut kommt oft ein doppelter Mitlaut.',
+  ck: 'Nach einem kurzen Selbstlaut schreibt man ck.',
+  tz: 'Nach einem kurzen Selbstlaut schreibt man tz.',
+  nk: 'Hör genau hin: Hier schreibt man nk.',
+  ng: 'Hör genau hin: Hier schreibt man ng.',
+  chk: 'Ein Merkwort: Man hört k, aber man schreibt Ch.',
+  ch: 'Hier schreibt man ch.',
+  ae: 'Hier schreibt man ä, nicht e.',
 }
 
 /** Spoken instruction per exercise (the read-aloud button on the task plaque). */
@@ -176,6 +219,9 @@ export const ASK: Record<ExerciseType, string> = {
   luecke: 'Welcher Buchstabe fehlt?',
   kurzlang: 'Hör gut zu. Kurz oder lang?',
   ie: 'Schreib das Wort.',
+  fehler: 'Brich den Zauber! Schreib das Wort richtig.',
+  diktat: 'Hör gut zu. Schreib das Wort.',
+  satz: 'Ein Wort ist falsch. Tipp darauf.',
   lesen: 'Lies den Satz. Welches Wort passt?',
 }
 

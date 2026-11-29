@@ -5,8 +5,18 @@ import { DRAGONS } from '../content/dragons.ts'
 import { SEED } from '../content/seed.ts'
 import { LANDS } from '../lands.ts'
 import { flapPic, hasPic } from './images.ts'
+import { MONSTERS } from '../content/monsters.ts'
+import { sheetOf } from './Sprite.tsx'
 
 describe('art', () => {
+  it('has every Arena monster with its three moves and every dragon attack (Part 18)', () => {
+    const keys = MONSTERS.flatMap((m) => [`boss/${m.id}`])
+    expect(keys.filter((k) => !hasPic(k))).toEqual([])
+    const sheets = [...MONSTERS.flatMap((m) => ['idle', 'hit', 'flee'].map((x) => `${m.id}-${x}`)), ...DRAGONS.map((d) => `attack-${d.id}`)]
+    // Full rows of frames, so the player lands on whole frames.
+    expect(sheets.filter((k) => { const s = sheetOf(k); return !s || s.frames !== s.cols * s.rows })).toEqual([])
+  })
+
   it('has every dragon at every stage and mood, with its egg and shell halves', () => {
     const missing = DRAGONS.flatMap((d) => [
       ...['hatchling', 'young', 'grown'].flatMap((s) => ['idle', 'happy', 'sleeping'].map((p) => `dragon/${d.id}-${s}-${p}`)),

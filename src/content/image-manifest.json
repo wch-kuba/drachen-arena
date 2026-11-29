@@ -9,6 +9,11 @@
     "w": 933,
     "h": 1400
   },
+  "boss/krake": {
+    "src": "img/boss/krake.webp",
+    "w": 720,
+    "h": 434
+  },
   "cave/einzahl": {
     "src": "img/cave/einzahl.webp",
     "w": 480,
@@ -1219,6 +1224,11 @@
     "w": 400,
     "h": 400
   },
+  "word/auge": {
+    "src": "img/word/auge.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/auto": {
     "src": "img/word/auto.webp",
     "w": 400,
@@ -1239,6 +1249,11 @@
     "w": 400,
     "h": 400
   },
+  "word/bank": {
+    "src": "img/word/bank.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/bauch": {
     "src": "img/word/bauch.webp",
     "w": 400,
@@ -1251,6 +1266,11 @@
   },
   "word/baum-viele": {
     "src": "img/word/baum-viele.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/bein": {
+    "src": "img/word/bein.webp",
     "w": 400,
     "h": 400
   },
@@ -1294,6 +1314,11 @@
     "w": 400,
     "h": 400
   },
+  "word/briefe": {
+    "src": "img/word/briefe.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/brille": {
     "src": "img/word/brille.webp",
     "w": 400,
@@ -1319,6 +1344,21 @@
     "w": 400,
     "h": 400
   },
+  "word/butter": {
+    "src": "img/word/butter.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/chor": {
+    "src": "img/word/chor.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/christbaum": {
+    "src": "img/word/christbaum.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/dach": {
     "src": "img/word/dach.webp",
     "w": 400,
@@ -1329,13 +1369,63 @@
     "w": 400,
     "h": 400
   },
+  "word/daumen": {
+    "src": "img/word/daumen.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/decke": {
+    "src": "img/word/decke.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/diebe": {
+    "src": "img/word/diebe.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/drachen": {
+    "src": "img/word/drachen.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/ei": {
     "src": "img/word/ei.webp",
     "w": 400,
     "h": 400
   },
+  "word/eimer": {
+    "src": "img/word/eimer.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/eis": {
+    "src": "img/word/eis.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/engel": {
+    "src": "img/word/engel.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/eule": {
+    "src": "img/word/eule.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/euro": {
+    "src": "img/word/euro.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/feuer": {
     "src": "img/word/feuer.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/fieber": {
+    "src": "img/word/fieber.webp",
     "w": 400,
     "h": 400
   },
@@ -1364,8 +1454,18 @@
     "w": 400,
     "h": 400
   },
+  "word/floss": {
+    "src": "img/word/floss.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/fluegel": {
     "src": "img/word/fluegel.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/fluss": {
+    "src": "img/word/fluss.webp",
     "w": 400,
     "h": 400
   },
@@ -1409,6 +1509,11 @@
     "w": 400,
     "h": 400
   },
+  "word/gesicht": {
+    "src": "img/word/gesicht.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/giesskanne": {
     "src": "img/word/giesskanne.webp",
     "w": 400,
@@ -1421,6 +1526,11 @@
   },
   "word/glas-viele": {
     "src": "img/word/glas-viele.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/glatze": {
+    "src": "img/word/glatze.webp",
     "w": 400,
     "h": 400
   },
@@ -1454,6 +1564,16 @@
     "w": 400,
     "h": 400
   },
+  "word/hecke": {
+    "src": "img/word/hecke.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/himmel": {
+    "src": "img/word/himmel.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/hose": {
     "src": "img/word/hose.webp",
     "w": 400,
@@ -1481,6 +1601,11 @@
   },
   "word/insel": {
     "src": "img/word/insel.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/jacke": {
+    "src": "img/word/jacke.webp",
     "w": 400,
     "h": 400
   },
@@ -1519,6 +1644,11 @@
     "w": 400,
     "h": 400
   },
+  "word/kirche": {
+    "src": "img/word/kirche.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/kirsche": {
     "src": "img/word/kirsche.webp",
     "w": 400,
@@ -1539,6 +1669,11 @@
     "w": 400,
     "h": 400
   },
+  "word/klinke": {
+    "src": "img/word/klinke.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/knie": {
     "src": "img/word/knie.webp",
     "w": 400,
@@ -1546,6 +1681,11 @@
   },
   "word/koenig": {
     "src": "img/word/koenig.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/koffer": {
+    "src": "img/word/koffer.webp",
     "w": 400,
     "h": 400
   },
@@ -1589,6 +1729,11 @@
     "w": 400,
     "h": 400
   },
+  "word/leiter": {
+    "src": "img/word/leiter.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/loeffel": {
     "src": "img/word/loeffel.webp",
     "w": 400,
@@ -1621,6 +1766,11 @@
   },
   "word/maus-viele": {
     "src": "img/word/maus-viele.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/messer": {
+    "src": "img/word/messer.webp",
     "w": 400,
     "h": 400
   },
@@ -1671,6 +1821,11 @@
   },
   "word/pinsel": {
     "src": "img/word/pinsel.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/puppe": {
+    "src": "img/word/puppe.webp",
     "w": 400,
     "h": 400
   },
@@ -1809,8 +1964,33 @@
     "w": 400,
     "h": 400
   },
+  "word/schaukel": {
+    "src": "img/word/schaukel.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/schiene": {
+    "src": "img/word/schiene.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/schiff": {
     "src": "img/word/schiff.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/schluessel": {
+    "src": "img/word/schluessel.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/schnecke": {
+    "src": "img/word/schnecke.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/schrank": {
+    "src": "img/word/schrank.webp",
     "w": 400,
     "h": 400
   },
@@ -1834,8 +2014,23 @@
     "w": 400,
     "h": 400
   },
+  "word/sonne": {
+    "src": "img/word/sonne.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/spiegel": {
     "src": "img/word/spiegel.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/spinne": {
+    "src": "img/word/spinne.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/stange": {
+    "src": "img/word/stange.webp",
     "w": 400,
     "h": 400
   },
@@ -1849,8 +2044,33 @@
     "w": 400,
     "h": 400
   },
+  "word/stift": {
+    "src": "img/word/stift.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/strasse": {
+    "src": "img/word/strasse.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/stuhl": {
     "src": "img/word/stuhl.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/suppe": {
+    "src": "img/word/suppe.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/taube": {
+    "src": "img/word/taube.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/teller": {
+    "src": "img/word/teller.webp",
     "w": 400,
     "h": 400
   },
@@ -1876,6 +2096,11 @@
   },
   "word/topf-viele": {
     "src": "img/word/topf-viele.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/treppe": {
+    "src": "img/word/treppe.webp",
     "w": 400,
     "h": 400
   },
@@ -1919,6 +2144,16 @@
     "w": 400,
     "h": 400
   },
+  "word/wasser": {
+    "src": "img/word/wasser.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/wetter": {
+    "src": "img/word/wetter.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/wiese": {
     "src": "img/word/wiese.webp",
     "w": 400,
@@ -1949,6 +2184,11 @@
     "w": 400,
     "h": 400
   },
+  "word/zangen": {
+    "src": "img/word/zangen.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/zaun": {
     "src": "img/word/zaun.webp",
     "w": 400,
@@ -1956,6 +2196,11 @@
   },
   "word/ziege": {
     "src": "img/word/ziege.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/ziegel": {
+    "src": "img/word/ziegel.webp",
     "w": 400,
     "h": 400
   },

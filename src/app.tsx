@@ -2,10 +2,11 @@ import { useEffect, useState } from 'preact/hooks'
 import { UpdatePrompt } from './UpdatePrompt.tsx'
 import { LANDS, type LandId } from './lands.ts'
 import { SEED } from './content/seed.ts'
+import { ARENA } from './content/arena-words.ts'
 import { GameProvider, useGame } from './engine/game.tsx'
-import { eggKind, goalFill, goalLeft, goalOf, isUnlocked, nextLand, pickDragon, STAGES, stepDue, UNLOCK_ORDER } from './engine/rewards.ts'
+import { arenaOpen, eggKind, goalFill, goalLeft, goalOf, isUnlocked, nextLand, pickDragon, STAGES, stepDue, UNLOCK_ORDER } from './engine/rewards.ts'
 import { atmosphereHere } from './engine/sfx.ts'
-import { emptyProfile } from './engine/storage.ts'
+import { emptyProfile, saveProfile } from './engine/storage.ts'
 import type { Dragon, Profile } from './engine/types.ts'
 import { Collection } from './screens/Collection.tsx'
 import { Flight } from './screens/Flight.tsx'
@@ -17,6 +18,7 @@ import { T } from './strings.ts'
 import { Reward, type RewardGoal } from './screens/Reward.tsx'
 import { Session } from './screens/Session.tsx'
 import { Welcome } from './screens/Welcome.tsx'
+import { Arena } from './screens/Arena.tsx'
 
 // The game runs on the engine with the seed content (Part 5) and the reward loop (Part 6).
 // `#/vorschau` lists every key screen with demo data for review; `#/<screen>` opens one.
@@ -50,6 +52,12 @@ const SCREENS = {
   karte: 'Drachenkarte (Demo)',
   flug: 'Drachenflug zum Ei',
   'flug-wieder': 'Drachenflug von der Karte',
+  arena: 'Arena',
+  'arena-intro': 'Arena, Krake taucht auf (Demo)',
+  'arena-kampf': 'Arena, Kampf (Demo)',
+  'arena-sieg': 'Arena, Krake flieht (Demo)',
+  'arena-pokal': 'Arena, Belohnung mit Trophäe (Demo)',
+  'demo-drache': 'Testprofil: großer Drache (nur Dev)',
 } as const
 type Screen = keyof typeof SCREENS
 
@@ -64,6 +72,9 @@ function useRoute() {
   }, [])
   return r
 }
+
+/** Land items and the Arena's (Part 18), loaded and stored together. */
+const ITEMS = [...SEED, ...ARENA]
 
 const go = (r: string) => (location.hash = `#/${r}`)
 
@@ -135,6 +146,8 @@ function HomeScreen() {
       ambient={p.ambient}
       onSound={game.setSound}
       onAmbient={game.setAmbient}
+      arena={{ open: arenaOpen(p), beaten: !!p.trophies?.includes('krake') }}
+      onArena={() => go('arena')}
     />
   )
 }
@@ -163,6 +176,33 @@ function LandScreen({ land }: { land: LandId }) {
     if (!isUnlocked(profile, land)) go('')
   }, [])
   return isUnlocked(profile, land) ? <Session key={land} type={land} onExit={() => go('')} /> : null
+}
+
+/**
+ * Dev server only: gives this browser's profile a grown dragon, so the real Arena (and the
+ * flight from its card) can be tried without playing to the first hatch. Never in a build.
+ */
+function DevDragon() {
+  const { profile } = useGame().data
+  useEffect(() => {
+    if (!import.meta.env.DEV) {
+      go('')
+      return
+    }
+    const has = profile.dragons.some((d) => d.stage === 'grown')
+    const dragon: Dragon = { id: `dev-${Date.now()}`, kind: 'perle', name: 'Perla', hatchedAt: Date.now(), stage: 'grown' }
+    const next: Profile = {
+      ...profile,
+      childName: profile.childName || 'Testkind',
+      dragons: has ? profile.dragons : [...profile.dragons, dragon],
+      unlockedWorlds: profile.unlockedWorlds.includes('umlaut') ? profile.unlockedWorlds : [...profile.unlockedWorlds, 'umlaut'],
+    }
+    void saveProfile(next).then(() => {
+      location.hash = '#/'
+      location.reload()
+    })
+  }, [])
+  return null
 }
 
 function CollectionScreen() {
@@ -202,6 +242,9 @@ const DEMO: Profile = {
 /** The demo after Blubb is grown too: the next egg fills. */
 const DEMO_EGG: Profile = { ...DEMO, dragons: DEMO.dragons.map((d) => ({ ...d, stage: 'grown' })) }
 
+/** A grown dragon for the Arena previews (the profile may have none yet). */
+const DEMO_FIGHTER: Dragon = { id: 'demo', kind: 'perle', name: 'Perla', hatchedAt: 0, stage: 'grown' }
+
 const demoReward = (goal: RewardGoal, filled: number, ready = false, perfect = false) => (
   <Reward perfect={perfect} score={perfect ? 10 : 9} total={10} crystals={26} bonus={10} goal={goal} filled={filled} of={100} ready={ready} onAgain={noop} onHome={noop} onReady={noop} />
 )
@@ -223,6 +266,8 @@ const demoHome = (p: Profile) => (
     ambient={false}
     onSound={noop}
     onAmbient={noop}
+    arena={{ open: true, beaten: false }}
+    onArena={noop}
   />
 )
 
@@ -276,6 +321,18 @@ function render(s: Screen) {
       return <Flight key={s} kind="wrack" name="Funkel" egg="tang" onDone={noop} />
     case 'flug-wieder':
       return <Flight key={s} kind="perle" name="Perla" onDone={noop} />
+    case 'arena':
+      return <Arena onExit={() => go('')} />
+    case 'arena-intro':
+      return <Arena key={s} demo={DEMO_FIGHTER} onExit={noop} />
+    case 'arena-kampf':
+      return <Arena key={s} start="fight" demo={DEMO_FIGHTER} onExit={noop} />
+    case 'arena-sieg':
+      return <Arena key={s} start="won" demo={DEMO_FIGHTER} onExit={noop} />
+    case 'demo-drache':
+      return <DevDragon />
+    case 'arena-pokal':
+      return <Reward score={8} total={10} crystals={24} bonus={10} goal={{ egg: 'tang' }} filled={64} of={100} ready={false} trophy={{ name: 'Tintenkrake', line: T.trophyNew }} onAgain={noop} onHome={noop} onReady={noop} />
   }
 }
 
@@ -291,7 +348,7 @@ export function App() {
             <a href={`#/${s}`}>{SCREENS[s]}</a>
           ))}
         </nav>
-        {(Object.keys(SCREENS) as Screen[]).map((s) => (
+        {(Object.keys(SCREENS) as Screen[]).filter((s) => s !== 'demo-drache').map((s) => (
           <div class="preview-screen" id={`v-${s}`}>
             {render(s)}
           </div>
@@ -305,7 +362,7 @@ export function App() {
   }
 
   return (
-    <GameProvider seed={SEED}>
+    <GameProvider seed={ITEMS}>
       {body}
       <UpdatePrompt />
     </GameProvider>

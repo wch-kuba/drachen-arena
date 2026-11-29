@@ -238,3 +238,69 @@ export const FLIGHT_PROMPTS: Record<string, string> = {
   kelp: 'A tall bunch of kelp seaweed growing straight up from the bottom, six long wavy leaves in olive and emerald green with small air bladders. Cut flat at the very bottom.',
   fish: 'A small school of five little silver-turquoise fish swimming toward the left, seen from the side, spread out loosely.',
 }
+
+/** Arena monsters (Part 18): wild sea monsters the child's dragon fights. Menacing, never gory;
+ *  dark ink against the dragon's gold light. Each faces left (it sits on the right of the fight). */
+export const BOSS_PROMPTS: Record<string, string> = {
+  krake:
+    "A giant ink-dark deep-sea octopus monster, the villain of an adventure story for a 7-year-old boy who loves dragons. Huge domed head, deep indigo and ink-black skin with rows of small pale glowing bioluminescent spots, cold pale turquoise eyes that glow, a sly menacing frown. Eight thick curling tentacles with pale suckers, two raised as if ready to strike, the rest curling below it. Wisps of dark ink cloud drift around its tentacles. Seen from the side, facing left. Menacing and powerful, but not gory and not horror: no blood, no teeth dripping, no gore. Full figure, floating, nothing else in the picture.",
+}
+
+/**
+ * Arena word pictures (Part 18): Fehlerzauber shows the word's picture over the monster's spell,
+ * so a misspelling can never be read as another word. Our own descriptions. Words a picture
+ * would mislead on (verbs, days, feelings, people, a picture that reads as another word) have
+ * none: `ARENA_NO_PICTURE` in arena-words.ts; the word is read aloud for them instead.
+ */
+export const ARENA_PICTURES: Record<string, string> = {
+  auge: 'one big friendly cartoon eye with a turquoise iris and eyelashes, seen from the front, nothing else',
+  schaukel: 'a wooden swing seat hanging on two ropes from a short wooden frame',
+  taube: 'a grey pigeon standing, seen from the side',
+  daumen: 'a hand making a thumbs-up gesture, the thumb clearly pointing up',
+  eimer: 'a red plastic bucket with a handle',
+  leiter: 'a wooden ladder standing upright, leaning slightly',
+  bein: 'one cartoon leg in short trousers with a sneaker, from the knee down to the foot, standing',
+  eis: 'an ice cream cone with two scoops, strawberry and vanilla',
+  eule: 'a brown owl with big round eyes sitting on a short branch',
+  euro: 'one shiny gold euro coin with a large € sign on it',
+  fieber: 'a medical thermometer showing a high red reading, with small heat lines around it',
+  briefe: 'three paper envelopes with stamps, fanned out, clearly more than one letter',
+  diebe: 'two sneaky cartoon burglars in striped shirts and black eye masks tiptoeing with a sack, funny, not scary',
+  schiene: 'a short straight piece of railway track: two metal rails on wooden sleepers',
+  ziegel: 'one red clay roof tile, slightly curved',
+  stift: 'one colored pencil with a sharpened tip',
+  strasse: 'a short piece of asphalt road with white dashed lines in the middle, seen from above at an angle',
+  floss: 'a small raft made of tied wooden logs with a little mast and a square sail, floating on a bit of water',
+  fluss: 'a blue river winding through green grass between two banks, a small landscape strip',
+  wetter: 'a weather symbol: a sun half behind a cloud, with a few raindrops falling from the cloud',
+  wasser: 'a big clear blue water drop with a small splash',
+  sonne: 'a bright yellow sun with rays and a friendly smile',
+  teller: 'an empty round white plate, seen from slightly above',
+  treppe: 'a short wooden staircase with five steps and a handrail, seen from the side',
+  schluessel: 'one old golden key',
+  butter: 'a block of yellow butter on a small dish, a knife resting beside it',
+  puppe: 'a toy doll with yellow braids in a blue dress',
+  suppe: 'a bowl of steaming orange soup with a spoon in it',
+  himmel: 'a piece of bright blue sky with two small white clouds, framed like a window into the sky',
+  koffer: 'a brown travel suitcase with a handle and two straps',
+  messer: 'one kitchen knife with a wooden handle, lying flat',
+  spinne: 'a black cartoon spider hanging from a silk thread, eight legs, friendly',
+  hecke: 'a green trimmed garden hedge, a short rectangular bush wall',
+  decke: 'a folded blue wool blanket with a pattern, lying flat',
+  schnecke: 'a snail with a spiral shell, crawling, feelers up',
+  jacke: 'a red zip-up jacket with a hood, laid flat',
+  glatze: 'the head of a smiling old man with a shiny bald head and a little grey hair at the sides',
+  klinke: 'a metal door handle (lever) on a small piece of wooden door',
+  bank: 'a wooden park bench with a backrest, seen from the front at an angle',
+  schrank: 'a tall wooden wardrobe with two doors, slightly open',
+  zangen: 'two metal pliers with red handles, lying crossed, clearly two of them',
+  engel: 'a small Christmas tree ornament angel with golden wings and a white dress',
+  stange: 'a long thin metal pole standing upright on a small round base',
+  christbaum: 'a decorated Christmas tree with colorful baubles and a star on top',
+  chor: 'a small choir of four children singing together, mouths open, holding song books',
+  gesicht: 'a happy child face seen from the front, simple, smiling',
+  kirche: 'a small white village church with a tall pointed tower and a bell',
+  drachen: 'a colorful diamond-shaped paper kite flying, with a long tail of bows on its string',
+}
+
+for (const [key, what] of Object.entries(ARENA_PICTURES)) PICTURE_PROMPTS[key] ??= what

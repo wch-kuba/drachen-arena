@@ -20,6 +20,9 @@ const TITLE: Record<ExerciseType, string> = {
   luecke: '3. Fehlende Buchstaben',
   kurzlang: '4. Kurze und lange Selbstlaute',
   ie: '5. Wörter mit ie',
+  fehler: 'Arena: Fehlerzauber',
+  diktat: 'Arena: Zauberspruch',
+  satz: 'Arena: Satzfalle',
 }
 
 const mark = (i: Item) => (i.tags?.includes('missed-on-test') ? ' ★' : '')

@@ -4,7 +4,7 @@ import { useGame } from '../engine/game.tsx'
 import { pickRound } from '../engine/leitner.ts'
 import { goalOf, ROUND_BONUS, stageBefore, STEP_COST } from '../engine/rewards.ts'
 import { roundCrystals, roundFirstTries, type Round } from '../engine/round.ts'
-import type { ExerciseType, Profile } from '../engine/types.ts'
+import type { LandType, Profile } from '../engine/types.ts'
 import { RoundPlayer } from './Exercise.tsx'
 import { Reward, type RewardGoal } from './Reward.tsx'
 
@@ -12,7 +12,7 @@ import { Reward, type RewardGoal } from './Reward.tsx'
 // Every finished item is saved at once, so closing the app mid-round keeps its crystals.
 // The round bonus and a full goal (ready egg, grown dragon) are saved when the round ends.
 
-export function Session({ type, onExit }: { type: ExerciseType; onExit: () => void }) {
+export function Session({ type, onExit }: { type: LandType; onExit: () => void }) {
   const { data, finishItem, finishRound } = useGame()
   const [n, setN] = useState(0)
   const [items, setItems] = useState(() => pickRound(data.items, data.progress, type, Date.now()))
@@ -60,10 +60,10 @@ export function Session({ type, onExit }: { type: ExerciseType; onExit: () => vo
 }
 
 /** A whole round with every item right on the first try. A handful of items is no round. */
-const isPerfect = (r: Round) => r.results.length >= 5 && r.results.length === r.items.length && roundFirstTries(r) === r.results.length
+export const isPerfect = (r: Round) => r.results.length >= 5 && r.results.length === r.items.length && roundFirstTries(r) === r.results.length
 
 /** The goal the summary shows. A dragon that just grew still shows its old size: Grow reveals it. */
-function rewardGoal(p: Profile): RewardGoal {
+export function rewardGoal(p: Profile): RewardGoal {
   const grew = p.pendingGrowth && p.dragons.find((d) => d.id === p.pendingGrowth!.id)
   if (grew) return { dragon: { ...grew, stage: stageBefore(grew.stage) } }
   const goal = goalOf(p)

@@ -2,6 +2,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { SEED } from './seed.ts'
+import { ARENA } from './arena-words.ts'
 import { DRAGON_LOOKS, LAND_PROMPTS, PICTURE_PROMPTS } from './picture-prompts.ts'
 import { DRAGONS } from './dragons.ts'
 import { LANDS } from '../lands.ts'
@@ -94,7 +95,8 @@ describe('seed', () => {
   })
 
   it('gives every picture word a picture description, and no extras', () => {
-    const keys = new Set(SEED.flatMap((i) => (i.image ? [i.image] : [])))
+    // Land items and the Arena's Fehlerzauber words (Part 18) share the word pictures.
+    const keys = new Set([...SEED, ...ARENA].flatMap((i) => (i.image ? [i.image] : [])))
     for (const t of ['mehrzahl', 'luecke'] as const) expect(of(t).every((i) => i.image)).toBe(true)
     expect([...keys].sort()).toEqual(Object.keys(PICTURE_PROMPTS).sort())
   })

@@ -5,18 +5,20 @@ import { useContext, useEffect, useRef, useState } from 'preact/hooks'
 import { initVoice } from './audio.ts'
 import { initSfx, setAmbient, setSound } from './sfx.ts'
 import { record } from './leitner.ts'
-import { addCrystals, endRound, FAVORITE_BOX, hatch, learnWord, seeGrowth, takeStep } from './rewards.ts'
+import { addCrystals, beatMonster, endRound, FAVORITE_BOX, hatch, learnWord, seeGrowth, takeStep } from './rewards.ts'
 import { favoriteWord } from './words.ts'
 import type { Result } from './round.ts'
 import { load, requestPersist, saveProfile, saveProgress, type Data } from './storage.ts'
-import type { ExerciseType, Item, Profile } from './types.ts'
+import type { Item, LandType, Profile } from './types.ts'
 
 interface Game {
   data: Data
   /** Save one finished item: progress box and crystals, right away. */
   finishItem: (r: Result) => void
   /** Round bonus and round count; a full goal becomes a ready egg or a grown dragon. */
-  finishRound: (land: ExerciseType) => void
+  finishRound: (land: LandType) => void
+  /** Arena round done: the same round bonus and step as any round; a beaten monster becomes a trophy. */
+  finishArena: (monster?: string) => void
   /** The child named the dragon in the ready egg. */
   hatchDragon: (name: string) => void
   /** The child has seen the dragon grow. */
@@ -82,6 +84,7 @@ export function GameProvider({ seed, children }: { seed: Item[]; children: Compo
     data,
     finishItem,
     finishRound: (land) => changeProfile((p) => endRound(p, land)),
+    finishArena: (monster) => changeProfile((p) => (monster ? beatMonster(endRound(p), monster) : endRound(p))),
     hatchDragon: (name) => changeProfile((p) => hatch(p, name, Date.now())),
     seeGrowth: () => changeProfile(seeGrowth),
     takeStep: () => changeProfile(takeStep),

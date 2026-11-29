@@ -34,6 +34,8 @@ Product facts live in [PRODUCT.md](PRODUCT.md).
   Open from the start: short nouns, verbs, adjectives; pick a big or small first letter; the answer names the word kind.
 - [ ] **Part 17 – Reading grotto** → [plan/v1-17-reading-grotto.md](plan/v1-17-reading-grotto.md)
   Flaschenpost: read sentences, pick the ending that fits the picture or the right word of a look-alike pair. Open from the start.
+- [ ] **Part 18 – Arena** → [plan/v1-18-arena.md](plan/v1-18-arena.md)
+  The child's dragon fights a sea monster; every task is a misspelled spell to type right. Words from the school list.
 
 ## v2 – Parent panel
 

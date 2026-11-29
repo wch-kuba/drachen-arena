@@ -4,7 +4,9 @@ import { cardSay } from '../content/speech.ts'
 import { eggKind, goalFill, goalLeft, growing } from '../engine/rewards.ts'
 import type { Dragon, Profile } from '../engine/types.ts'
 import { T } from '../strings.ts'
-import { DragonPic, EggPic, EggSlot, IconBack, IconFlip } from '../ui/art.tsx'
+import { DragonPic, EggPic, EggSlot, IconBack, IconFlip, Trophy } from '../ui/art.tsx'
+import { MONSTERS } from '../content/monsters.ts'
+import { pic } from '../ui/images.ts'
 import { Speak } from '../ui/Speak.tsx'
 
 // The dragon collection: each hatched dragon rests on its own small hoard in a niche of the
@@ -69,6 +71,26 @@ export function Collection({ profile, onBack, onFly, card }: Props) {
             </div>
           </div>
         ))}
+        {/* Arena trophies (Part 18): every monster, beaten ones on a gold plinth, the rest as a shadow. */}
+        {profile.dragons.length > 0 && (
+          <section class="trophies" aria-labelledby="trophies-title">
+            <h2 id="trophies-title">{T.trophies}</h2>
+            {MONSTERS.map((m) => {
+              const won = !!profile.trophies?.includes(m.id)
+              const p = pic(`boss/${m.id}`)
+              return (
+                <div class="trophy-slot" data-won={won ? '' : undefined}>
+                  <span class="trophy-art">
+                    {p && <img src={p.src} width={p.w} height={p.h} alt="" draggable={false} />}
+                    {won && <Trophy />}
+                  </span>
+                  <span class="niche-name">{won ? m.name : '?'}</span>
+                  <span class="niche-meta">{won ? m.card.power : T.trophyOpen}</span>
+                </div>
+              )
+            })}
+          </section>
+        )}
       </div>
       {shown && <DragonCard key={shown.id} dragon={shown} onClose={() => setOpen(undefined)} onFly={onFly && shown.stage === 'grown' ? () => onFly(shown) : undefined} />}
     </div>

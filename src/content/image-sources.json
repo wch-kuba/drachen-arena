@@ -1,4 +1,99 @@
 {
+  "img/arena/attack-auster.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-echo.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-flasche.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-koralle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-kristall.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-lagune.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-muschel.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-perle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-schatz.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-schaum.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-strudel.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-tang.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-tiefsee.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-wal.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-welle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-wrack.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/krake-flee.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/krake-hit.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/krake-idle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
   "img/backdrop/landscape.webp": {
     "model": "gpt-image-1.5",
     "prompt": "e115a6363bf7",
@@ -8,6 +103,11 @@
     "model": "gpt-image-1.5",
     "prompt": "e115a6363bf7",
     "made": "2026-11-04"
+  },
+  "img/boss/krake.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "be5d0b98813e",
+    "made": "2026-11-29"
   },
   "img/cave/einzahl.webp": {
     "model": "gpt-image-1.5",
@@ -1139,6 +1239,11 @@
     "prompt": "93e9ee7ddcbf",
     "made": "2026-11-04"
   },
+  "img/word/auge.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "b2c4162147e5",
+    "made": "2026-11-29"
+  },
   "img/word/auto.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "6f27d5a579e3",
@@ -1159,6 +1264,11 @@
     "prompt": "458638811375",
     "made": "2026-11-04"
   },
+  "img/word/bank.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "d9bd1fc487e3",
+    "made": "2026-11-29"
+  },
   "img/word/bauch.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "0806dcfd463a",
@@ -1173,6 +1283,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "b47e9c829cb9",
     "made": "2026-11-04"
+  },
+  "img/word/bein.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "6f230269adc6",
+    "made": "2026-11-29"
   },
   "img/word/bett.webp": {
     "model": "gpt-image-1-mini",
@@ -1214,6 +1329,11 @@
     "prompt": "e4c49fb9d381",
     "made": "2026-11-04"
   },
+  "img/word/briefe.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "34eac0a22f13",
+    "made": "2026-11-29"
+  },
   "img/word/brille.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "dc12f6b9707f",
@@ -1239,6 +1359,21 @@
     "prompt": "78615ff85ff7",
     "made": "2026-11-04"
   },
+  "img/word/butter.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "dcf1b692e9ea",
+    "made": "2026-11-29"
+  },
+  "img/word/chor.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "3ae69c7ec550",
+    "made": "2026-11-29"
+  },
+  "img/word/christbaum.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "5a64b17c247c",
+    "made": "2026-11-29"
+  },
   "img/word/dach-viele.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "106e6bce7d59",
@@ -1249,15 +1384,65 @@
     "prompt": "4ab4ed5f69a7",
     "made": "2026-11-04"
   },
+  "img/word/daumen.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "420d6fbd4cdd",
+    "made": "2026-11-29"
+  },
+  "img/word/decke.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "0d17f3411d67",
+    "made": "2026-11-29"
+  },
+  "img/word/diebe.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "d12f0bcfa5db",
+    "made": "2026-11-29"
+  },
+  "img/word/drachen.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "fe98ff0e9244",
+    "made": "2026-11-29"
+  },
   "img/word/ei.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "ae8f4cf353d8",
     "made": "2026-11-04"
   },
+  "img/word/eimer.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "91dc7744e52b",
+    "made": "2026-11-29"
+  },
+  "img/word/eis.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "0ccee02faf01",
+    "made": "2026-11-29"
+  },
+  "img/word/engel.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "07ad9a1d78cb",
+    "made": "2026-11-29"
+  },
+  "img/word/eule.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "637231e33c18",
+    "made": "2026-11-29"
+  },
+  "img/word/euro.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "2895b0a566fc",
+    "made": "2026-11-29"
+  },
   "img/word/feuer.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "6f5629c860e9",
     "made": "2026-11-04"
+  },
+  "img/word/fieber.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "cdc4975ffe60",
+    "made": "2026-11-29"
   },
   "img/word/finger.webp": {
     "model": "gpt-image-1-mini",
@@ -1284,10 +1469,20 @@
     "prompt": "878d1645cd9f",
     "made": "2026-11-04"
   },
+  "img/word/floss.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "7e3b3a21083a",
+    "made": "2026-11-29"
+  },
   "img/word/fluegel.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "f67bca9c1dd5",
     "made": "2026-11-04"
+  },
+  "img/word/fluss.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "00570c37eb08",
+    "made": "2026-11-29"
   },
   "img/word/freund.webp": {
     "model": "gpt-image-1-mini",
@@ -1329,6 +1524,11 @@
     "prompt": "860ffc6bec14",
     "made": "2026-11-04"
   },
+  "img/word/gesicht.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "adc979f5233f",
+    "made": "2026-11-29"
+  },
   "img/word/giesskanne.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "84eea2e9d082",
@@ -1343,6 +1543,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "c89f049bf959",
     "made": "2026-11-04"
+  },
+  "img/word/glatze.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "bd7f8947c93b",
+    "made": "2026-11-29"
   },
   "img/word/haeuser.webp": {
     "model": "gpt-image-1-mini",
@@ -1374,6 +1579,16 @@
     "prompt": "7cb928dc187f",
     "made": "2026-11-04"
   },
+  "img/word/hecke.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "907db96e821f",
+    "made": "2026-11-29"
+  },
+  "img/word/himmel.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "98a595d16348",
+    "made": "2026-11-29"
+  },
   "img/word/hose.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "be9711a0165b",
@@ -1403,6 +1618,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "8665bfde3564",
     "made": "2026-11-04"
+  },
+  "img/word/jacke.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "c672ca3ce40c",
+    "made": "2026-11-29"
   },
   "img/word/kaefer.webp": {
     "model": "gpt-image-1-mini",
@@ -1439,6 +1659,11 @@
     "prompt": "ca46966bd602",
     "made": "2026-11-04"
   },
+  "img/word/kirche.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "db4c1bb8c5c4",
+    "made": "2026-11-29"
+  },
   "img/word/kirsche.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "de99b4012933",
@@ -1459,6 +1684,11 @@
     "prompt": "f0eb95ee2655",
     "made": "2026-11-04"
   },
+  "img/word/klinke.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "e1b2b8f418c1",
+    "made": "2026-11-29"
+  },
   "img/word/knie.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "3e8b4b36fb1c",
@@ -1468,6 +1698,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "b28b0fe76a4b",
     "made": "2026-11-04"
+  },
+  "img/word/koffer.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "a5bb43e61329",
+    "made": "2026-11-29"
   },
   "img/word/kopf.webp": {
     "model": "gpt-image-1-mini",
@@ -1509,6 +1744,11 @@
     "prompt": "6a400d789dcd",
     "made": "2026-11-04"
   },
+  "img/word/leiter.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "3844d2b97458",
+    "made": "2026-11-29"
+  },
   "img/word/loeffel.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "80fd0c432d4f",
@@ -1543,6 +1783,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "3b96aa569d01",
     "made": "2026-11-04"
+  },
+  "img/word/messer.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "5cbd0041b4ed",
+    "made": "2026-11-29"
   },
   "img/word/milch.webp": {
     "model": "gpt-image-1-mini",
@@ -1593,6 +1838,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "dd172da7c369",
     "made": "2026-11-04"
+  },
+  "img/word/puppe.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "3cf0d3c7a991",
+    "made": "2026-11-29"
   },
   "img/word/rad-viele.webp": {
     "model": "gpt-image-1-mini",
@@ -1729,10 +1979,35 @@
     "prompt": "6b2c816025d8",
     "made": "2026-11-04"
   },
+  "img/word/schaukel.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "2ee15bd6820e",
+    "made": "2026-11-29"
+  },
+  "img/word/schiene.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "3a873f44c541",
+    "made": "2026-11-29"
+  },
   "img/word/schiff.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "529e41f4f440",
     "made": "2026-11-04"
+  },
+  "img/word/schluessel.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "a2336308c0b0",
+    "made": "2026-11-29"
+  },
+  "img/word/schnecke.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "c0dd895ca25b",
+    "made": "2026-11-29"
+  },
+  "img/word/schrank.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "f3f0a9b738e1",
+    "made": "2026-11-29"
   },
   "img/word/schuessel.webp": {
     "model": "gpt-image-1-mini",
@@ -1754,10 +2029,25 @@
     "prompt": "9eb014f32129",
     "made": "2026-11-04"
   },
+  "img/word/sonne.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "f00151368039",
+    "made": "2026-11-29"
+  },
   "img/word/spiegel.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "2175d48c53ad",
     "made": "2026-11-04"
+  },
+  "img/word/spinne.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "18151c77beed",
+    "made": "2026-11-29"
+  },
+  "img/word/stange.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "17cae79b64ff",
+    "made": "2026-11-29"
   },
   "img/word/stiefel.webp": {
     "model": "gpt-image-1-mini",
@@ -1769,10 +2059,35 @@
     "prompt": "aa1cff4ff6ef",
     "made": "2026-11-04"
   },
+  "img/word/stift.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "10431ef7a8b4",
+    "made": "2026-11-29"
+  },
+  "img/word/strasse.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "b00d968b0397",
+    "made": "2026-11-29"
+  },
   "img/word/stuhl.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "5e5fc32c4c74",
     "made": "2026-11-04"
+  },
+  "img/word/suppe.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "5f92768e1bee",
+    "made": "2026-11-29"
+  },
+  "img/word/taube.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "0c172c48c59a",
+    "made": "2026-11-29"
+  },
+  "img/word/teller.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "624ad9263151",
+    "made": "2026-11-29"
   },
   "img/word/teufel.webp": {
     "model": "gpt-image-1-mini",
@@ -1798,6 +2113,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "d583f94d19fb",
     "made": "2026-11-04"
+  },
+  "img/word/treppe.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "64e6c69ed1a2",
+    "made": "2026-11-29"
   },
   "img/word/tuer.webp": {
     "model": "gpt-image-1-mini",
@@ -1839,6 +2159,16 @@
     "prompt": "fe6028ad9858",
     "made": "2026-11-04"
   },
+  "img/word/wasser.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "002f4aef5057",
+    "made": "2026-11-29"
+  },
+  "img/word/wetter.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "e595e026da5c",
+    "made": "2026-11-29"
+  },
   "img/word/wiese.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "7f8fef3f1100",
@@ -1869,6 +2199,11 @@
     "prompt": "308111bec956",
     "made": "2026-11-04"
   },
+  "img/word/zangen.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "ebf842a454e4",
+    "made": "2026-11-29"
+  },
   "img/word/zaun.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "5da7d70a9690",
@@ -1878,6 +2213,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "0ebac8ace040",
     "made": "2026-11-04"
+  },
+  "img/word/ziegel.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "99edabfb2f58",
+    "made": "2026-11-29"
   },
   "img/word/zimmer.webp": {
     "model": "gpt-image-1-mini",

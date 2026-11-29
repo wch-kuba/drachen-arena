@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DRAGONS } from '../src/content/dragons.ts'
-import { BACKDROP_PROMPT, CAVE_PROMPT, DRAGON_LOOKS, FLIGHT_PROMPTS, FLY_FACES_LEFT, FLY_POSE, HOARD_PROMPT, HOARD_SIZES, LAND_PROMPTS, PICTURE_PROMPTS, PROP_PROMPTS } from '../src/content/picture-prompts.ts'
+import { BACKDROP_PROMPT, CAVE_PROMPT, DRAGON_LOOKS, BOSS_PROMPTS, FLIGHT_PROMPTS, FLY_FACES_LEFT, FLY_POSE, HOARD_PROMPT, HOARD_SIZES, LAND_PROMPTS, PICTURE_PROMPTS, PROP_PROMPTS } from '../src/content/picture-prompts.ts'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const RAW = join(ROOT, 'art-raw')
@@ -42,8 +42,8 @@ const STYLE = (() => {
 // ------------------------------------------------------------------------------------------------
 // Jobs
 
-type Group = 'word' | 'dragon' | 'pose' | 'egg' | 'land' | 'icon' | 'prop' | 'cave' | 'backdrop' | 'fly' | 'flight'
-const GROUPS: Group[] = ['word', 'dragon', 'pose', 'egg', 'land', 'icon', 'prop', 'cave', 'backdrop', 'fly', 'flight']
+type Group = 'word' | 'dragon' | 'pose' | 'egg' | 'land' | 'icon' | 'prop' | 'cave' | 'backdrop' | 'fly' | 'flight' | 'boss'
+const GROUPS: Group[] = ['word', 'dragon', 'pose', 'egg', 'land', 'icon', 'prop', 'cave', 'backdrop', 'fly', 'flight', 'boss']
 
 type Model = 'gpt-image-1-mini' | 'gpt-image-1.5'
 type Size = '1024x1024' | '1536x1024' | '1024x1536'
@@ -77,6 +77,8 @@ const HERO_STYLE = STYLE.replace('Friendly, rounded shapes', 'Bold, dynamic shap
   .replace('Cute, calm, never scary.', 'Heroic and exciting, never gory.')
   // Each dragon has its own colors (DRAGON_LOOKS); outline, texture and light keep them one family.
   .replace(/Palette: [^.]*\([^)]*\)[^.]*\./, "Use this dragon's own colors given below.")
+/** Arena monsters: bold like the dragons, in their own dark colors; outline, texture and light stay. */
+const BOSS_STYLE = HERO_STYLE.replace("Use this dragon's own colors given below.", 'Use the colors given below.')
 /** Eggs: the world style, but in the dragon's own colors. */
 const OWN_COLORS = STYLE.replace(/Palette: [^.]*\([^)]*\)[^.]*\./, "Use the colors of the dragon in the reference image.")
 const DRAGON_BASE =
@@ -100,7 +102,7 @@ function jobs(): Job[] {
   const list: Job[] = []
   const add = (j: Omit<Job, 'prompt'> & { note: string }) => {
     const { note, ...rest } = j
-    const style = j.group === 'dragon' || j.group === 'pose' || j.group === 'fly' ? HERO_STYLE : j.group === 'egg' ? OWN_COLORS : STYLE
+    const style = j.group === 'boss' ? BOSS_STYLE : j.group === 'dragon' || j.group === 'pose' || j.group === 'fly' ? HERO_STYLE : j.group === 'egg' ? OWN_COLORS : STYLE
     list.push({ ...rest, prompt: `${style}\n\n${note}` })
   }
   for (const [key, what] of Object.entries(PICTURE_PROMPTS))
@@ -127,6 +129,9 @@ function jobs(): Job[] {
     if (key !== 'map')
       add({ group: 'cave', key, label: what, model: 'gpt-image-1.5', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: CAVE_PROMPT(what.replace(/^[^:]*: /, '')) })
   // What the dragon flies past (Part 6b): single pieces, placed along the flight by the app.
+  // Arena monsters (Part 18): wide, faces left, kept in its own shape like the flight art.
+  for (const [key, what] of Object.entries(BOSS_PROMPTS))
+    add({ group: 'boss', key, label: key, model: 'gpt-image-1.5', size: '1536x1024', quality: 'medium', transparent: true, variants: 2, note: what })
   for (const [key, what] of Object.entries(FLIGHT_PROMPTS))
     add({ group: 'flight', key, label: key, model: 'gpt-image-1.5', size: key === 'pillar' || key === 'kelp' ? '1024x1536' : '1024x1024', quality: 'medium', transparent: true, variants: 2, note: what })
   for (const [key, size] of [['portrait', '1024x1536'], ['landscape', '1536x1024']] as const)
@@ -318,10 +323,10 @@ function build() {
     const png = join(tmp, `${j.group}-${j.key}.png`)
     // Transparent art: trim to the drawing, then sit it on a fixed canvas (bottom-aligned for
     // dragons, eggs and shells, so every stage and pose stands on the same ground line).
-    const box = { word: 400, dragon: 640, pose: 640, egg: 320, land: 0, icon: 0, prop: j.key.startsWith('hoard') ? 900 : 160, cave: 480, backdrop: 0, fly: 640, flight: 560 }[j.group]
+    const box = { word: 400, dragon: 640, pose: 640, egg: 320, land: 0, icon: 0, prop: j.key.startsWith('hoard') ? 900 : 160, cave: 480, backdrop: 0, fly: 640, flight: 560, boss: 720 }[j.group]
     if (j.transparent) {
       const gravity = j.group === 'word' || j.key === 'gem' ? 'center' : 'south'
-      if (j.group === 'fly' || j.group === 'flight')
+      if (j.group === 'fly' || j.group === 'flight' || j.group === 'boss')
         // Flight art keeps its own shape (a wide dragon, a tall pillar): trimmed, longest side = box.
         // The generator picks its own direction; every flying dragon must face right.
         // A plain trim stops at the faint haze around the drawing, so the box comes from the solid part.
@@ -356,6 +361,8 @@ function build() {
   const old = existsSync(SOURCES) ? JSON.parse(readFileSync(SOURCES, 'utf8')) : {}
   for (const k of Object.keys(sources)) if (old[k]?.prompt === sources[k].prompt) sources[k].made = old[k].made
   writeFileSync(MANIFEST, JSON.stringify(sortKeys(manifest), null, 2) + '\n')
+  // Sprite sheets from scripts/gen-flap.ts are recorded in the same file: keep them.
+  for (const [k, v] of Object.entries(old)) if (k.startsWith('img/flap/') && !(k in sources)) (sources as Record<string, unknown>)[k] = v
   writeFileSync(SOURCES, JSON.stringify(sortKeys(sources), null, 2) + '\n')
   const kb = Number(execFileSync('du', ['-sk', OUT]).toString().split('\t')[0])
   console.log(`${Object.keys(manifest).length} images, public/img ${(kb / 1024).toFixed(1)} MB`)

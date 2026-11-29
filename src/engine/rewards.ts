@@ -14,8 +14,11 @@ import type { Dragon, ExerciseType, Profile } from './types.ts'
 export const STEP_COST = 100
 export const ROUND_BONUS = 10
 
-/** Mehrzahl first, then its two umlaut lands: umlaut plurals are the child's biggest gap. One more land per step. */
-export const UNLOCK_ORDER: ExerciseType[] = ['mehrzahl', 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang']
+/** Open from the first start: Mehrzahl (the biggest gap) and Flaschenpost (reading, added 2026-11-29). */
+export const START_LANDS: ExerciseType[] = ['mehrzahl', 'lesen']
+
+/** Then Mehrzahl's two umlaut lands: umlaut plurals are the child's biggest gap. One more land per step. */
+export const UNLOCK_ORDER: ExerciseType[] = [...START_LANDS, 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang']
 
 /** Lands closed for now, whatever the profile says (Echo-Grotte: content not ready yet). */
 export const BLOCKED: ReadonlySet<ExerciseType> = new Set(['kurzlang'])

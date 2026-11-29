@@ -30,6 +30,8 @@ Product facts live in [PRODUCT.md](PRODUCT.md).
 
 - [ ] **Part 15 – Two plural grottos** → [plan/v1-15-plural-grottos.md](plan/v1-15-plural-grottos.md)
   Austernbank (does the vowel get dots?) and Strudel (plural → singular), each with its own dragon.
+- [ ] **Part 16 – Reading grotto** → [plan/v1-16-reading-grotto.md](plan/v1-16-reading-grotto.md)
+  Flaschenpost: read sentences, pick the ending that fits the picture or the right word of a look-alike pair. Open from the start.
 
 ## v2 – Parent panel
 

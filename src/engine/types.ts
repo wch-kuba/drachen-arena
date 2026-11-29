@@ -2,7 +2,7 @@
 
 import type { Stage } from './rewards.ts'
 
-export type ExerciseType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'luecke' | 'kurzlang' | 'ie'
+export type ExerciseType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'luecke' | 'kurzlang' | 'ie' | 'lesen'
 
 /** One question. Seed items ship with the app; parent items are added in v2. */
 export interface Item {
@@ -18,6 +18,9 @@ export interface Item {
   hint?: string
   /** Strudel (einzahl): the singular's article, shown before the answer cells. */
   article?: 'der' | 'die' | 'das'
+  /** Flaschenpost (lesen): the choices shown, the answer among them. A prompt with "_" is a
+   *  sentence with a gap (pick the word); without, it is a sentence start (pick the ending). */
+  options?: string[]
   /** Kurz oder lang: index of the target vowel in `prompt`. Default: the first vowel. */
   at?: number
   /** E.g. ["umlaut-plural"]. */

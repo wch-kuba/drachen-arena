@@ -10,6 +10,7 @@ import { Gem, GemPic, IconClose, IconLight } from '../ui/art.tsx'
 import { Speak } from '../ui/Speak.tsx'
 import { LautChoice, ShortLong } from './ex/Choice.tsx'
 import { Pearls } from './ex/Pearls.tsx'
+import { Read } from './ex/Read.tsx'
 import { Sentence } from './ex/Sentence.tsx'
 import { Typed } from './ex/Typed.tsx'
 
@@ -39,6 +40,8 @@ function viewFor(item: Item): (p: Play) => JSX.Element {
       return ShortLong
     case 'umlaut':
       return Pearls
+    case 'lesen':
+      return Read
     default:
       return Typed
   }

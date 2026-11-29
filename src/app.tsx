@@ -25,6 +25,7 @@ const SCREENS = {
   home: 'Grotte',
   laute: 'Laute',
   mehrzahl: 'Mehrzahl',
+  lesen: 'Flaschenpost',
   umlaut: 'Austernbank',
   einzahl: 'Strudel',
   luecke: 'Fehlende Buchstaben',
@@ -194,7 +195,7 @@ const DEMO: Profile = {
     { id: 'b', kind: 'wrack', name: 'Funkel', hatchedAt: 0, stage: 'grown' },
     { id: 'c', kind: 'tang', name: 'Blubb', hatchedAt: 0, stage: 'young' },
   ],
-  unlockedWorlds: ['mehrzahl', 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang'],
+  unlockedWorlds: ['mehrzahl', 'lesen', 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang'],
 }
 
 /** The demo after Blubb is grown too: the next egg fills. */
@@ -235,6 +236,7 @@ function render(s: Screen) {
     case 'luecke':
     case 'kurzlang':
     case 'ie':
+    case 'lesen':
       return <LandScreen land={s} />
     case 'drachen':
       return <CollectionScreen />

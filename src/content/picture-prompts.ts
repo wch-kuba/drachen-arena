@@ -121,6 +121,28 @@ export const PICTURE_PROMPTS: Record<string, string> = {
   finger: 'one hand with only the index finger pointing up, close-up',
   zimmer: "a child's bedroom: a bed, a window and a rug",
   insel: 'one small island with sand and one palm tree, sea around it',
+  // Flaschenpost, Ende finden (Part 16): a scene that shows the right ending, keyed satz-<id>.
+  // Each scene must rule out the other two endings at a glance (they are listed in seed.ts).
+  'satz-katze': 'one cat curled up asleep on a big soft square pillow, eyes closed, no mouse, no ladder',
+  'satz-eule': 'one owl sitting on a branch of a tree at night, wings folded, not flying, no mouse',
+  'satz-mann': 'one grown-up man climbing up a wooden ladder leaning against a house wall, no bench, no suitcase',
+  'satz-maedchen': 'one girl sitting on a swing hanging from a tree, holding the ropes, nothing in her hands, no doll, no food',
+  'satz-junge': 'one boy on a windy meadow holding the string of a colorful paper kite flying high in the sky, no ice cream, no stairs',
+  'satz-schnecke': 'one garden snail with a shell sitting on a step of an outdoor stone staircase, no hedge, no lettuce',
+  'satz-taube': 'one grey pigeon sitting on top of a short wooden garden fence, no water, no bread',
+  'satz-spinne': 'one spider in the middle of a round spider web it is spinning, between two twigs, no bucket, no plate',
+  'satz-kinder': 'a small group of four children standing in a row singing together from song sheets, mouths open, in a school hall, no desks, no water',
+  'satz-baer': 'one brown bear standing in a shallow river holding a fish in its mouth, no cave, no tree climbing',
+  'satz-maus': 'one small grey mouse sitting inside a metal bucket, peeking over the rim, no cheese, no plate',
+  'satz-kind': 'one child lying sick in bed under a blanket with a thermometer in its mouth and red cheeks, no suitcase, no toothbrush',
+  'satz-opa': 'one bald grandfather with glasses sitting on a park bench reading a newspaper, no bicycle, no watering can',
+  'satz-floss': 'two children on a small wooden raft made of logs floating down a calm river, one with a long pole, no sand castle',
+  'satz-lehrerin': 'one woman teacher writing with chalk on a green school blackboard, the board shows only squiggles, no letters, no coffee cup',
+  'satz-hund': 'one dog in mid-jump over a low wooden garden fence, no blanket, no postman',
+  'satz-vater': 'one father carrying a big heavy suitcase with both hands, leaning to one side, no table, no knife',
+  'satz-oma': 'one grandmother setting plates on a kitchen table, no armchair, no onion',
+  'satz-drache': 'one big fierce grown-up dragon like a real dragon from a legend, sharp horns, spiky back, strong claws, wings folded, standing on rocks and breathing a long stream of fire to the side; powerful and cool, not a baby, not cuddly, not smiling; not flying, no treasure',
+  'satz-mutter': 'one mother at a kitchen counter cutting a brown onion on a wooden board with a knife, a little tear on her cheek, no cake, no flowers',
 }
 
 /**
@@ -130,6 +152,7 @@ export const PICTURE_PROMPTS: Record<string, string> = {
  * Perle is the classic turquoise-and-gold reference.
  */
 export const DRAGON_LOOKS: Record<string, string> = {
+  flasche: 'Type: kraken dragon, a dragon head and neck on a strong octopus-like body with eight long curling tentacle arms, two webbed fin-wings on its back, no legs. Colors: deep ink-indigo with dark-teal suckers and a pale sea-green underside. Signature: glowing gold ink trails along its tentacle tips, like writing in the water.',
   auster: 'Type: crab dragon, a heavily armored dragon low on six jointed legs like a giant crab, two huge pincer claws in front, short powerful wings folded on its back. Colors: dark slate blue-grey armor plates, pearl-white belly and claw tips. Signature: two glowing white pearls set side by side on its brow.',
   strudel: 'Type: hammerhead sea dragon, a muscular shark-like body with a wide hammer-shaped head, a tall dorsal fin, two strong front legs and two fin-wings, a powerful shark tail. Colors: steel-grey back, deep teal flanks, pale belly. Signature: a glowing turquoise whirlpool spiral pattern swirling down its back to the tail.',
   perle: 'Type: classic western dragon, four legs and two wings. Colors: turquoise scales, light turquoise wings, gold belly plates, gold horns and spines. Signature: a small pearl on its forehead.',
@@ -150,6 +173,7 @@ export const DRAGON_LOOKS: Record<string, string> = {
 export const LAND_PROMPTS: Record<string, string> = {
   laute: 'Kristallhöhle: an underwater crystal cave with large glowing turquoise and sea-glass crystals growing from the rock.',
   mehrzahl: 'Perlenriff: a sunny shallow reef with giant open shells full of pearls, soft corals and sand.',
+  lesen: 'Flaschenpost: a quiet sandy cove on the sea floor where old glass bottles with rolled paper messages inside lie half buried in the sand and drift in the water, glowing softly. No text, no letters.',
   umlaut: 'Austernbank: an oyster bed on the sea floor, big rough oysters lying open with glowing pearls inside, pairs of pearls glinting in the sand.',
   einzahl: 'Strudel: a swirling whirlpool in a teal sea cave, a spiral current pulling sand, shells and bubbles toward one glowing center.',
   luecke: 'Schiffswrack: a friendly old wooden shipwreck on the sea floor, with an open treasure chest and seaweed.',

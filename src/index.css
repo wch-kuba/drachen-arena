@@ -3589,3 +3589,103 @@ button.niche:active .niche-arch {
     display: inline;
   }
 }
+
+/* ---------- Flaschenpost: read a sentence, tap what fits (Part 16) ---------- */
+
+/* The sentence is the task: Prompt-sized, wrapping on whole words, the gap kept with its neighbors. */
+.read-sentence {
+  max-width: 28ch;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.read-sentence[data-nudge] {
+  animation: nudge 420ms var(--ease-out);
+}
+
+/* The gap: an empty answer cell inside the line, as wide as the longest option. */
+.read-slot {
+  display: inline-block;
+  min-width: calc(var(--slot-ch) * 0.62em);
+  height: 1.25em;
+  margin: 0 0.06em 0 0.1em;
+  vertical-align: -0.2em;
+  border: 3px dashed var(--tq-700);
+  border-radius: var(--radius-letter);
+  background: rgb(5 38 44 / 0.06);
+}
+
+/* Ende finden: the ending is longer than one word, so the gap is a short slot until filled. */
+.read-sentence:not([data-gap]) .read-slot:not([data-filled]) {
+  min-width: 3.2em;
+}
+
+/* Filled: the right word or ending lands in gold, like a right answer cell. */
+.read-slot[data-filled] {
+  height: auto;
+  min-width: 0;
+  padding: 0 0.2em;
+  border: 3px solid var(--ink);
+  background: var(--gold-300);
+  box-shadow: 0 0 0 3px var(--gold-600);
+  vertical-align: baseline;
+  animation: cell-pop 520ms var(--ease-settle) both;
+}
+
+.read-options {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Wort wählen: two look-alike words side by side, big enough to read every letter. */
+.read-options[data-gap] {
+  grid-template-columns: 1fr 1fr;
+}
+
+.read-options[data-gap] .read-btn {
+  align-content: center;
+  font-size: 2rem;
+}
+
+/* Ende finden: three endings stacked, read left to right like the sentence they finish. */
+.read-options:not([data-gap]) .read-btn {
+  justify-items: start;
+  min-height: 4rem;
+  padding: 0.7rem 1.1rem;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* The school's move: the wrong word is struck through once the right one is found. */
+.read-btn[data-struck] span {
+  text-decoration: line-through;
+  text-decoration-thickness: 4px;
+  text-decoration-color: var(--ink);
+}
+
+@media (max-width: 699px) {
+  .read-sentence {
+    font-size: 1.35rem;
+  }
+
+  .read-options[data-gap] .read-btn {
+    min-height: 4.4rem;
+    font-size: 1.6rem;
+  }
+
+  .read-options:not([data-gap]) .read-btn {
+    min-height: 3.2rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 1.15rem;
+  }
+}
+
+@media (min-width: 700px) {
+  .read-sentence {
+    font-size: 2rem;
+  }
+}

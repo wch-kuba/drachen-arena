@@ -45,7 +45,7 @@ const roundsToStep = (p: Profile, per: number) => {
 const withDragon = (stage: 'hatchling' | 'young' | 'grown'): Profile => ({
   ...emptyProfile(),
   dragons: [{ id: 'd', kind: 'perle', name: 'Funkel', hatchedAt: 0, stage }],
-  unlockedWorlds: ['mehrzahl', 'luecke'],
+  unlockedWorlds: ['mehrzahl', 'lesen', 'luecke'],
 })
 
 describe('egg', () => {
@@ -95,7 +95,7 @@ describe('feeding', () => {
     let p = endRound({ ...withDragon('hatchling'), goalCrystals: STEP_COST - ROUND_BONUS }, 'mehrzahl')
     expect(p.dragons[0].stage).toBe('young')
     expect(p.goalCrystals).toBe(0)
-    expect(p.unlockedWorlds).toEqual(['mehrzahl', 'luecke', 'umlaut'])
+    expect(p.unlockedWorlds).toEqual(['mehrzahl', 'lesen', 'luecke', 'umlaut'])
     p = endRound({ ...seeGrowth(p), goalCrystals: 2 * STEP_COST }, 'mehrzahl')
     expect(p.dragons[0].stage).toBe('grown')
     expect(p.unlockedWorlds.at(-1)).toBe('einzahl')
@@ -147,7 +147,7 @@ describe('hatch', () => {
     let p = endRound({ ...emptyProfile(), goalCrystals: STEP_COST }, 'mehrzahl')
     p = hatch(p, ' Funkel ', 1)
     expect(p.dragons).toEqual([{ id: 'd1', kind: DRAGONS[0].id, name: 'Funkel', hatchedAt: 1, stage: 'hatchling' }])
-    expect(p.unlockedWorlds).toEqual(['mehrzahl', 'umlaut'])
+    expect(p.unlockedWorlds).toEqual(['mehrzahl', 'lesen', 'umlaut'])
     expect(p.pendingHatch).toBeUndefined()
   })
 })

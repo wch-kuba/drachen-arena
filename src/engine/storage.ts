@@ -2,10 +2,10 @@
 // Keys: meta, items, progress, profile. All small enough to read and write whole.
 
 import { createStore, get, set, setMany, update, type UseStore } from 'idb-keyval'
-import { UNLOCK_ORDER, type Stage } from './rewards.ts'
-import type { Dragon, ExerciseType, Item, Profile, Progress } from './types.ts'
+import { START_LANDS, UNLOCK_ORDER, type Stage } from './rewards.ts'
+import type { Dragon, Item, Profile, Progress } from './types.ts'
 
-export const SCHEMA = 3
+export const SCHEMA = 4
 
 interface Meta {
   schema: number
@@ -61,6 +61,13 @@ const MIGRATIONS: Record<number, (db: UseStore) => Promise<void>> = {
     const goalCrystals = typeof eggCrystals === 'number' ? eggCrystals : 0
     await set('profile', { ...rest, goalCrystals, dragons }, s)
   },
+  // 3 → 4 (Part 16): Flaschenpost is open from the start, for children who started before it too.
+  3: async (s) => {
+    const old = await get<Profile>('profile', s)
+    if (!old) return
+    const open = old.unlockedWorlds ?? []
+    if (!open.includes('lesen')) await set('profile', { ...old, unlockedWorlds: [...open, 'lesen'] }, s)
+  },
 }
 
 export const emptyProfile = (): Profile => ({
@@ -69,7 +76,7 @@ export const emptyProfile = (): Profile => ({
   goalCrystals: 0,
   rounds: 0,
   dragons: [],
-  unlockedWorlds: [UNLOCK_ORDER[0]] as ExerciseType[],
+  unlockedWorlds: [...START_LANDS],
   sound: true,
   ambient: false,
 })

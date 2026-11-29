@@ -82,9 +82,18 @@ export function gapParts(prompt: string): [string, string] {
   return i < 0 ? [prompt, ''] : [prompt.slice(0, i), prompt.slice(i + 1)]
 }
 
+/** Flaschenpost: a sentence with a gap (pick the word), else a sentence start (pick the ending). */
+export const isGapSentence = (item: Item) => item.type === 'lesen' && item.prompt.includes('_')
+
+/** Flaschenpost: the whole sentence with the right word or ending in it. */
+export function sentenceOf(item: Item): string {
+  return isGapSentence(item) ? gapParts(item.prompt).join(item.answer) : `${item.prompt} ${item.answer}`
+}
+
 /** The whole word of an item, as it is spoken. */
 export function wordOf(item: Item): string {
   if (item.type === 'luecke') return gapParts(item.prompt).join(item.answer)
+  if (item.type === 'lesen') return sentenceOf(item)
   return item.prompt
 }
 

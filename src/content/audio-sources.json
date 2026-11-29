@@ -22,6 +22,17 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "alt": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "alt ist ein Adjektiv. Adjektive schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Am Abend leuchten die Sterne.": [
     "kermy",
     "hopsi",
@@ -69,6 +80,11 @@
     "emmy",
     "knurps"
   ],
+  "Ball ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Bälle": [
     "kermy",
     "hopsi",
@@ -87,11 +103,27 @@
     "emmy",
     "knurps"
   ],
+  "bauen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "bauen ist ein Verb. Verben schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Baum": [
     "kermy",
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Baum ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Bäume": [
     "kermy",
@@ -184,6 +216,11 @@
     "emmy",
     "knurps"
   ],
+  "Brot ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Brötchen": [
     "kermy",
     "hopsi",
@@ -195,6 +232,17 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Buch": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Buch ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Bücher": [
     "kermy",
@@ -848,6 +896,11 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Er wohnt in der Walbucht.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Er wohnt über den Wellen.": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -858,6 +911,17 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Eule": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Eule ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Fast! Achte auf große und kleine Buchstaben.": [
     "knurps (cheerful)",
@@ -901,6 +965,11 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Fisch ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Fische": [
     "kermy",
@@ -1015,6 +1084,11 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Groß oder klein?": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Gut geflogen!": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -1037,6 +1111,17 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Hand": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Hand ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Hände": [
     "kermy",
     "hopsi",
@@ -1053,6 +1138,11 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Haus ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Häuser": [
     "kermy",
@@ -1104,6 +1194,11 @@
     "emmy",
     "knurps"
   ],
+  "Hund ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Hunde": [
     "kermy",
     "hopsi",
@@ -1132,6 +1227,17 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Igel": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Igel ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Im Garten blüht ein Baum.": [
     "kermy",
@@ -1174,6 +1280,17 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "kalt": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "kalt ist ein Adjektiv. Adjektive schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Kamm": [
     "kermy",
@@ -1303,6 +1420,17 @@
     "emmy",
     "knurps"
   ],
+  "lachen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "lachen ist ein Verb. Verben schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Langdrache": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -1315,6 +1443,17 @@
     "knurps"
   ],
   "Läuse mit äu, weil es von Laus kommt.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "leise": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "leise ist ein Adjektiv. Adjektive schreibt man klein.": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -1336,6 +1475,17 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "malen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "malen ist ein Verb. Verben schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Männer": [
     "kermy",
@@ -1401,6 +1551,11 @@
     "emmy",
     "knurps"
   ],
+  "Mond ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Möwe": [
     "kermy",
     "hopsi",
@@ -1430,6 +1585,28 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "nass": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "nass ist ein Adjektiv. Adjektive schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Nest": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Nest ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Nicht schlimm. Probier es noch mal.": [
     "knurps (cheerful)",
@@ -1511,6 +1688,11 @@
     "emmy",
     "knurps"
   ],
+  "Pottwaldrache": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Prima, weiter so!": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -1532,6 +1714,17 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "rennen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "rennen ist ein Verb. Verben schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Richtig! Dein Schatz wächst.": [
     "knurps (cheerful)",
@@ -1561,6 +1754,28 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "rot": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "rot ist ein Adjektiv. Adjektive schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "rufen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "rufen ist ein Verb. Verben schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Sag die Mehrzahl laut. Hörst du ä, ö, ü oder äu?": [
     "knurps (cheerful)",
@@ -1607,6 +1822,17 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "schnell": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "schnell ist ein Adjektiv. Adjektive schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Schreib das Wort.": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -1634,6 +1860,17 @@
     "emmy",
     "knurps"
   ],
+  "schwimmen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "schwimmen ist ein Verb. Verben schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Schwimmt schneller als jedes Schiff.": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -1649,6 +1886,11 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Sein Brüllen hört man in der ganzen Bucht.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Sein Muschelpanzer ist hart wie Stein.": [
     "knurps (cheerful)",
@@ -1681,6 +1923,17 @@
     "emmy",
     "knurps"
   ],
+  "singen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "singen ist ein Verb. Verben schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "So fängt es an. Schreib weiter!": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -1712,6 +1965,17 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "springen": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "springen ist ein Verb. Verben schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Stark gemacht!": [
     "knurps (cheerful)",
@@ -1749,6 +2013,17 @@
     "knurps"
   ],
   "Super!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "süß": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "süß ist ein Adjektiv. Adjektive schreibt man klein.": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -1885,6 +2160,11 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Tipp: Kannst du der, die oder das davor sagen? Dann schreibt man es groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Tipp: Langes i schreibt man ie. Kurzes i schreibt man i.": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -1935,6 +2215,11 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Tisch ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Tische": [
     "kermy",
@@ -2020,6 +2305,17 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Wal": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "Wal ist ein Nomen. Nomen schreibt man groß.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Wände": [
     "kermy",
     "hopsi",
@@ -2027,6 +2323,17 @@
     "knurps"
   ],
   "Wände mit ä, weil es von Wand kommt.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "warm": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "warm ist ein Adjektiv. Adjektive schreibt man klein.": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -2061,6 +2368,17 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "wild": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
+  "wild ist ein Adjektiv. Adjektive schreibt man klein.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Wir spielen mit dem Ball.": [
     "kermy",

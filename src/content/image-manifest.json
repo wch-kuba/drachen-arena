@@ -29,6 +29,11 @@
     "w": 480,
     "h": 480
   },
+  "cave/lesen": {
+    "src": "img/cave/lesen.webp",
+    "w": 480,
+    "h": 480
+  },
   "cave/luecke": {
     "src": "img/cave/luecke.webp",
     "w": 480,
@@ -131,6 +136,51 @@
   },
   "dragon/echo-young-sleeping": {
     "src": "img/dragon/echo-young-sleeping.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/flasche-grown-happy": {
+    "src": "img/dragon/flasche-grown-happy.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/flasche-grown-idle": {
+    "src": "img/dragon/flasche-grown-idle.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/flasche-grown-sleeping": {
+    "src": "img/dragon/flasche-grown-sleeping.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/flasche-hatchling-happy": {
+    "src": "img/dragon/flasche-hatchling-happy.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/flasche-hatchling-idle": {
+    "src": "img/dragon/flasche-hatchling-idle.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/flasche-hatchling-sleeping": {
+    "src": "img/dragon/flasche-hatchling-sleeping.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/flasche-young-happy": {
+    "src": "img/dragon/flasche-young-happy.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/flasche-young-idle": {
+    "src": "img/dragon/flasche-young-idle.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/flasche-young-sleeping": {
+    "src": "img/dragon/flasche-young-sleeping.webp",
     "w": 640,
     "h": 640
   },
@@ -684,6 +734,11 @@
     "w": 320,
     "h": 320
   },
+  "egg/flasche": {
+    "src": "img/egg/flasche.webp",
+    "w": 320,
+    "h": 320
+  },
   "egg/koralle": {
     "src": "img/egg/koralle.webp",
     "w": 320,
@@ -794,6 +849,11 @@
     "w": 640,
     "h": 293
   },
+  "fly/flasche": {
+    "src": "img/fly/flasche.webp",
+    "w": 640,
+    "h": 391
+  },
   "fly/koralle": {
     "src": "img/fly/koralle.webp",
     "w": 640,
@@ -874,6 +934,11 @@
     "w": 1536,
     "h": 1024
   },
+  "land/lesen": {
+    "src": "img/land/lesen.webp",
+    "w": 1536,
+    "h": 1024
+  },
   "land/luecke": {
     "src": "img/land/luecke.webp",
     "w": 1536,
@@ -936,6 +1001,16 @@
   },
   "shell/echo-top": {
     "src": "img/shell/echo-top.webp",
+    "w": 320,
+    "h": 320
+  },
+  "shell/flasche-bottom": {
+    "src": "img/shell/flasche-bottom.webp",
+    "w": 320,
+    "h": 320
+  },
+  "shell/flasche-top": {
+    "src": "img/shell/flasche-top.webp",
     "w": 320,
     "h": 320
   },
@@ -1551,6 +1626,106 @@
   },
   "word/ritter": {
     "src": "img/word/ritter.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-baer": {
+    "src": "img/word/satz-baer.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-drache": {
+    "src": "img/word/satz-drache.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-eule": {
+    "src": "img/word/satz-eule.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-floss": {
+    "src": "img/word/satz-floss.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-hund": {
+    "src": "img/word/satz-hund.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-junge": {
+    "src": "img/word/satz-junge.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-katze": {
+    "src": "img/word/satz-katze.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-kind": {
+    "src": "img/word/satz-kind.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-kinder": {
+    "src": "img/word/satz-kinder.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-lehrerin": {
+    "src": "img/word/satz-lehrerin.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-maedchen": {
+    "src": "img/word/satz-maedchen.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-mann": {
+    "src": "img/word/satz-mann.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-maus": {
+    "src": "img/word/satz-maus.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-mutter": {
+    "src": "img/word/satz-mutter.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-oma": {
+    "src": "img/word/satz-oma.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-opa": {
+    "src": "img/word/satz-opa.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-schnecke": {
+    "src": "img/word/satz-schnecke.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-spinne": {
+    "src": "img/word/satz-spinne.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-taube": {
+    "src": "img/word/satz-taube.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/satz-vater": {
+    "src": "img/word/satz-vater.webp",
     "w": 400,
     "h": 400
   },

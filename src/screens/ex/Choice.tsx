@@ -11,7 +11,7 @@ import { Feedback, HintFeedback, NextButton, RightFeedback, type Play } from '..
 // A wrong option nudges and goes quiet; the rule hint follows. When one option is left,
 // it is pointed out. Nothing is ever taken away.
 
-function useChoice({ item, attempt: a, submit }: Play, options: string[]) {
+export function useChoice({ item, attempt: a, submit }: Play, options: string[]) {
   const [wrong, setWrong] = useState<string[]>([])
   const [nudge, setNudge] = useState(0)
   const pick = (opt: string) => {

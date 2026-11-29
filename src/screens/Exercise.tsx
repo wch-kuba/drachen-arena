@@ -11,6 +11,7 @@ import { Speak } from '../ui/Speak.tsx'
 import { BigSmall } from './ex/BigSmall.tsx'
 import { LautChoice, ShortLong } from './ex/Choice.tsx'
 import { Pearls } from './ex/Pearls.tsx'
+import { Read } from './ex/Read.tsx'
 import { Satzfalle } from './ex/Satzfalle.tsx'
 import { Sentence } from './ex/Sentence.tsx'
 import { Typed } from './ex/Typed.tsx'
@@ -41,6 +42,8 @@ function viewFor(item: Item): (p: Play) => JSX.Element {
       return ShortLong
     case 'umlaut':
       return Pearls
+    case 'lesen':
+      return Read
     case 'gross':
       return BigSmall
     case 'satz':

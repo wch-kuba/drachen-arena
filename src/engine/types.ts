@@ -3,7 +3,7 @@
 import type { Stage } from './rewards.ts'
 
 /** The lands: one grotto chamber per exercise (see lands.ts). */
-export type LandType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'gross' | 'luecke' | 'kurzlang' | 'ie'
+export type LandType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'gross' | 'luecke' | 'kurzlang' | 'ie' | 'lesen'
 /** Arena formats (Part 18): not lands, they open nothing. */
 export type ArenaType = 'fehler' | 'diktat' | 'satz'
 export type ExerciseType = LandType | ArenaType
@@ -28,6 +28,9 @@ export interface Item {
   hint?: string
   /** Strudel (einzahl): the singular's article, shown before the answer cells. */
   article?: 'der' | 'die' | 'das'
+  /** Flaschenpost (lesen): the choices shown, the answer among them. A prompt with "_" is a
+   *  sentence with a gap (pick the word); without, it is a sentence start (pick the ending). */
+  options?: string[]
   /** Walbucht (gross): the word kind, shown and spoken after the answer. */
   kind?: WordKind
   /** Arena: the spelling pattern of the word. */

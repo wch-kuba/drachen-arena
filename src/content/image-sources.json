@@ -1,4 +1,99 @@
 {
+  "img/arena/attack-auster.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-echo.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-flasche.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-koralle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-kristall.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-lagune.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-muschel.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-perle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-schatz.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-schaum.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-strudel.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-tang.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-tiefsee.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-wal.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-welle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/attack-wrack.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/krake-flee.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/krake-hit.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/arena/krake-idle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
   "img/backdrop/landscape.webp": {
     "model": "gpt-image-1.5",
     "prompt": "e115a6363bf7",
@@ -38,6 +133,11 @@
     "model": "gpt-image-1.5",
     "prompt": "2b68fd868a54",
     "made": "2026-11-04"
+  },
+  "img/cave/lesen.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "56f2d494c7c0",
+    "made": "2026-11-29"
   },
   "img/cave/luecke.webp": {
     "model": "gpt-image-1.5",
@@ -143,6 +243,51 @@
     "model": "gpt-image-1.5",
     "prompt": "c57feb506fa5",
     "made": "2026-11-04"
+  },
+  "img/dragon/flasche-grown-happy.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "27537a21a67e",
+    "made": "2026-11-29"
+  },
+  "img/dragon/flasche-grown-idle.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "74701e9d1852",
+    "made": "2026-11-29"
+  },
+  "img/dragon/flasche-grown-sleeping.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "9f4e271c4322",
+    "made": "2026-11-29"
+  },
+  "img/dragon/flasche-hatchling-happy.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "c105a8bad11e",
+    "made": "2026-11-29"
+  },
+  "img/dragon/flasche-hatchling-idle.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "c7f92ecc01d8",
+    "made": "2026-11-29"
+  },
+  "img/dragon/flasche-hatchling-sleeping.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "3143e36bb213",
+    "made": "2026-11-29"
+  },
+  "img/dragon/flasche-young-happy.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "ef01433f5f98",
+    "made": "2026-11-29"
+  },
+  "img/dragon/flasche-young-idle.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "9a4ef85d2ab8",
+    "made": "2026-11-29"
+  },
+  "img/dragon/flasche-young-sleeping.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "c57feb506fa5",
+    "made": "2026-11-29"
   },
   "img/dragon/koralle-grown-happy.webp": {
     "model": "gpt-image-1.5",
@@ -739,6 +884,11 @@
     "prompt": "d7066c93211c",
     "made": "2026-11-04"
   },
+  "img/egg/flasche.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "d7066c93211c",
+    "made": "2026-11-29"
+  },
   "img/egg/koralle.webp": {
     "model": "gpt-image-1.5",
     "prompt": "d7066c93211c",
@@ -810,6 +960,11 @@
     "made": "2026-11-29"
   },
   "img/flap/echo.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/flap/flasche.webp": {
     "model": "gemini-omni-1.2-flash",
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-11-29"
@@ -929,6 +1084,11 @@
     "prompt": "cd1c8d23fce2",
     "made": "2026-11-16"
   },
+  "img/fly/flasche.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "cd1c8d23fce2",
+    "made": "2026-11-29"
+  },
   "img/fly/koralle.webp": {
     "model": "gpt-image-1.5",
     "prompt": "cd1c8d23fce2",
@@ -1018,6 +1178,11 @@
     "model": "gpt-image-1.5",
     "prompt": "639709b88498",
     "made": "2026-11-04"
+  },
+  "img/land/lesen.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "581a920db74d",
+    "made": "2026-11-29"
   },
   "img/land/luecke.webp": {
     "model": "gpt-image-1.5",
@@ -1708,6 +1873,106 @@
     "model": "gpt-image-1-mini",
     "prompt": "5cf62425caff",
     "made": "2026-11-04"
+  },
+  "img/word/satz-baer.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "4ac37ac78fd4",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-drache.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "da8043b17928",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-eule.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "63769cf38568",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-floss.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "edad765cac42",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-hund.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "22d1b9a51133",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-junge.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "656b09e96c5e",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-katze.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "b3574bdfa8be",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-kind.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "88cea4d654ad",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-kinder.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "b285d69a647e",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-lehrerin.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "7f4c0db13ff1",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-maedchen.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "9167277248a5",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-mann.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "22ef542a8322",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-maus.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "8db17cc7d364",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-mutter.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "fab430d717ea",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-oma.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "99fff63c2bfa",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-opa.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "424addca6994",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-schnecke.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "48d52a4d0c21",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-spinne.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "227924d8eb71",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-taube.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "0899a2838935",
+    "made": "2026-11-29"
+  },
+  "img/word/satz-vater.webp": {
+    "model": "gpt-image-1-mini",
+    "prompt": "cef12a6985fd",
+    "made": "2026-11-29"
   },
   "img/word/schaf.webp": {
     "model": "gpt-image-1-mini",

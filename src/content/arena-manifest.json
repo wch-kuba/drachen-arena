@@ -35,6 +35,15 @@
     "frames": 16,
     "ms": 1000
   },
+  "attack-flasche": {
+    "src": "img/arena/attack-flasche.webp",
+    "w": 420,
+    "h": 287,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
   "attack-auster": {
     "src": "img/arena/attack-auster.webp",
     "w": 420,

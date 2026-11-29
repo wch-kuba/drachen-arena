@@ -3,9 +3,9 @@
 
 import { normalize } from '../engine/check.ts'
 import type { Item } from '../engine/types.ts'
-import { becauseOf, isSentence, pearlVowel, singularChange, umlautChange, wordOf } from '../engine/words.ts'
+import { becauseOf, isGapSentence, isSentence, pearlVowel, singularChange, umlautChange, wordOf } from '../engine/words.ts'
 import { DRAGONS } from './dragons.ts'
-import { ASK, ASK_GROUP, ASK_SATZ, DEFAULT_HINT, T, GENTLE, PRAISE } from '../strings.ts'
+import { ASK, ASK_ENDE, ASK_GROUP, ASK_SATZ, DEFAULT_HINT, HINT_ENDE, T, GENTLE, PRAISE } from '../strings.ts'
 
 /** Clip lookup key: same text → same clip, regardless of stray spaces or Unicode form. */
 export const speechKey = (text: string) => normalize(text)
@@ -13,6 +13,7 @@ export const speechKey = (text: string) => normalize(text)
 /** The instruction for an item (sentence mode and letter-group gaps have their own). */
 export function askOf(item: Item): string {
   if (isSentence(item)) return ASK_SATZ
+  if (item.type === 'lesen' && !isGapSentence(item)) return ASK_ENDE
   if (item.type === 'luecke' && [...item.answer].length > 1) return ASK_GROUP
   return ASK[item.type]
 }
@@ -25,12 +26,15 @@ export function askParts(item: Item): string[] {
   if (item.type === 'ie' && item.image) return [askOf(item)]
   // Satzfalle: reading the word would point at it.
   if (item.type === 'satz') return [askOf(item)]
+  // Flaschenpost is a reading task: the speaker reads the instruction only, never the sentence.
+  if (item.type === 'lesen') return [askOf(item)]
   return [askOf(item), wordOf(item)]
 }
 
 /** The rule hint: the item's own, the umlaut change of a plural, or the exercise default. */
 export function ruleOf(item: Item): string {
   if (item.hint) return item.hint
+  if (item.type === 'lesen' && !isGapSentence(item)) return HINT_ENDE
   const change =
     item.type === 'mehrzahl' || item.type === 'umlaut'
       ? umlautChange(item.prompt, item.answer)
@@ -71,6 +75,7 @@ export function spokenRoles(items: Item[]): { narrator: string[]; words: string[
     ...Object.values(ASK),
     ASK_SATZ,
     ASK_GROUP,
+    ASK_ENDE,
     ...PRAISE,
     ...GENTLE,
     T.askName,

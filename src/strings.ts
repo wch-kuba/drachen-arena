@@ -187,6 +187,7 @@ export const DEFAULT_HINT: Record<ExerciseType, string> = {
   fehler: 'Sprich das Wort langsam. Wo steckt der Fehler?',
   diktat: 'Sprich das Wort langsam mit.',
   satz: 'Lies jedes Wort ganz genau.',
+  lesen: 'Lies den ganzen Satz. Was passt?',
 }
 
 /** Arena: the rule for each spelling pattern (the first hint). Our own wording. */
@@ -221,7 +222,13 @@ export const ASK: Record<ExerciseType, string> = {
   fehler: 'Brich den Zauber! Schreib das Wort richtig.',
   diktat: 'Hör gut zu. Schreib das Wort.',
   satz: 'Ein Wort ist falsch. Tipp darauf.',
+  lesen: 'Lies den Satz. Welches Wort passt?',
 }
+
+/** Flaschenpost, a sentence start with a picture: pick the ending. */
+export const ASK_ENDE = 'Schau auf das Bild. Wie geht der Satz weiter?'
+/** Flaschenpost, rule hint for a wrong ending. */
+export const HINT_ENDE = 'Schau genau auf das Bild. Was passiert da?'
 
 /** Laute in sentence mode (school-test style). */
 export const ASK_SATZ = 'Tipp auf die Buchstaben. Dann auf die Farbe.'

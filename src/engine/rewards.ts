@@ -17,8 +17,8 @@ export const ROUND_BONUS = 10
 /** Mehrzahl first, then its two umlaut lands: umlaut plurals are the child's biggest gap. One more land per step. */
 export const UNLOCK_ORDER: LandType[] = ['mehrzahl', 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang']
 
-/** Lands open from the start on every profile, outside the unlock order (Walbucht, Part 16). */
-export const ALWAYS_OPEN: ReadonlySet<ExerciseType> = new Set(['gross'])
+/** Lands open from the start on every profile, outside the unlock order (Walbucht, Part 16; Flaschenpost, Part 17). */
+export const ALWAYS_OPEN: ReadonlySet<ExerciseType> = new Set(['gross', 'lesen'])
 
 /** Lands closed for now, whatever the profile says (Echo-Grotte: content not ready yet). */
 export const BLOCKED: ReadonlySet<ExerciseType> = new Set(['kurzlang'])

@@ -6,16 +6,16 @@ import { ARENA } from './arena-words.ts'
 import { DRAGON_LOOKS, LAND_PROMPTS, PICTURE_PROMPTS } from './picture-prompts.ts'
 import { DRAGONS } from './dragons.ts'
 import { LANDS } from '../lands.ts'
-import { gapParts, isSentence, lautOf, pearlVowel, targetVowel, umlautChange, units } from '../engine/words.ts'
+import { gapParts, isGapSentence, isSentence, lautOf, pearlVowel, targetVowel, umlautChange, units } from '../engine/words.ts'
 import type { ExerciseType } from '../engine/types.ts'
 
 const of = (t: ExerciseType) => SEED.filter((i) => i.type === t)
 
 describe('seed', () => {
-  it('has unique ids and 150–300 items (Parts 15 and 16 added lands)', () => {
+  it('has unique ids and 150–420 items (Part 15 added two lands, Parts 16 and 17 one each)', () => {
     expect(new Set(SEED.map((i) => i.id)).size).toBe(SEED.length)
     expect(SEED.length).toBeGreaterThanOrEqual(150)
-    expect(SEED.length).toBeLessThanOrEqual(300)
+    expect(SEED.length).toBeLessThanOrEqual(420)
   })
 
   it('has enough items per exercise', () => {
@@ -99,6 +99,28 @@ describe('seed', () => {
     const keys = new Set([...SEED, ...ARENA].flatMap((i) => (i.image ? [i.image] : [])))
     for (const t of ['mehrzahl', 'luecke'] as const) expect(of(t).every((i) => i.image)).toBe(true)
     expect([...keys].sort()).toEqual(Object.keys(PICTURE_PROMPTS).sort())
+  })
+
+  it('Flaschenpost: both formats, the answer among distinct options, one gap', () => {
+    const items = of('lesen')
+    const gap = items.filter(isGapSentence)
+    const end = items.filter((i) => !isGapSentence(i))
+    expect(gap.length).toBeGreaterThanOrEqual(60)
+    expect(end.length).toBeGreaterThanOrEqual(20)
+    for (const i of items) {
+      expect(i.options, i.id).toContain(i.answer)
+      expect(new Set(i.options).size, i.id).toBe(i.options!.length)
+    }
+    for (const i of gap) {
+      expect(i.prompt.split('_'), i.id).toHaveLength(2)
+      expect(i.options, i.id).toHaveLength(2)
+      expect(i.image, i.id).toBeUndefined()
+    }
+    for (const i of end) {
+      expect(i.options, i.id).toHaveLength(3)
+      expect(i.image, i.id).toBe(`satz-${i.id.slice(3)}`)
+      for (const o of i.options!) expect(o, i.id).toMatch(/^[a-zäöüß].*\.$/)
+    }
   })
 
   it('describes every dragon and land for the art', () => {

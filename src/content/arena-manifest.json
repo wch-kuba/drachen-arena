@@ -1,0 +1,164 @@
+{
+  "krake-idle": {
+    "src": "img/arena/krake-idle.webp",
+    "w": 420,
+    "h": 344,
+    "cols": 8,
+    "rows": 3,
+    "frames": 24,
+    "ms": 2917
+  },
+  "krake-hit": {
+    "src": "img/arena/krake-hit.webp",
+    "w": 420,
+    "h": 214,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1100
+  },
+  "krake-flee": {
+    "src": "img/arena/krake-flee.webp",
+    "w": 420,
+    "h": 286,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1500
+  },
+  "attack-perle": {
+    "src": "img/arena/attack-perle.webp",
+    "w": 420,
+    "h": 303,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-auster": {
+    "src": "img/arena/attack-auster.webp",
+    "w": 420,
+    "h": 318,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-strudel": {
+    "src": "img/arena/attack-strudel.webp",
+    "w": 420,
+    "h": 293,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-wal": {
+    "src": "img/arena/attack-wal.webp",
+    "w": 420,
+    "h": 248,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-wrack": {
+    "src": "img/arena/attack-wrack.webp",
+    "w": 420,
+    "h": 260,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-tang": {
+    "src": "img/arena/attack-tang.webp",
+    "w": 420,
+    "h": 226,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-kristall": {
+    "src": "img/arena/attack-kristall.webp",
+    "w": 420,
+    "h": 323,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-echo": {
+    "src": "img/arena/attack-echo.webp",
+    "w": 420,
+    "h": 271,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-muschel": {
+    "src": "img/arena/attack-muschel.webp",
+    "w": 420,
+    "h": 250,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-welle": {
+    "src": "img/arena/attack-welle.webp",
+    "w": 420,
+    "h": 180,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-koralle": {
+    "src": "img/arena/attack-koralle.webp",
+    "w": 420,
+    "h": 328,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-tiefsee": {
+    "src": "img/arena/attack-tiefsee.webp",
+    "w": 420,
+    "h": 215,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-schaum": {
+    "src": "img/arena/attack-schaum.webp",
+    "w": 420,
+    "h": 385,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-schatz": {
+    "src": "img/arena/attack-schatz.webp",
+    "w": 420,
+    "h": 363,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  },
+  "attack-lagune": {
+    "src": "img/arena/attack-lagune.webp",
+    "w": 420,
+    "h": 216,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1000
+  }
+}

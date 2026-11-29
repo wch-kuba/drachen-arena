@@ -5,6 +5,9 @@
 //   npm run flap -- build            clips → public/img/flap/<kind>.webp + src/content/flap-manifest.json
 //   npm run flap -- dive             the shared take-off clip, landscape and portrait (~$0.28 each)
 //                                    → public/video/dive-*.mp4 (--redo for new takes)
+//   npm run flap -- arena gen [name…]   Arena clips (Part 18): the monster's idle, hit and flee,
+//                                    and every dragon's attack lunge, ~$0.21 each
+//   npm run flap -- arena build      → public/img/arena/<name>.webp + src/content/arena-manifest.json
 //
 // How: each dragon's picked flying picture (art-raw/fly, from `npm run images`) is put on a flat
 // key color and sent to Gemini Omni Flash as the first AND the last frame of a 3 s clip, so the
@@ -95,7 +98,7 @@ function findVideo(o: unknown): string | undefined {
 }
 
 /** One wing beat: frame 0 up to the later frame that looks most like it (0.7 to 2.2 s in). */
-function loopEnd(file: string): number {
+function loopEnd(file: string, min = 0.7, max = 2.2): number {
   const w = 96
   const h = 54
   const raw = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-vf', `fps=${FPS},scale=${w}:${h}`, '-pix_fmt', 'gray', '-f', 'rawvideo', '-'], { maxBuffer: 1 << 28 })
@@ -105,8 +108,8 @@ function loopEnd(file: string): number {
     for (let p = 0; p < w * h; p++) s += Math.abs(raw[p] - raw[i * w * h + p])
     return s
   }
-  let best = Math.round(FPS * 0.7)
-  for (let i = best; i < Math.min(n, Math.round(FPS * 2.2)); i++) if (diff(i) < diff(best)) best = i
+  let best = Math.round(FPS * min)
+  for (let i = best; i < Math.min(n, Math.round(FPS * max)); i++) if (diff(i) < diff(best)) best = i
   return best
 }
 
@@ -193,6 +196,131 @@ async function dive(posture: 'landscape' | 'portrait') {
   console.log(`dive-${posture}.mp4  ${kb} KB`)
 }
 
+// ------------------------------------------------------------------------------------------------
+// The Arena (Part 18): the monster's three moves and each dragon's attack, as sprite sheets the
+// app plays with a small frame player (a loop for the monster's idle, once for the others).
+
+interface ArenaClip {
+  name: string
+  /** The picked still the clip starts from (and ends on, when `back`). */
+  src: string
+  flop: boolean
+  key: keyof typeof KEYS
+  /** The prompt, given the key color's name. */
+  prompt: (key: string) => string
+  /** Ends on its first frame: a loop (idle) or a move that comes back (hit, attack). */
+  back: boolean
+  /** A loop is cut to one cycle, like the wing beat; the others keep the whole clip. */
+  loop: boolean
+  frames: number
+  /** Seconds of the clip to keep (the flee's thinning ink picks up the key color at the very end). */
+  cut?: number
+  /** How long the whole sheet plays (a loop: one cycle at the clip's own speed). */
+  ms?: number
+}
+
+const ARENA_DIR = join(ROOT, 'public/img/arena')
+const ARENA_MANIFEST = join(ROOT, 'src/content/arena-manifest.json')
+const ARENA_COLS = 8
+const ARENA_W = 420
+const STYLE_LOCK =
+  'Keep the flat gouache illustration style with thick dark-teal outlines, the same colors and the same character in every frame; never add or remove limbs, wings or heads. The camera is locked: no zoom, no pan, no cuts.'
+const flatBg = (key: string) => `The background stays a perfectly flat, solid ${key} everywhere: no shadows, no glow, no particles, no bubbles, no splashes, no gradients, no text. Silent.`
+
+function arenaClips(): ArenaClip[] {
+  const picks = JSON.parse(readFileSync(join(RAW, 'picks.json'), 'utf8'))
+  const krake = join(RAW, 'boss', `krake-v${picks['boss/krake'] ?? 1}.png`)
+  const monster = (name: string, move: string, back: boolean, loop: boolean, frames: number, ms?: number, cut?: number): ArenaClip => ({
+    name: `krake-${name}`, src: krake, flop: false, key: 'magenta', back, loop, frames, ms, cut,
+    prompt: (k) => `Animate this giant octopus sea monster from a picture book, seen from the side, facing left. ${move} ${STYLE_LOCK} ${flatBg(k)}`,
+  })
+  const list: ArenaClip[] = [
+    monster('idle', 'It floats in place, menacing: its tentacles curl and uncurl slowly in waves, its head rises and sinks a little, its eyes narrow. It stays the same size in the centre of the frame. The video ends on exactly the same pose it starts with, so it loops.', true, true, 24),
+    monster('hit', 'It is struck hard from the left: it jolts back to the right, squeezes its eyes shut in surprise, its tentacles fly up and wobble, then it recovers and returns to exactly the pose it started with.', true, false, 16, 1100),
+    monster('flee', 'It is beaten: it gives up with a dizzy look, puffs out a big dark cloud of ink, shrinks back and swims away fast, down and to the right, out of the frame, until only the flat background is left.', false, false, 16, 1500, 2.2),
+  ]
+  for (const { id } of DRAGONS) {
+    const fly = join(RAW, 'fly', `${id}-v1.png`)
+    if (!existsSync(fly)) continue
+    list.push({
+      name: `attack-${id}`, src: fly, flop: FLY_FACES_LEFT.includes(id), key: keyOf(id), back: true, loop: false, frames: 16, ms: 1000,
+      prompt: (k) => `Animate this picture-book sea dragon attacking, seen exactly from the side, facing right. It rears back, then lunges forward to the right with a powerful strike, mouth open in a roar, wings or fins spread wide, then pulls back and returns to exactly the pose it started with. It stays inside the frame. ${STYLE_LOCK} No fire, no breath, no beams, no effects. ${flatBg(k)}`,
+    })
+  }
+  return list
+}
+
+const arenaClip = (name: string) => join(VIDEO, 'arena', `${name}.mp4`)
+
+async function genArena(c: ArenaClip) {
+  mkdirSync(join(VIDEO, 'arena'), { recursive: true })
+  const keyed = join(VIDEO, 'arena', `${c.name}-key.png`)
+  // The flee needs room to leave; every other clip fills the middle like the wing beats.
+  execFileSync('magick', [c.src, ...(c.flop ? ['-flop'] : []), '-trim', '+repage', '-resize', c.name.endsWith('flee') ? '640x400' : '860x520', '-background', `#${KEYS[c.key]}`, '-gravity', 'center', '-extent', '1280x720', '-alpha', 'remove', '-alpha', 'off', keyed])
+  const frame = { type: 'image', data: readFileSync(keyed).toString('base64'), mime_type: 'image/png' }
+  const text = c.prompt(`${c.key} (#${KEYS[c.key]})`)
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY! },
+    body: JSON.stringify({
+      model: MODEL,
+      input: [frame, ...(c.back ? [frame] : []), { type: 'text', text }],
+      response_format: { type: 'video', duration: `${SECONDS}s`, aspect_ratio: '16:9', resolution: '720p' },
+    }),
+  })
+  const body = await res.json()
+  if (!res.ok) throw new Error(`${c.name}: ${res.status} ${JSON.stringify(body).slice(0, 400)}`)
+  const video = findVideo(body)
+  if (!video) throw new Error(`${c.name}: no video in the answer`)
+  writeFileSync(arenaClip(c.name), Buffer.from(video, 'base64'))
+  console.log(`${c.name}.mp4`)
+}
+
+function buildArena() {
+  mkdirSync(ARENA_DIR, { recursive: true })
+  const manifest: Record<string, { src: string; w: number; h: number; cols: number; rows: number; ms: number; frames: number }> = {}
+  const sources = existsSync(SOURCES) ? JSON.parse(readFileSync(SOURCES, 'utf8')) : {}
+  const tmp = join(VIDEO, 'tmp')
+  for (const c of arenaClips()) {
+    const file = arenaClip(c.name)
+    if (!existsSync(file)) continue
+    rmSync(tmp, { recursive: true, force: true })
+    mkdirSync(tmp, { recursive: true })
+    const key = KEYS[c.key]
+    const end = c.loop ? loopEnd(file, 1.5, 2.95) : Math.round((c.cut ?? SECONDS) * FPS)
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-vf', `fps=${FPS},trim=end_frame=${end},colorkey=0x${key}:0.3:0.12,format=rgba`, join(tmp, 'a%03d.png')])
+    const have = Number(execFileSync('sh', ['-c', `ls ${tmp} | wc -l`]).toString().trim())
+    const count = Math.min(c.frames, Math.floor(have / ARENA_COLS) * ARENA_COLS)
+    const picked = Array.from({ length: count }, (_, i) => join(tmp, `a${String(1 + Math.floor((i * have) / count)).padStart(3, '0')}.png`))
+    // One box around the figure in all frames, so it does not jump inside the sprite.
+    const boxes = picked.map((f) => execFileSync('magick', [f, '-alpha', 'extract', '-threshold', '20%', '-format', '%@', 'info:']).toString().match(/(\d+)x(\d+)\+(\d+)\+(\d+)/)?.slice(1).map(Number)).filter((b): b is number[] => !!b && b[0] > 4)
+    const x0 = Math.max(0, Math.min(...boxes.map((b) => b[2])) - 6)
+    const y0 = Math.max(0, Math.min(...boxes.map((b) => b[3])) - 6)
+    const x1 = Math.min(1280, Math.max(...boxes.map((b) => b[2] + b[0])) + 6)
+    const y1 = Math.min(720, Math.max(...boxes.map((b) => b[3] + b[1])) + 6)
+    const cut = picked.map((f, i) => {
+      const o = join(tmp, `c${i}.png`)
+      execFileSync('magick', [f, '-crop', `${x1 - x0}x${y1 - y0}+${x0}+${y0}`, '+repage', '-resize', `${ARENA_W}x`, o])
+      return o
+    })
+    const strip = join(tmp, 'strip.png')
+    const rows = count / ARENA_COLS
+    execFileSync('magick', [...Array.from({ length: rows }, (_, r) => ['(', ...cut.slice(r * ARENA_COLS, (r + 1) * ARENA_COLS), '+append', ')']).flat(), '-append', strip])
+    const out = join(ARENA_DIR, `${c.name}.webp`)
+    execFileSync('cwebp', ['-quiet', '-m', '6', '-q', '70', '-alpha_q', '75', strip, '-o', out])
+    const [w, h] = execFileSync('magick', ['identify', '-format', '%w %h', cut[0]]).toString().split(' ').map(Number)
+    const rel = `img/arena/${c.name}.webp`
+    manifest[c.name] = { src: rel, w, h, cols: ARENA_COLS, rows, frames: count, ms: c.ms ?? Math.round((end / FPS) * 1000) }
+    sources[rel] = { model: MODEL, prompt: 'scripts/gen-flap.ts', made: sources[rel]?.made ?? new Date().toISOString().slice(0, 10) }
+    console.log(`${c.name}: ${w}x${h} × ${count}, ${manifest[c.name].ms} ms`)
+  }
+  rmSync(tmp, { recursive: true, force: true })
+  writeFileSync(ARENA_MANIFEST, JSON.stringify(manifest, null, 2) + '\n')
+  writeFileSync(SOURCES, JSON.stringify(Object.fromEntries(Object.entries(sources).sort(([a], [b]) => a.localeCompare(b))), null, 2) + '\n')
+  const kb = Number(execFileSync('du', ['-sk', ARENA_DIR]).toString().split('\t')[0])
+  console.log(`${Object.keys(manifest).length} sprites, public/img/arena ${(kb / 1024).toFixed(1)} MB`)
+}
+
 const [cmd, ...rest] = process.argv.slice(2)
 if (cmd === 'gen') {
   if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY missing (put it in .env.local)')
@@ -212,6 +340,17 @@ if (cmd === 'gen') {
   if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY missing (put it in .env.local)')
   mkdirSync(VIDEO, { recursive: true })
   for (const posture of ['landscape', 'portrait'] as const) await dive(posture)
+} else if (cmd === 'arena') {
+  const [sub, ...names] = rest
+  if (sub === 'gen') {
+    if (!process.env.GEMINI_API_KEY) throw new Error('GEMINI_API_KEY missing (put it in .env.local)')
+    const redo = names.includes('--redo')
+    const want = names.filter((a) => !a.startsWith('--'))
+    const todo = arenaClips().filter((c) => (!want.length || want.includes(c.name)) && (redo || !existsSync(arenaClip(c.name))))
+    // Three at a time: each clip takes a minute or two.
+    for (let i = 0; i < todo.length; i += 3)
+      await Promise.all(todo.slice(i, i + 3).map((c) => genArena(c).catch((e) => console.error((e as Error).message))))
+  } else buildArena()
 } else if (cmd === 'build') {
   build()
 } else {

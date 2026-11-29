@@ -44,6 +44,10 @@ export const EFFECTS: Record<string, Effect> = {
   roar: { prompt: 'A proud young dragon gives a short triumphant roar underwater, warm and heroic, ending in a rush of bubbles. Exciting, never harsh or scary. No speech, no music.', seconds: 1.6, lufs: -21 },
   // The dragon flight (Part 6b): take-off.
   wings: { prompt: 'A big dragon takes off underwater: three powerful, heavy leathery wing beats getting faster, then a rushing whoosh as it shoots away, with a trail of bubbles. Heroic and exciting, never scary. No speech, no music.', seconds: 2.6, lufs: -20 },
+  // The Arena (Part 18): the dragon's blast hits the monster, the beaten monster sinks away, the face-off.
+  blast: { prompt: 'A young dragon shoots a powerful blast of glowing water and light underwater: a short punchy whoosh that ends in a big splashy impact with bubbles. Heroic and exciting, never harsh or scary. No speech, no music.', seconds: 1.2, lufs: -20 },
+  flee: { prompt: 'A giant octopus monster gives up and sinks away into the deep sea: a deep wobbly gurgle, a puff of ink and a long sinking whoosh with bubbles fading out. Funny-defeated, not scary. No speech, no music.', seconds: 2.4, lufs: -21 },
+  rise: { prompt: 'A giant sea monster rises out of the dark deep water: a deep rumbling swell, swirling water and bubbles, building tension then a short dramatic hit. Exciting adventure, not horror. No speech, no music.', seconds: 2.2, lufs: -21 },
   // Quiet water under the background music (Home and reward only, off by default).
   grotto: { prompt: 'Calm underwater sea grotto ambience: soft distant water, gentle drips, faint bubbles. Seamless, no music.', seconds: 12, loop: true, lufs: -34 },
 }

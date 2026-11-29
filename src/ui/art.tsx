@@ -385,10 +385,11 @@ export function EggSlot() {
 
 /** A land's painted cave entrance on the home path. A locked one is dark rock behind a lock. */
 export function CaveMouth({ land, locked = false }: { land: string; locked?: boolean }) {
-  const p = pic(`cave/${land}`)!
+  // A land whose cave is not painted yet keeps its place on the path without a picture.
+  const p = pic(`cave/${land}`)
   return (
     <span class="land-mouth" data-locked={locked ? '' : undefined} aria-hidden="true">
-      <img src={p.src} width={p.w} height={p.h} alt="" draggable={false} />
+      {p && <img src={p.src} width={p.w} height={p.h} alt="" draggable={false} />}
       {locked && (
         <svg class="land-lock" viewBox="0 0 32 40" stroke="var(--foam)" stroke-width="4" fill="none">
           <rect x="2" y="16" width="28" height="22" rx="4" fill="var(--rock-3)" />

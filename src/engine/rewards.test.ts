@@ -8,6 +8,7 @@ import {
   ROUND_BONUS,
   STEP_COST,
   UNLOCK_ORDER,
+  ALWAYS_OPEN,
   BLOCKED,
   isUnlocked,
   nextLand,
@@ -45,7 +46,7 @@ const roundsToStep = (p: Profile, per: number) => {
 const withDragon = (stage: 'hatchling' | 'young' | 'grown'): Profile => ({
   ...emptyProfile(),
   dragons: [{ id: 'd', kind: 'perle', name: 'Funkel', hatchedAt: 0, stage }],
-  unlockedWorlds: ['mehrzahl', 'lesen', 'luecke'],
+  unlockedWorlds: ['mehrzahl', 'luecke'],
 })
 
 describe('egg', () => {
@@ -79,7 +80,12 @@ describe('egg', () => {
       p = hatch(p, `D${n}`, n)
       p = { ...p, dragons: p.dragons.map((x) => ({ ...x, stage: 'grown' as const })) }
     }
-    expect(DRAGONS.slice(0, UNLOCK_ORDER.length).map((d) => d.land)).toEqual(UNLOCK_ORDER)
+    // Land dragons come first, in land order; the always-open lands' dragons sit next to their
+    // neighbors: Flaschenpost's after Perlenriff's, Walbucht's after Strudel's.
+    const landDragons = DRAGONS.filter((d) => d.land)
+    expect(DRAGONS.slice(0, landDragons.length)).toEqual(landDragons)
+    expect(landDragons.filter((d) => !ALWAYS_OPEN.has(d.land!)).map((d) => d.land)).toEqual(UNLOCK_ORDER)
+    expect(landDragons.map((d) => d.id).slice(0, 5)).toEqual(['perle', 'flasche', 'auster', 'strudel', 'wal'])
   })
 })
 
@@ -95,7 +101,7 @@ describe('feeding', () => {
     let p = endRound({ ...withDragon('hatchling'), goalCrystals: STEP_COST - ROUND_BONUS }, 'mehrzahl')
     expect(p.dragons[0].stage).toBe('young')
     expect(p.goalCrystals).toBe(0)
-    expect(p.unlockedWorlds).toEqual(['mehrzahl', 'lesen', 'luecke', 'umlaut'])
+    expect(p.unlockedWorlds).toEqual(['mehrzahl', 'luecke', 'umlaut'])
     p = endRound({ ...seeGrowth(p), goalCrystals: 2 * STEP_COST }, 'mehrzahl')
     expect(p.dragons[0].stage).toBe('grown')
     expect(p.unlockedWorlds.at(-1)).toBe('einzahl')
@@ -147,7 +153,7 @@ describe('hatch', () => {
     let p = endRound({ ...emptyProfile(), goalCrystals: STEP_COST }, 'mehrzahl')
     p = hatch(p, ' Funkel ', 1)
     expect(p.dragons).toEqual([{ id: 'd1', kind: DRAGONS[0].id, name: 'Funkel', hatchedAt: 1, stage: 'hatchling' }])
-    expect(p.unlockedWorlds).toEqual(['mehrzahl', 'lesen', 'umlaut'])
+    expect(p.unlockedWorlds).toEqual(['mehrzahl', 'umlaut'])
     expect(p.pendingHatch).toBeUndefined()
   })
 })
@@ -218,5 +224,15 @@ describe('living dragons (Part 6b): looks only, no rule', () => {
     expect([0, 0.49, 0.5, 0.74, 0.75, 0.89, 0.9, 1].map(fillLevel)).toEqual([0, 0, 1, 1, 2, 2, 3, 3])
     expect(goalFill(fed('young'))).toBe(0.4)
     expect(goalFill({ ...fed('young'), goalCrystals: 130 })).toBe(1)
+  })
+})
+
+describe('Walbucht (Part 16)', () => {
+  it('is open from the start on every profile and never takes a growth step', () => {
+    expect(isUnlocked(emptyProfile(), 'gross')).toBe(true)
+    expect(isUnlocked({ ...emptyProfile(), unlockedWorlds: ['mehrzahl', 'umlaut'] }, 'gross')).toBe(true)
+    expect(UNLOCK_ORDER).not.toContain('gross')
+    expect(nextLand(emptyProfile())).toBe('umlaut')
+    expect(ALWAYS_OPEN.has('gross')).toBe(true)
   })
 })

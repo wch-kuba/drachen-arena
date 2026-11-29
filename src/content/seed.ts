@@ -7,7 +7,7 @@
 //   missed-on-test  wrong on the school test
 //   umlaut-plural   the plural changes a, o, u, au to ä, ö, ü, äu
 
-import type { ExerciseType, Item } from '../engine/types.ts'
+import type { ExerciseType, Item, WordKind } from '../engine/types.ts'
 import { lauteCode, lautOf, umlautChange } from '../engine/words.ts'
 
 const SLUG: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
@@ -216,6 +216,20 @@ const STRUDEL: Item[] = [
 ]
 
 // ---------------------------------------------------------------------------------------------
+// 2c. Walbucht (Part 16): groß oder klein? Short words alone; nouns without their article (it
+// would give the answer away). No words that are common in both kinds (essen/Essen), and not the
+// words groß and klein themselves.
+
+const word = (kind: WordKind) => (w: string) =>
+  make('gross', `gk-${slug(w)}`, w, kind === 'Nomen' ? 'groß' : 'klein', { kind })
+
+const WALBUCHT: Item[] = [
+  ...['Hund', 'Ball', 'Baum', 'Haus', 'Fisch', 'Tisch', 'Mond', 'Brot', 'Hand', 'Buch', 'Wal', 'Nest', 'Igel', 'Eule'].map(word('Nomen')),
+  ...['lachen', 'singen', 'malen', 'rennen', 'springen', 'schwimmen', 'rufen', 'bauen'].map(word('Verb')),
+  ...['rot', 'alt', 'kalt', 'warm', 'schnell', 'nass', 'süß', 'wild', 'leise'].map(word('Adjektiv')),
+]
+
+// ---------------------------------------------------------------------------------------------
 // 3. Fehlende Buchstaben: one vowel/umlaut or a group (ie, ei, ai, au, eu, äu). Picture + audio
 // tell the word. Avoid gaps that make another word the child knows (B_ch: Bauch/Buch/Bach).
 
@@ -373,7 +387,7 @@ const IE_WORDS: Item[] = [
 ]
 
 // ---------------------------------------------------------------------------------------------
-// 8. Flaschenpost (Sätze lesen, Part 16): the school's reading-test formats, our own sentences.
+// 9. Flaschenpost (Sätze lesen, Part 17): the school's reading-test formats, our own sentences.
 //   Wort wählen: a sentence with a gap and two look-alike words; only one makes sense.
 //   Ende finden: a picture and a sentence start; three endings fit the words, only one the picture.
 
@@ -488,4 +502,4 @@ const LESEN: Item[] = [
   pickEnd('drache', 'Der Drache', 'speit Feuer.', 'fliegt über das Wasser.', 'schläft auf seinem Schatz.'),
 ]
 
-export const SEED: Item[] = [...LAUTE, ...MEHRZAHL, ...AUSTERNBANK, ...STRUDEL, ...LUECKE, ...KURZLANG, ...IE_WORDS, ...LESEN]
+export const SEED: Item[] = [...LAUTE, ...MEHRZAHL, ...AUSTERNBANK, ...STRUDEL, ...WALBUCHT, ...LUECKE, ...KURZLANG, ...IE_WORDS, ...LESEN]

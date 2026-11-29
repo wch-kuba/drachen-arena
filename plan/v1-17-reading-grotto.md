@@ -1,4 +1,4 @@
-# Part 16 – Reading grotto "Flaschenpost"
+# Part 17 – Reading grotto "Flaschenpost"
 
 **Goal:** a land that trains reading whole sentences, mirroring the Klasse 2 "Sätze lesen" test format. Asked for by the user 2026-11-29 with a school reading test as the model (format only; sentences, names and pictures are our own).
 
@@ -10,15 +10,15 @@
   - **Ende finden** (as "Lies und verbinde"): a picture and the start of a sentence; the child taps the one of three endings that fits the picture.
   - **Wort wählen** (as "Streiche das falsche Wort durch"): a sentence with a gap and two look-alike words (Maus / Haus); the child taps the one that fits. The other is struck through.
 - Tap only: it is a reading task, not spelling. No typing.
-- **Open from the start** next to Mehrzahl (existing profiles get it by a migration). Growth order of the other lands is unchanged.
+- **Open from the start** on every profile (like Walbucht, Part 16: `ALWAYS_OPEN`, outside the unlock order, no migration needed). Growth order of the other lands is unchanged.
 - Full grotto: own land dragon, cave mouth, background, sentence pictures, voice clips. Ask before spending.
 
 ## Tasks
 
 ### Engine and content
 - [x] `ExerciseType` + `LANDS`: `lesen` (Flaschenpost, "Sätze lesen"). `Item.options`: the choices shown (the answer is one of them).
-- [x] Start lands `mehrzahl` + `lesen`; storage migration 3 → 4 opens `lesen` for existing profiles.
-- [x] Land dragon `flasche` (Krakendrache), after `perle` in the roster (land order) (15 dragons). Cool, not cute.
+- [x] Open from the start: `lesen` in `ALWAYS_OPEN` (merged with Walbucht's mechanism; the first draft's start lands + migration were dropped before release).
+- [x] Land dragon `flasche` (Krakendrache), after `perle` in the roster (land order) (16 dragons with Walbucht's). Cool, not cute.
 - [x] Strings: instructions for both formats, default hint, spoken lines.
 - [x] Seed: 80 Wort-wählen sentences (look-alike pairs, only one makes sense) and 20 Ende-finden items with a picture. Built around the child's school word list (parent, 2026-11-29) plus our own words, so rounds don't repeat. Our own sentences.
 - [x] Seed tests: answer is among the options, one gap, every Ende-finden item has a picture prompt.

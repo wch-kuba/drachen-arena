@@ -14,11 +14,11 @@ import type { Dragon, ExerciseType, Profile } from './types.ts'
 export const STEP_COST = 100
 export const ROUND_BONUS = 10
 
-/** Open from the first start: Mehrzahl (the biggest gap) and Flaschenpost (reading, added 2026-11-29). */
-export const START_LANDS: ExerciseType[] = ['mehrzahl', 'lesen']
+/** Mehrzahl first, then its two umlaut lands: umlaut plurals are the child's biggest gap. One more land per step. */
+export const UNLOCK_ORDER: ExerciseType[] = ['mehrzahl', 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang']
 
-/** Then Mehrzahl's two umlaut lands: umlaut plurals are the child's biggest gap. One more land per step. */
-export const UNLOCK_ORDER: ExerciseType[] = [...START_LANDS, 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang']
+/** Lands open from the start on every profile, outside the unlock order (Walbucht, Part 16; Flaschenpost, Part 17). */
+export const ALWAYS_OPEN: ReadonlySet<ExerciseType> = new Set(['gross', 'lesen'])
 
 /** Lands closed for now, whatever the profile says (Echo-Grotte: content not ready yet). */
 export const BLOCKED: ReadonlySet<ExerciseType> = new Set(['kurzlang'])
@@ -106,7 +106,8 @@ export function hatch(p: Profile, name: string, now: number): Profile {
   return openNext({ ...p, pendingHatch: undefined, dragons: [...p.dragons, dragon] })
 }
 
-export const isUnlocked = (p: Profile, land: ExerciseType) => !BLOCKED.has(land) && p.unlockedWorlds.includes(land)
+export const isUnlocked = (p: Profile, land: ExerciseType) =>
+  !BLOCKED.has(land) && (ALWAYS_OPEN.has(land) || p.unlockedWorlds.includes(land))
 
 /** Crystals still needed for the current goal (0 when it is full). */
 export const goalLeft = (p: Profile) => Math.max(0, STEP_COST - p.goalCrystals)

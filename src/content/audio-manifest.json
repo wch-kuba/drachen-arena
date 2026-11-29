@@ -38,6 +38,17 @@
       "audio/17bd71781a95.mp3",
       "audio/4240a2dddc31.mp3"
     ],
+    "alt": [
+      "audio/05ef5c25959b.mp3",
+      "audio/18795052bc0b.mp3",
+      "audio/3c9ef9a4ae5d.mp3",
+      "audio/eb50b0139c3a.mp3"
+    ],
+    "alt ist ein Adjektiv. Adjektive schreibt man klein.": [
+      "audio/8b4595391cd4.mp3",
+      "audio/8fb86061b391.mp3",
+      "audio/0dc458688e8e.mp3"
+    ],
     "Am Abend gehe ich ins Bett.": [
       "audio/b2689ef31664.mp3",
       "audio/c217f75d55e3.mp3",
@@ -139,6 +150,11 @@
       "audio/3b61e5d32888.mp3",
       "audio/6932074c0986.mp3"
     ],
+    "Ball ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/00a35af4833c.mp3",
+      "audio/2e66b0d26b5a.mp3",
+      "audio/aa7fb865849a.mp3"
+    ],
     "Bälle": [
       "audio/6261ab4a092c.mp3",
       "audio/efde0e7d8638.mp3",
@@ -157,11 +173,27 @@
       "audio/fffc2ebb80e2.mp3",
       "audio/d464bb001b93.mp3"
     ],
+    "bauen": [
+      "audio/1c4065c971b6.mp3",
+      "audio/a67d7e6262be.mp3",
+      "audio/d6d6e1e04ee5.mp3",
+      "audio/ff9b75911f89.mp3"
+    ],
+    "bauen ist ein Verb. Verben schreibt man klein.": [
+      "audio/4381114ead23.mp3",
+      "audio/43fc7374817a.mp3",
+      "audio/9823de53bfbd.mp3"
+    ],
     "Baum": [
       "audio/a49a1ed0aacc.mp3",
       "audio/0c7055224f60.mp3",
       "audio/9f51f0b1c2c1.mp3",
       "audio/f1d3cd6b5376.mp3"
+    ],
+    "Baum ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/4bce8b9f5ff2.mp3",
+      "audio/70d0ff7d12a3.mp3",
+      "audio/cf1dc3113fa8.mp3"
     ],
     "Bäume": [
       "audio/27737216663b.mp3",
@@ -260,6 +292,11 @@
       "audio/572a950db1e0.mp3",
       "audio/a5eedcd3f9bc.mp3"
     ],
+    "Brot ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/0adc09f71572.mp3",
+      "audio/c12aba11f26a.mp3",
+      "audio/79c74eb51eb9.mp3"
+    ],
     "Brötchen": [
       "audio/a74bfad7e3fa.mp3",
       "audio/fb9813c2587c.mp3",
@@ -271,6 +308,17 @@
       "audio/54df6fbc1169.mp3",
       "audio/40016754b089.mp3",
       "audio/8ee49c1749e8.mp3"
+    ],
+    "Buch": [
+      "audio/d350356521da.mp3",
+      "audio/0427b30c6bb5.mp3",
+      "audio/484aa9bf320f.mp3",
+      "audio/d3443fa49cfb.mp3"
+    ],
+    "Buch ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/3c16fa307e1f.mp3",
+      "audio/84c5092831b7.mp3",
+      "audio/cf2eb9b1f111.mp3"
     ],
     "Bücher": [
       "audio/7f44e4d25936.mp3",
@@ -1151,6 +1199,11 @@
       "audio/9e92ef5b237c.mp3",
       "audio/44cd4ec0e945.mp3"
     ],
+    "Er wohnt in der Walbucht.": [
+      "audio/bf612962f8fe.mp3",
+      "audio/084b598f07aa.mp3",
+      "audio/517f4fb0fa71.mp3"
+    ],
     "Er wohnt über den Wellen.": [
       "audio/bec2202786d8.mp3",
       "audio/39f6c2ee628e.mp3",
@@ -1161,6 +1214,17 @@
       "audio/d61e49f60910.mp3",
       "audio/4bef57ce32af.mp3",
       "audio/d89bac2c61f1.mp3"
+    ],
+    "Eule": [
+      "audio/543c0dd28566.mp3",
+      "audio/c1d079d232ae.mp3",
+      "audio/be326baaa41d.mp3",
+      "audio/aab4e9e71c0f.mp3"
+    ],
+    "Eule ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/40bd8e0adb08.mp3",
+      "audio/81b118810c2e.mp3",
+      "audio/03e5a22676bd.mp3"
     ],
     "Fast! Achte auf große und kleine Buchstaben.": [
       "audio/1e3a98cee7c1.mp3",
@@ -1204,6 +1268,11 @@
       "audio/3854d982ce0a.mp3",
       "audio/45f56c49240c.mp3",
       "audio/50c6ce965ae0.mp3"
+    ],
+    "Fisch ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/eef70e8bd078.mp3",
+      "audio/5f25425d49c3.mp3",
+      "audio/d7da95bcdbdf.mp3"
     ],
     "Fische": [
       "audio/dfe6201e4dd4.mp3",
@@ -1330,6 +1399,11 @@
       "audio/d3567cada828.mp3",
       "audio/47679d0a2b6f.mp3"
     ],
+    "Groß oder klein?": [
+      "audio/f263070e9dc2.mp3",
+      "audio/a2328d5f595d.mp3",
+      "audio/16ee99166320.mp3"
+    ],
     "Gut geflogen!": [
       "audio/2d9a328220af.mp3",
       "audio/3b2d78840b15.mp3",
@@ -1352,6 +1426,17 @@
       "audio/36a2987ca316.mp3",
       "audio/2b969de681d1.mp3"
     ],
+    "Hand": [
+      "audio/3671a048b4cd.mp3",
+      "audio/ed1446a13e2f.mp3",
+      "audio/0d24ae52ff86.mp3",
+      "audio/9b598766fc94.mp3"
+    ],
+    "Hand ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/b71942b7f906.mp3",
+      "audio/bee18ea75eff.mp3",
+      "audio/2b3745fd14c9.mp3"
+    ],
     "Hände": [
       "audio/ca86afaa3cdf.mp3",
       "audio/b257e0321f87.mp3",
@@ -1368,6 +1453,11 @@
       "audio/ff99696354af.mp3",
       "audio/24f78806bf21.mp3",
       "audio/d958c3711422.mp3"
+    ],
+    "Haus ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/115856999d9e.mp3",
+      "audio/3d52b92b19ed.mp3",
+      "audio/82e21de74e07.mp3"
     ],
     "Häuser": [
       "audio/dd42559540aa.mp3",
@@ -1424,6 +1514,11 @@
       "audio/79029237d1d9.mp3",
       "audio/78070a27116b.mp3",
       "audio/147cc6ce58f7.mp3"
+    ],
+    "Hund ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/c505785890fc.mp3",
+      "audio/eb616169f08c.mp3",
+      "audio/513b53f58e3b.mp3"
     ],
     "Hunde": [
       "audio/0747d2285df5.mp3",
@@ -1544,6 +1639,17 @@
       "audio/330f3bf4a695.mp3",
       "audio/bd5881caeeff.mp3"
     ],
+    "Igel": [
+      "audio/cfbcaf61c2ff.mp3",
+      "audio/424952455cd1.mp3",
+      "audio/76d4cc491d9c.mp3",
+      "audio/1bea902d3de0.mp3"
+    ],
+    "Igel ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/2f3b520981f4.mp3",
+      "audio/9fadd8548063.mp3",
+      "audio/c693dd0c025e.mp3"
+    ],
     "Im Aquarium schwimmt ein Fisch.": [
       "audio/53684fc235fd.mp3",
       "audio/0d1b6692f627.mp3",
@@ -1657,6 +1763,17 @@
       "audio/a10bc9e66085.mp3",
       "audio/4067d03afa04.mp3",
       "audio/c42a40deafe4.mp3"
+    ],
+    "kalt": [
+      "audio/0b6be166b49f.mp3",
+      "audio/67fe02e47b76.mp3",
+      "audio/b0d25e3336f3.mp3",
+      "audio/a0cb729ea769.mp3"
+    ],
+    "kalt ist ein Adjektiv. Adjektive schreibt man klein.": [
+      "audio/20639ee2a96e.mp3",
+      "audio/33a8a4730f8f.mp3",
+      "audio/861624159e80.mp3"
     ],
     "Kamm": [
       "audio/bf9fd138b370.mp3",
@@ -1791,6 +1908,17 @@
       "audio/e0a80fe8587a.mp3",
       "audio/90343311aa21.mp3"
     ],
+    "lachen": [
+      "audio/d3de7a3aa768.mp3",
+      "audio/b7449733f10c.mp3",
+      "audio/0f1eec878275.mp3",
+      "audio/e9e6495c91f9.mp3"
+    ],
+    "lachen ist ein Verb. Verben schreibt man klein.": [
+      "audio/88697830d225.mp3",
+      "audio/9187b6a186a7.mp3",
+      "audio/8c88c82bcc53.mp3"
+    ],
     "Langdrache": [
       "audio/2b0b5f5a50fb.mp3",
       "audio/98b0fbdb50d5.mp3",
@@ -1806,6 +1934,17 @@
       "audio/677b40b04403.mp3",
       "audio/d548ca0f6b38.mp3",
       "audio/38962e5e3591.mp3"
+    ],
+    "leise": [
+      "audio/791405c96ba2.mp3",
+      "audio/4d69d23d29d6.mp3",
+      "audio/426eb722a7c1.mp3",
+      "audio/776fbc71015a.mp3"
+    ],
+    "leise ist ein Adjektiv. Adjektive schreibt man klein.": [
+      "audio/e6e5b45ed065.mp3",
+      "audio/695735e554d5.mp3",
+      "audio/c797a502894c.mp3"
     ],
     "Lies den Satz. Welches Wort passt?": [
       "audio/af8d51f68a6c.mp3",
@@ -1829,6 +1968,17 @@
       "audio/2b14fbe908b8.mp3",
       "audio/54ffe2d0066d.mp3",
       "audio/d602b45c6a03.mp3"
+    ],
+    "malen": [
+      "audio/890f1b51d673.mp3",
+      "audio/1c526a46212e.mp3",
+      "audio/99e27a94e31f.mp3",
+      "audio/75adf277c652.mp3"
+    ],
+    "malen ist ein Verb. Verben schreibt man klein.": [
+      "audio/63037d252dc7.mp3",
+      "audio/71928cf90d8b.mp3",
+      "audio/9cbe0e32e46c.mp3"
     ],
     "Mama kocht eine Suppe mit Zwiebeln.": [
       "audio/55133c8025be.mp3",
@@ -1924,6 +2074,11 @@
       "audio/8242903fefd2.mp3",
       "audio/21b05077bd65.mp3"
     ],
+    "Mond ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/e30a1fc4c445.mp3",
+      "audio/896d4ce1fe67.mp3",
+      "audio/52b3cb2a91f9.mp3"
+    ],
     "Möwe": [
       "audio/ae44c8cd4bdc.mp3",
       "audio/23e68a5dca47.mp3",
@@ -1971,6 +2126,28 @@
       "audio/f174c00ca529.mp3",
       "audio/4f9cd02cd010.mp3",
       "audio/4fb72fa80070.mp3"
+    ],
+    "nass": [
+      "audio/1c89aad1f987.mp3",
+      "audio/856d203483dd.mp3",
+      "audio/2d15ec4c0a8b.mp3",
+      "audio/10f7fa867d6e.mp3"
+    ],
+    "nass ist ein Adjektiv. Adjektive schreibt man klein.": [
+      "audio/098c3f56bdb8.mp3",
+      "audio/1df3dd7046d5.mp3",
+      "audio/257beadf0be2.mp3"
+    ],
+    "Nest": [
+      "audio/da1cb871ad4b.mp3",
+      "audio/914080a8cbed.mp3",
+      "audio/9525c53be8bc.mp3",
+      "audio/5f6f00949df3.mp3"
+    ],
+    "Nest ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/8e6a6837b214.mp3",
+      "audio/ce6cc910935f.mp3",
+      "audio/e96e9bd2c653.mp3"
     ],
     "Nicht schlimm. Probier es noch mal.": [
       "audio/d499f9abb41c.mp3",
@@ -2082,6 +2259,11 @@
       "audio/5e705290a192.mp3",
       "audio/00750939711c.mp3"
     ],
+    "Pottwaldrache": [
+      "audio/4a0d17421459.mp3",
+      "audio/38d78f5b02ba.mp3",
+      "audio/0b29139e3674.mp3"
+    ],
     "Prima, weiter so!": [
       "audio/59297974d596.mp3",
       "audio/f90ea34435a8.mp3",
@@ -2103,6 +2285,17 @@
       "audio/ea3819e7da88.mp3",
       "audio/4b820998213d.mp3",
       "audio/18bad8309520.mp3"
+    ],
+    "rennen": [
+      "audio/a03370f4da38.mp3",
+      "audio/0b2560dada0a.mp3",
+      "audio/c2a9cc1c8767.mp3",
+      "audio/ff4e4b274b45.mp3"
+    ],
+    "rennen ist ein Verb. Verben schreibt man klein.": [
+      "audio/86c555cbebdc.mp3",
+      "audio/5e6e178527e2.mp3",
+      "audio/46529c95b0f2.mp3"
     ],
     "Richtig! Dein Schatz wächst.": [
       "audio/9dfdf31a00b1.mp3",
@@ -2132,6 +2325,28 @@
       "audio/f15a9862c263.mp3",
       "audio/db9303bc7ff6.mp3",
       "audio/a629331164a5.mp3"
+    ],
+    "rot": [
+      "audio/068908dcfa87.mp3",
+      "audio/caf3661e9161.mp3",
+      "audio/77017e84056b.mp3",
+      "audio/e4f713ae1f31.mp3"
+    ],
+    "rot ist ein Adjektiv. Adjektive schreibt man klein.": [
+      "audio/deb41d6b05a4.mp3",
+      "audio/531306ac8aec.mp3",
+      "audio/49a3006994f8.mp3"
+    ],
+    "rufen": [
+      "audio/4d39cef495c1.mp3",
+      "audio/12c780ab49d5.mp3",
+      "audio/1d5618ceb6bc.mp3",
+      "audio/b0e61a70ad37.mp3"
+    ],
+    "rufen ist ein Verb. Verben schreibt man klein.": [
+      "audio/bbb1e9cb18ac.mp3",
+      "audio/39401cf7b71d.mp3",
+      "audio/a7ff63c1a964.mp3"
     ],
     "Sag die Mehrzahl laut. Hörst du ä, ö, ü oder äu?": [
       "audio/06e41d92fc8b.mp3",
@@ -2183,6 +2398,17 @@
       "audio/c703e7757cc7.mp3",
       "audio/23432310facf.mp3"
     ],
+    "schnell": [
+      "audio/d6481d39ec5d.mp3",
+      "audio/c3dfb22181f2.mp3",
+      "audio/1a99036f9a85.mp3",
+      "audio/d882ae0ffdab.mp3"
+    ],
+    "schnell ist ein Adjektiv. Adjektive schreibt man klein.": [
+      "audio/241e516264a3.mp3",
+      "audio/b0fc3d3ec91f.mp3",
+      "audio/4770f855fb57.mp3"
+    ],
     "Schreib das Wort.": [
       "audio/7d5180cab0b7.mp3",
       "audio/f27bc25f9a61.mp3",
@@ -2210,6 +2436,17 @@
       "audio/3328f77b0670.mp3",
       "audio/ffd9f19f9baa.mp3"
     ],
+    "schwimmen": [
+      "audio/3a0e9ee45b3c.mp3",
+      "audio/1664dcf5053e.mp3",
+      "audio/029551836f87.mp3",
+      "audio/ca9a56639dd4.mp3"
+    ],
+    "schwimmen ist ein Verb. Verben schreibt man klein.": [
+      "audio/f16a5c809de0.mp3",
+      "audio/6aed10179d47.mp3",
+      "audio/0b7b9dc4ae6f.mp3"
+    ],
     "Schwimmt schneller als jedes Schiff.": [
       "audio/679b4f9af030.mp3",
       "audio/8018e1145477.mp3",
@@ -2225,6 +2462,11 @@
       "audio/3f8b6c468d12.mp3",
       "audio/262ca03093eb.mp3",
       "audio/78279171a88b.mp3"
+    ],
+    "Sein Brüllen hört man in der ganzen Bucht.": [
+      "audio/4444fa83fb7c.mp3",
+      "audio/6f8399dba7ac.mp3",
+      "audio/d5e0e8a7a374.mp3"
     ],
     "Sein Muschelpanzer ist hart wie Stein.": [
       "audio/430a56fd5fda.mp3",
@@ -2262,6 +2504,17 @@
       "audio/ec992f4cfd9b.mp3",
       "audio/46761ab57289.mp3"
     ],
+    "singen": [
+      "audio/aa991209d557.mp3",
+      "audio/e2ac3b5db946.mp3",
+      "audio/295efa60fded.mp3",
+      "audio/aae72188e83d.mp3"
+    ],
+    "singen ist ein Verb. Verben schreibt man klein.": [
+      "audio/887069f8807e.mp3",
+      "audio/30fc4f538adf.mp3",
+      "audio/6f3545da1931.mp3"
+    ],
     "So fängt es an. Schreib weiter!": [
       "audio/5200e29ab7f4.mp3",
       "audio/29660a432c13.mp3",
@@ -2293,6 +2546,17 @@
       "audio/93bfd864f7c4.mp3",
       "audio/034dd819220a.mp3",
       "audio/dcb70df088a9.mp3"
+    ],
+    "springen": [
+      "audio/d6374c1eeb45.mp3",
+      "audio/9161b0c5f77d.mp3",
+      "audio/739581ff77ec.mp3",
+      "audio/e0c015959627.mp3"
+    ],
+    "springen ist ein Verb. Verben schreibt man klein.": [
+      "audio/b4f6f65771c1.mp3",
+      "audio/b09ed65d5d99.mp3",
+      "audio/9944198c65cc.mp3"
     ],
     "Stark gemacht!": [
       "audio/991e336c12c6.mp3",
@@ -2339,6 +2603,17 @@
       "audio/15243f411d9b.mp3",
       "audio/1197905843fd.mp3",
       "audio/0bab84e2286b.mp3"
+    ],
+    "süß": [
+      "audio/746be3c38623.mp3",
+      "audio/e846f101ac2e.mp3",
+      "audio/b3c3a274ed7c.mp3",
+      "audio/f97159039fc6.mp3"
+    ],
+    "süß ist ein Adjektiv. Adjektive schreibt man klein.": [
+      "audio/d6375403cbcb.mp3",
+      "audio/85bf2c9ac77f.mp3",
+      "audio/e110182838a4.mp3"
     ],
     "Teufel": [
       "audio/d33eb90eab93.mp3",
@@ -2472,6 +2747,11 @@
       "audio/14fba87de40f.mp3",
       "audio/d8be49a3c6db.mp3"
     ],
+    "Tipp: Kannst du der, die oder das davor sagen? Dann schreibt man es groß.": [
+      "audio/e80ae32760c7.mp3",
+      "audio/1e435e6bbf54.mp3",
+      "audio/8aa253ff7c04.mp3"
+    ],
     "Tipp: Langes i schreibt man ie. Kurzes i schreibt man i.": [
       "audio/d977e6374571.mp3",
       "audio/3b07972b319c.mp3",
@@ -2532,6 +2812,11 @@
       "audio/053c8549c92d.mp3",
       "audio/c34deb14a304.mp3",
       "audio/4ef4b8310134.mp3"
+    ],
+    "Tisch ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/62d5274ccded.mp3",
+      "audio/b7b014a81ffe.mp3",
+      "audio/dec6f61b8977.mp3"
     ],
     "Tische": [
       "audio/81501197b8a2.mp3",
@@ -2629,6 +2914,17 @@
       "audio/492dfc5e5570.mp3",
       "audio/e6992d73aac4.mp3"
     ],
+    "Wal": [
+      "audio/3365cdc5ebf9.mp3",
+      "audio/d6b7a9740ce1.mp3",
+      "audio/e1af7dfba076.mp3",
+      "audio/610bcf1681ae.mp3"
+    ],
+    "Wal ist ein Nomen. Nomen schreibt man groß.": [
+      "audio/5f8c0c23a7cb.mp3",
+      "audio/d520df0ef1fa.mp3",
+      "audio/dfd67c98f8cb.mp3"
+    ],
     "Wände": [
       "audio/04521a70ac93.mp3",
       "audio/ca39de74c84b.mp3",
@@ -2639,6 +2935,17 @@
       "audio/84166989163b.mp3",
       "audio/de0c2cc9e7af.mp3",
       "audio/0a46351bb596.mp3"
+    ],
+    "warm": [
+      "audio/e0dd13ac260b.mp3",
+      "audio/bc6f8da550bb.mp3",
+      "audio/0218680bf08e.mp3",
+      "audio/37a832427391.mp3"
+    ],
+    "warm ist ein Adjektiv. Adjektive schreibt man klein.": [
+      "audio/c1b2538e457e.mp3",
+      "audio/1d3ac16e460b.mp3",
+      "audio/03e47b2595de.mp3"
     ],
     "Was ist das für ein Laut?": [
       "audio/186c9444e6c6.mp3",
@@ -2670,6 +2977,17 @@
       "audio/b78f5c7116af.mp3",
       "audio/fc6d01783ac5.mp3",
       "audio/abe211a7d1fe.mp3"
+    ],
+    "wild": [
+      "audio/fa6814bb68d0.mp3",
+      "audio/02916d2033b8.mp3",
+      "audio/30f178bc169b.mp3",
+      "audio/de050659fac7.mp3"
+    ],
+    "wild ist ein Adjektiv. Adjektive schreibt man klein.": [
+      "audio/75f8aafbe703.mp3",
+      "audio/c5f3ca743c84.mp3",
+      "audio/6c8bb78890cb.mp3"
     ],
     "Wir bringen Oma Blumen.": [
       "audio/dbcd1145262a.mp3",

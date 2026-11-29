@@ -14,6 +14,11 @@
     "prompt": "b59e4b3f6bb9",
     "made": "2026-11-16"
   },
+  "img/cave/gross.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "e9ad3448ba82",
+    "made": "2026-11-29"
+  },
   "img/cave/ie.webp": {
     "model": "gpt-image-1.5",
     "prompt": "eda9b983f8db",
@@ -634,6 +639,51 @@
     "prompt": "c57feb506fa5",
     "made": "2026-11-04"
   },
+  "img/dragon/wal-grown-happy.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "27537a21a67e",
+    "made": "2026-11-29"
+  },
+  "img/dragon/wal-grown-idle.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "aacd3fe673b8",
+    "made": "2026-11-29"
+  },
+  "img/dragon/wal-grown-sleeping.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "9f4e271c4322",
+    "made": "2026-11-29"
+  },
+  "img/dragon/wal-hatchling-happy.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "c105a8bad11e",
+    "made": "2026-11-29"
+  },
+  "img/dragon/wal-hatchling-idle.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "c7f92ecc01d8",
+    "made": "2026-11-29"
+  },
+  "img/dragon/wal-hatchling-sleeping.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "3143e36bb213",
+    "made": "2026-11-29"
+  },
+  "img/dragon/wal-young-happy.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "ef01433f5f98",
+    "made": "2026-11-29"
+  },
+  "img/dragon/wal-young-idle.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "9a4ef85d2ab8",
+    "made": "2026-11-29"
+  },
+  "img/dragon/wal-young-sleeping.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "c57feb506fa5",
+    "made": "2026-11-29"
+  },
   "img/dragon/welle-grown-happy.webp": {
     "model": "gpt-image-1.5",
     "prompt": "27537a21a67e",
@@ -789,6 +839,11 @@
     "prompt": "d7066c93211c",
     "made": "2026-11-04"
   },
+  "img/egg/wal.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "d7066c93211c",
+    "made": "2026-11-29"
+  },
   "img/egg/welle.webp": {
     "model": "gpt-image-1.5",
     "prompt": "d7066c93211c",
@@ -860,6 +915,11 @@
     "made": "2026-11-29"
   },
   "img/flap/tiefsee.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-11-29"
+  },
+  "img/flap/wal.webp": {
     "model": "gemini-omni-1.2-flash",
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-11-29"
@@ -979,6 +1039,11 @@
     "prompt": "cd1c8d23fce2",
     "made": "2026-11-16"
   },
+  "img/fly/wal.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "cd1c8d23fce2",
+    "made": "2026-11-29"
+  },
   "img/fly/welle.webp": {
     "model": "gpt-image-1.5",
     "prompt": "cd1c8d23fce2",
@@ -993,6 +1058,11 @@
     "model": "gpt-image-1.5",
     "prompt": "085d4a1defcb",
     "made": "2026-11-16"
+  },
+  "img/land/gross.webp": {
+    "model": "gpt-image-1.5",
+    "prompt": "94d0b6026e32",
+    "made": "2026-11-29"
   },
   "img/land/ie.webp": {
     "model": "gpt-image-1.5",

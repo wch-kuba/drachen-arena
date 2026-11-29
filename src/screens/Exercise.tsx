@@ -8,6 +8,7 @@ import { isSentence } from '../engine/words.ts'
 import { GENTLE, PRAISE, pick, T } from '../strings.ts'
 import { Gem, GemPic, IconClose, IconLight } from '../ui/art.tsx'
 import { Speak } from '../ui/Speak.tsx'
+import { BigSmall } from './ex/BigSmall.tsx'
 import { LautChoice, ShortLong } from './ex/Choice.tsx'
 import { Pearls } from './ex/Pearls.tsx'
 import { Read } from './ex/Read.tsx'
@@ -42,6 +43,8 @@ function viewFor(item: Item): (p: Play) => JSX.Element {
       return Pearls
     case 'lesen':
       return Read
+    case 'gross':
+      return BigSmall
     default:
       return Typed
   }

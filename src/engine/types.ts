@@ -2,7 +2,10 @@
 
 import type { Stage } from './rewards.ts'
 
-export type ExerciseType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'luecke' | 'kurzlang' | 'ie' | 'lesen'
+export type ExerciseType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'gross' | 'luecke' | 'kurzlang' | 'ie' | 'lesen'
+
+/** Walbucht: the word kind, named after the answer (Part 16). */
+export type WordKind = 'Nomen' | 'Verb' | 'Adjektiv'
 
 /** One question. Seed items ship with the app; parent items are added in v2. */
 export interface Item {
@@ -21,6 +24,8 @@ export interface Item {
   /** Flaschenpost (lesen): the choices shown, the answer among them. A prompt with "_" is a
    *  sentence with a gap (pick the word); without, it is a sentence start (pick the ending). */
   options?: string[]
+  /** Walbucht (gross): the word kind, shown and spoken after the answer. */
+  kind?: WordKind
   /** Kurz oder lang: index of the target vowel in `prompt`. Default: the first vowel. */
   at?: number
   /** E.g. ["umlaut-plural"]. */

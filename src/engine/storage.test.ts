@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { TEST_ITEMS } from '../content/test-items.ts'
 import { createStore, set } from 'idb-keyval'
-import { _resetStore, emptyProfile, load, mergeSeed, saveProfile, saveProgress } from './storage.ts'
+import { _resetStore, load, mergeSeed, saveProfile, saveProgress } from './storage.ts'
 import type { Item } from './types.ts'
 
 let n = 0
@@ -56,7 +56,7 @@ describe('migrations', () => {
     const { profile } = await load(TEST_ITEMS)
     expect(profile).toMatchObject({ childName: 'Kim', crystals: 230, goalCrystals: 30, rounds: 0 })
     expect(profile).not.toHaveProperty('eggCrystals')
-    expect(profile.unlockedWorlds).toEqual(['mehrzahl', 'kurzlang', 'lesen'])
+    expect(profile.unlockedWorlds).toEqual(['mehrzahl', 'kurzlang'])
     expect(profile).not.toHaveProperty('points')
   })
 
@@ -76,17 +76,8 @@ describe('migrations', () => {
     expect(profile.dragons[0]).not.toHaveProperty('roundsAtHatch')
   })
 
-  it('3 → 4 opens Flaschenpost for a child who started before it, keeping everything else', async () => {
-    const s = createStore(name, 'kv')
-    await set('meta', { schema: 3 }, s)
-    await set('profile', { ...emptyProfile(), childName: 'Kim', crystals: 300, unlockedWorlds: ['mehrzahl', 'umlaut'] }, s)
+  it('starts a new child with only the first land open', async () => {
     const { profile } = await load(TEST_ITEMS)
-    expect(profile).toMatchObject({ childName: 'Kim', crystals: 300 })
-    expect(profile.unlockedWorlds).toEqual(['mehrzahl', 'umlaut', 'lesen'])
-  })
-
-  it('starts a new child with Mehrzahl and Flaschenpost open', async () => {
-    const { profile } = await load(TEST_ITEMS)
-    expect(profile.unlockedWorlds).toEqual(['mehrzahl', 'lesen'])
+    expect(profile.unlockedWorlds).toEqual(['mehrzahl'])
   })
 })

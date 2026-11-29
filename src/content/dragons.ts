@@ -19,6 +19,7 @@ export const DRAGONS: DragonKind[] = [
   { id: 'flasche', land: 'lesen', card: { art: 'Krakendrache', power: 'Seine Tinte schreibt geheime Botschaften.', home: 'Flaschenpost', lives: 'Er hütet die Flaschenpost.' } },
   { id: 'auster', land: 'umlaut', card: { art: 'Krabbendrache', power: 'Seine Scheren knacken jede Muschel.', home: 'Austernbank', lives: 'Er wohnt auf der Austernbank.' } },
   { id: 'strudel', land: 'einzahl', card: { art: 'Hammerdrache', power: 'Dreht das Wasser zu einem wilden Strudel.', home: 'Strudel', lives: 'Er wohnt im Strudel.' } },
+  { id: 'wal', land: 'gross', card: { art: 'Pottwaldrache', power: 'Sein Brüllen hört man in der ganzen Bucht.', home: 'Walbucht', lives: 'Er wohnt in der Walbucht.' } },
   { id: 'wrack', land: 'luecke', card: { art: 'Schildkrötendrache', power: 'Sein Panzer hält jeden Sturm aus.', home: 'Schiffswrack', lives: 'Er wohnt im Schiffswrack.' } },
   { id: 'tang', land: 'ie', card: { art: 'Langdrache', power: 'Versteckt sich im Seetang, bis ihn keiner sieht.', home: 'Tiefsee-Garten', lives: 'Er wohnt im Tiefsee-Garten.' } },
   { id: 'kristall', land: 'laute', card: { art: 'Kristalldrache', power: 'Seine Stacheln leuchten im Dunkeln.', home: 'Kristallhöhle', lives: 'Er wohnt in der Kristallhöhle.' } },

@@ -11,10 +11,10 @@ import type { ExerciseType } from '../engine/types.ts'
 const of = (t: ExerciseType) => SEED.filter((i) => i.type === t)
 
 describe('seed', () => {
-  it('has unique ids and 150–360 items (Part 15 added two lands, Part 16 one)', () => {
+  it('has unique ids and 150–420 items (Part 15 added two lands, Parts 16 and 17 one each)', () => {
     expect(new Set(SEED.map((i) => i.id)).size).toBe(SEED.length)
     expect(SEED.length).toBeGreaterThanOrEqual(150)
-    expect(SEED.length).toBeLessThanOrEqual(360)
+    expect(SEED.length).toBeLessThanOrEqual(420)
   })
 
   it('has enough items per exercise', () => {
@@ -124,5 +124,21 @@ describe('seed', () => {
   it('describes every dragon and land for the art', () => {
     expect(Object.keys(DRAGON_LOOKS).sort()).toEqual(DRAGONS.map((d) => d.id).sort())
     expect(Object.keys(LAND_PROMPTS).sort()).toEqual([...LANDS.map((l) => l.id), 'map'].sort())
+  })
+
+  it('Walbucht: short words with a kind, nouns groß, the rest klein, both answers common', () => {
+    const items = SEED.filter((i) => i.type === 'gross')
+    expect(items.length).toBeGreaterThanOrEqual(24)
+    for (const i of items) {
+      expect(i.kind).toBeDefined()
+      expect(i.answer).toBe(i.kind === 'Nomen' ? 'groß' : 'klein')
+      // Written as it is spelled: nouns with a capital, the rest small.
+      expect(i.prompt[0] === i.prompt[0].toUpperCase()).toBe(i.kind === 'Nomen')
+      expect(i.prompt).not.toMatch(/\s/)
+      expect([...i.prompt].length).toBeLessThanOrEqual(9)
+    }
+    const big = items.filter((i) => i.answer === 'groß').length
+    expect(big / items.length).toBeGreaterThan(0.35)
+    expect(big / items.length).toBeLessThan(0.65)
   })
 })

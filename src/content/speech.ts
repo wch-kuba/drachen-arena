@@ -57,6 +57,9 @@ export function becauseLine(item: Item): string | undefined {
   return b && T.because(b.plural, b.umlaut, b.singular)
 }
 
+/** Walbucht, after the answer: the word kind and its rule ("Hund ist ein Nomen. Nomen schreibt man groß."). */
+export const kindLineOf = (item: Item) => (item.kind ? T.kindLine(item.prompt, item.kind) : '')
+
 /** Strudel: the singular with its article, as it is spoken. */
 export const singularOf = (item: Item) => (item.article ? `${item.article} ${item.answer}` : item.answer)
 
@@ -98,6 +101,7 @@ export function spokenRoles(items: Item[]): { narrator: string[]; words: string[
     ...items.flatMap((i) => [askOf(i), T.hintRule(ruleOf(i))]),
     ...items.flatMap((i) => (i.type === 'umlaut' ? [pearlAskOf(i)] : [])),
     ...items.flatMap((i) => (i.type === 'einzahl' ? [becauseLine(i) ?? ''] : [])),
+    ...items.flatMap((i) => (i.type === 'gross' && i.kind ? [kindLineOf(i)] : [])),
   ]
   const words = items.flatMap((i) => [
     wordOf(i),

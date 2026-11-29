@@ -9,7 +9,7 @@ import { WordPicture } from '../../ui/WordPicture.tsx'
 import { Feedback, HintFeedback, NextButton, type Play } from '../Exercise.tsx'
 import { useChoice } from './Choice.tsx'
 
-// Flaschenpost (Part 16): read a whole sentence and tap what fits. Two school formats:
+// Flaschenpost (Part 17): read a whole sentence and tap what fits. Two school formats:
 //   Wort wählen  a sentence with a gap and two look-alike words; the other one is struck through.
 //   Ende finden  a picture and a sentence start; one of three endings fits the picture.
 // The speaker reads only the instruction: reading the sentence is the task. After a right

@@ -103,6 +103,7 @@ export function favoriteWord(item: Item): string | undefined {
   if (item.type === 'mehrzahl') return item.answer
   if (item.type === 'luecke') return wordOf(item)
   if (item.type === 'ie') return item.answer
+  if (item.type === 'gross') return item.prompt
   return undefined
 }
 

@@ -23,6 +23,14 @@
     "rows": 2,
     "ms": 2042
   },
+  "wal": {
+    "src": "img/flap/wal.webp",
+    "w": 340,
+    "h": 271,
+    "cols": 12,
+    "rows": 2,
+    "ms": 1333
+  },
   "wrack": {
     "src": "img/flap/wrack.webp",
     "w": 340,

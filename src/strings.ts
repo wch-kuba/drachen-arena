@@ -24,6 +24,16 @@ export const T = {
   pearlHint: 'Sag die Mehrzahl laut. Hörst du ä, ö, ü oder äu?',
   /** Strudel, after a right umlaut answer: "Wände mit ä, weil es von Wand kommt." */
   because: (plural: string, umlaut: string, singular: string) => `${plural} mit ${umlaut}, weil es von ${singular} kommt.`,
+  /** Walbucht options (Part 16). */
+  gross: 'groß',
+  klein: 'klein',
+  /** Walbucht, after the answer: "Hund ist ein Nomen. Nomen schreibt man groß." */
+  kindLine: (word: string, kind: 'Nomen' | 'Verb' | 'Adjektiv') =>
+    kind === 'Nomen'
+      ? `${word} ist ein Nomen. Nomen schreibt man groß.`
+      : kind === 'Verb'
+        ? `${word} ist ein Verb. Verben schreibt man klein.`
+        : `${word} ist ein Adjektiv. Adjektive schreibt man klein.`,
   satzMissed: 'Fast! Schau auf die Ringe.',
   satzColor: 'Die Ringe zeigen dir die Farbe.',
   satzShow: 'So ist es richtig. Tipp auf Fertig.',
@@ -147,6 +157,8 @@ export const DEFAULT_HINT: Record<ExerciseType, string> = {
   mehrzahl: 'Wird aus a, o, u ein ä, ö, ü?',
   umlaut: 'Wird aus a, o, u, au ein ä, ö, ü, äu?',
   einzahl: 'Einzahl heißt: nur eins. Wie heißt das Wort dann?',
+  // The school's article test; it names the rule for groß without giving this word's answer away.
+  gross: 'Kannst du der, die oder das davor sagen? Dann schreibt man es groß.',
   luecke: 'Sprich das Wort langsam und hör genau hin.',
   kurzlang: 'Sprich das Wort laut. Klingt der Selbstlaut kurz oder lang?',
   // The land mixes ie and short-i words, so the rule names both and gives neither away.
@@ -159,6 +171,7 @@ export const ASK: Record<ExerciseType, string> = {
   mehrzahl: 'Schreib die Mehrzahl.',
   umlaut: 'Schreib die Mehrzahl.',
   einzahl: 'Schreib die Einzahl.',
+  gross: 'Groß oder klein?',
   luecke: 'Welcher Buchstabe fehlt?',
   kurzlang: 'Hör gut zu. Kurz oder lang?',
   ie: 'Schreib das Wort.',

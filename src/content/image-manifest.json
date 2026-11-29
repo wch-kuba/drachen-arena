@@ -14,6 +14,11 @@
     "w": 480,
     "h": 480
   },
+  "cave/gross": {
+    "src": "img/cave/gross.webp",
+    "w": 480,
+    "h": 480
+  },
   "cave/ie": {
     "src": "img/cave/ie.webp",
     "w": 480,
@@ -584,6 +589,51 @@
     "w": 640,
     "h": 640
   },
+  "dragon/wal-grown-happy": {
+    "src": "img/dragon/wal-grown-happy.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/wal-grown-idle": {
+    "src": "img/dragon/wal-grown-idle.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/wal-grown-sleeping": {
+    "src": "img/dragon/wal-grown-sleeping.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/wal-hatchling-happy": {
+    "src": "img/dragon/wal-hatchling-happy.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/wal-hatchling-idle": {
+    "src": "img/dragon/wal-hatchling-idle.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/wal-hatchling-sleeping": {
+    "src": "img/dragon/wal-hatchling-sleeping.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/wal-young-happy": {
+    "src": "img/dragon/wal-young-happy.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/wal-young-idle": {
+    "src": "img/dragon/wal-young-idle.webp",
+    "w": 640,
+    "h": 640
+  },
+  "dragon/wal-young-sleeping": {
+    "src": "img/dragon/wal-young-sleeping.webp",
+    "w": 640,
+    "h": 640
+  },
   "dragon/welle-grown-happy": {
     "src": "img/dragon/welle-grown-happy.webp",
     "w": 640,
@@ -734,6 +784,11 @@
     "w": 320,
     "h": 320
   },
+  "egg/wal": {
+    "src": "img/egg/wal.webp",
+    "w": 320,
+    "h": 320
+  },
   "egg/welle": {
     "src": "img/egg/welle.webp",
     "w": 320,
@@ -844,6 +899,11 @@
     "w": 640,
     "h": 296
   },
+  "fly/wal": {
+    "src": "img/fly/wal.webp",
+    "w": 640,
+    "h": 277
+  },
   "fly/welle": {
     "src": "img/fly/welle.webp",
     "w": 640,
@@ -856,6 +916,11 @@
   },
   "land/einzahl": {
     "src": "img/land/einzahl.webp",
+    "w": 1536,
+    "h": 1024
+  },
+  "land/gross": {
+    "src": "img/land/gross.webp",
     "w": 1536,
     "h": 1024
   },
@@ -1036,6 +1101,16 @@
   },
   "shell/tiefsee-top": {
     "src": "img/shell/tiefsee-top.webp",
+    "w": 320,
+    "h": 320
+  },
+  "shell/wal-bottom": {
+    "src": "img/shell/wal-bottom.webp",
+    "w": 320,
+    "h": 320
+  },
+  "shell/wal-top": {
+    "src": "img/shell/wal-top.webp",
     "w": 320,
     "h": 320
   },

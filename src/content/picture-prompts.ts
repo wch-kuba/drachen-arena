@@ -132,6 +132,7 @@ export const PICTURE_PROMPTS: Record<string, string> = {
 export const DRAGON_LOOKS: Record<string, string> = {
   auster: 'Type: crab dragon, a heavily armored dragon low on six jointed legs like a giant crab, two huge pincer claws in front, short powerful wings folded on its back. Colors: dark slate blue-grey armor plates, pearl-white belly and claw tips. Signature: two glowing white pearls set side by side on its brow.',
   strudel: 'Type: hammerhead sea dragon, a muscular shark-like body with a wide hammer-shaped head, a tall dorsal fin, two strong front legs and two fin-wings, a powerful shark tail. Colors: steel-grey back, deep teal flanks, pale belly. Signature: a glowing turquoise whirlpool spiral pattern swirling down its back to the tail.',
+  wal: 'Type: whale dragon, a huge heavy sea dragon built like a sperm whale: a massive blunt square head, a long narrow lower jaw with a row of strong teeth, two clawed front flippers, broad wings shaped like whale flukes, a wide fluke tail. Colors: dark slate-blue back, pale grey-white belly with old pale scars. Signature: a blowhole on top of its head spouting a glowing turquoise spray.',
   perle: 'Type: classic western dragon, four legs and two wings. Colors: turquoise scales, light turquoise wings, gold belly plates, gold horns and spines. Signature: a small pearl on its forehead.',
   wrack: 'Type: dragon turtle, four sturdy legs, no wings, a huge domed shell on its back. Colors: dark navy-blue skin, rusty bronze shell, dull gold belly. Signature: barnacles and an old ship lantern hanging from the shell, a tail ending in an anchor-shaped fluke.',
   tang: 'Type: eastern long dragon (like a Chinese lung), very long snake-like body that curves in S-shapes, four short legs, no wings, long whiskers. Colors: deep emerald green and olive, pale green belly. Signature: a flowing mane of kelp leaves along its whole back.',
@@ -152,6 +153,7 @@ export const LAND_PROMPTS: Record<string, string> = {
   mehrzahl: 'Perlenriff: a sunny shallow reef with giant open shells full of pearls, soft corals and sand.',
   umlaut: 'Austernbank: an oyster bed on the sea floor, big rough oysters lying open with glowing pearls inside, pairs of pearls glinting in the sand.',
   einzahl: 'Strudel: a swirling whirlpool in a teal sea cave, a spiral current pulling sand, shells and bubbles toward one glowing center.',
+  gross: 'Walbucht: a wide sheltered bay under the sea, one giant whale gliding far in the back, a shoal of tiny silver fish in front, kelp and smooth round rocks, soft light from above.',
   luecke: 'Schiffswrack: a friendly old wooden shipwreck on the sea floor, with an open treasure chest and seaweed.',
   kurzlang: 'Echo-Grotte: a round echoing grotto with arches, soft gold light and ripples in the water.',
   ie: 'Tiefsee-Garten: a calm deep-sea garden with glowing sea plants, jellyfish lights and soft dark-teal water.',

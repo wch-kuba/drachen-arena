@@ -27,6 +27,7 @@ const SCREENS = {
   mehrzahl: 'Mehrzahl',
   umlaut: 'Austernbank',
   einzahl: 'Strudel',
+  gross: 'Walbucht',
   luecke: 'Fehlende Buchstaben',
   kurzlang: 'Kurz oder lang',
   ie: 'i oder ie?',
@@ -232,6 +233,7 @@ function render(s: Screen) {
     case 'mehrzahl':
     case 'umlaut':
     case 'einzahl':
+    case 'gross':
     case 'luecke':
     case 'kurzlang':
     case 'ie':

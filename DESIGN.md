@@ -179,6 +179,7 @@ The seven lands, one per exercise, are grotto chambers strung along one dotted g
 | Perlenriff | Einzahl und Mehrzahl | gold-300 |
 | Austernbank | a, o, u oder ä, ö, ü? (pearl decision, then the plural) | tq-300 |
 | Strudel | Von vielen zu einem (plural → singular) | gold-300 |
+| Walbucht | Groß oder klein? (first letter, open from the start) | tq-300 |
 | Schiffswrack | Fehlende Buchstaben | tq-500 |
 | Echo-Grotte | Kurz oder lang? | gold-500 |
 | Tiefsee-Garten | i oder ie? | tq-100 |
@@ -320,6 +321,7 @@ Legend tiles and the kurz/lang buttons share one state set. Pressed: down 2px, s
 - **Listen instead of a picture:** while a Wörter-mit-ie item has no picture, a big round speaker (5.4rem, 4.4rem on phones) takes the picture's place and the word is read on open.
 - **Hint panes** carry a small round speaker at their end, so every hint can be heard.
 - **Pearl decision (Austernbank):** the singular's vowel stands as a foam tile in the word (3px ink outline, 12px corners). Two answer options in the kurz/lang button shape: the vowel letter with its two dots drawn as **pearls** (white with a cool tq-100 sheen, 2px ink outline, lit from the upper left) labelled "Zwei Punkte", and the plain vowel labelled "Bleibt so". A right "Zwei Punkte" sends both pearls on a weighted arc (760ms, the gem-flight curve, 70ms apart) onto the vowel tile, which then turns gold-300 with a gold-600 ring and the cell pop, now showing ä/ö/ü/äu; "Bleibt so" rings the tile gold. Then the typed plural takes over with the changed vowel already marked. A wrong choice follows the shared option states; the pearls of the last option left glint gold. Reduced motion: no flight, the tile changes in place.
+- **Letter decision (Walbucht):** the word stands on one line with its first letter as an empty foam tile (3px ink outline, 12px corners), the rest written; long words shrink to fit a phone, never wrap. The word is read on open. Two options in the kurz/lang button shape: the tall capital (4.2rem) labelled "groß" and the small letter (2.8rem, same baseline) labelled "klein", so the size difference itself is the cue. A right choice sends the letter on a weighted arc (700ms, the gem-flight curve, gold-300 with an ink stroke) into the tile, which turns gold-300 with a gold-600 ring and the cell pop; the word kind (Nomen, Verb, Adjektiv) rises in tq-700 under the word and the gold pane says and reads "Hund ist ein Nomen. Nomen schreibt man groß." A wrong choice follows the shared option states with the article test as the hint ("Kannst du der, die oder das davor sagen? Dann schreibt man es groß."). Reduced motion: no flight, the tile fills in place.
 - **Strudel word:** the plural on the task plaque ("viele Wände – eine …") spins in from a soft swirl when the task opens (820ms ease-settle, from blur 6px, -14°, 1.35×). The singular's article stands before the cells in foam-soft at normal weight; only the noun is typed. A right umlaut word marks the changed vowel gold in the plural and says "Wände mit ä, weil es von Wand kommt." in the gold pane, read aloud.
 
 ### Navigation

@@ -17,6 +17,9 @@ export const ROUND_BONUS = 10
 /** Mehrzahl first, then its two umlaut lands: umlaut plurals are the child's biggest gap. One more land per step. */
 export const UNLOCK_ORDER: ExerciseType[] = ['mehrzahl', 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang']
 
+/** Lands open from the start on every profile, outside the unlock order (Walbucht, Part 16). */
+export const ALWAYS_OPEN: ReadonlySet<ExerciseType> = new Set(['gross'])
+
 /** Lands closed for now, whatever the profile says (Echo-Grotte: content not ready yet). */
 export const BLOCKED: ReadonlySet<ExerciseType> = new Set(['kurzlang'])
 
@@ -103,7 +106,8 @@ export function hatch(p: Profile, name: string, now: number): Profile {
   return openNext({ ...p, pendingHatch: undefined, dragons: [...p.dragons, dragon] })
 }
 
-export const isUnlocked = (p: Profile, land: ExerciseType) => !BLOCKED.has(land) && p.unlockedWorlds.includes(land)
+export const isUnlocked = (p: Profile, land: ExerciseType) =>
+  !BLOCKED.has(land) && (ALWAYS_OPEN.has(land) || p.unlockedWorlds.includes(land))
 
 /** Crystals still needed for the current goal (0 when it is full). */
 export const goalLeft = (p: Profile) => Math.max(0, STEP_COST - p.goalCrystals)

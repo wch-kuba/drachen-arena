@@ -30,6 +30,8 @@ Product facts live in [PRODUCT.md](PRODUCT.md).
 
 - [ ] **Part 15 – Two plural grottos** → [plan/v1-15-plural-grottos.md](plan/v1-15-plural-grottos.md)
   Austernbank (does the vowel get dots?) and Strudel (plural → singular), each with its own dragon.
+- [ ] **Part 16 – Walbucht (Groß oder klein?)** → [plan/v1-16-walbucht.md](plan/v1-16-walbucht.md)
+  Open from the start: short nouns, verbs, adjectives; pick a big or small first letter; the answer names the word kind.
 
 ## v2 – Parent panel
 

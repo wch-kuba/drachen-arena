@@ -23,9 +23,9 @@ interface Props {
   ambient: boolean
   onSound: (on: boolean) => void
   onAmbient: (on: boolean) => void
-  /** The Arena at the end of the path (Part 18): open once a dragon has hatched; beaten once. */
-  arena?: { open: boolean; beaten: boolean }
-  onArena?: () => void
+  /** The Arena chambers at the end of the path (Parts 18, 19), one per monster. */
+  arenas?: { id: string; place: string; what: string; open: boolean; beaten: boolean }[]
+  onArena?: (id: string) => void
 }
 
 /** The winding path through the chambers: one S-bend per land, alternating sides, 100 units apart. */
@@ -38,7 +38,7 @@ const PATH =
     return ` S${x} ${y - 60} ${x} ${y}`
   }).join('')
 
-export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arena, onArena }: Props) {
+export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena }: Props) {
   // The path's ends sit on the first and last mouth centers, measured, so its bends stay on
   // the mouths whatever the labels' height (seven lands since Part 15).
   const landsRef = useRef<HTMLDivElement>(null)
@@ -141,15 +141,15 @@ export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint,
               </button>
             )
           })}
-          {arena && (
-            <button type="button" class="land land-arena" data-locked={arena.open ? undefined : ''} disabled={!arena.open} onClick={onArena}>
-              <ArenaMouth locked={!arena.open} />
+          {arenas.map((a) => (
+            <button type="button" class="land land-arena" data-locked={a.open ? undefined : ''} disabled={!a.open} onClick={() => onArena?.(a.id)}>
+              <ArenaMouth monster={a.id} locked={!a.open} />
               <span>
-                <span class="land-name">{T.arena}</span>
-                <span class="land-what">{!arena.open ? T.arenaLocked : arena.beaten ? T.arenaBeaten : T.arenaWhat}</span>
+                <span class="land-name">{a.place}</span>
+                <span class="land-what">{!a.open ? T.arenaLocked : a.beaten ? T.arenaBeaten : a.what}</span>
               </span>
             </button>
-          )}
+          ))}
           <p class="build-tag">v{__APP_BUILD__}</p>
         </div>
       </section>

@@ -427,6 +427,12 @@
       "audio/066c82a8b70c.mp3",
       "audio/31ad142c50bc.mp3"
     ],
+    "Christina": [
+      "audio/0a15fefd5f68.mp3",
+      "audio/46b0f23ffea4.mp3",
+      "audio/189fd3ea9be2.mp3",
+      "audio/01abd3421af3.mp3"
+    ],
     "Dächer": [
       "audio/8c3eb7789de9.mp3",
       "audio/655d19831229.mp3",
@@ -590,6 +596,11 @@
       "audio/7cf41b0ef7a1.mp3",
       "audio/7416850f9d99.mp3",
       "audio/4105192188cd.mp3"
+    ],
+    "Dein Ei leuchtet und kämpft mit!": [
+      "audio/13944624a773.mp3",
+      "audio/144f3356e11e.mp3",
+      "audio/9a694a5f6f6f.mp3"
     ],
     "der Apfel": [
       "audio/24eef264d8b0.mp3",
@@ -1298,6 +1309,11 @@
       "audio/a4214de93162.mp3",
       "audio/d47f113edd22.mp3"
     ],
+    "Er hat die Buchstaben verschluckt. Hör gut zu und schreib die Wörter!": [
+      "audio/44d679c25e1a.mp3",
+      "audio/d2432e1540e3.mp3",
+      "audio/096af4324e7f.mp3"
+    ],
     "Er hütet die Flaschenpost.": [
       "audio/caa677309c61.mp3",
       "audio/a6a2f8f8272a.mp3",
@@ -1406,6 +1422,16 @@
       "audio/7721c6dad873.mp3",
       "audio/46de19d7cb68.mp3",
       "audio/cb396c07d265.mp3"
+    ],
+    "Fangzahn ist wieder geflohen!": [
+      "audio/0252f575f216.mp3",
+      "audio/243ab13fe06f.mp3",
+      "audio/d6defa6b7091.mp3"
+    ],
+    "Fangzahn taucht auf!": [
+      "audio/836f56a391d1.mp3",
+      "audio/c8bdc420d6e3.mp3",
+      "audio/042929df7d0b.mp3"
     ],
     "Fast! Achte auf große und kleine Buchstaben.": [
       "audio/1e3a98cee7c1.mp3",
@@ -1587,6 +1613,11 @@
       "audio/6678d5e87b4a.mp3",
       "audio/d76dccd25d89.mp3",
       "audio/de0d3e125732.mp3"
+    ],
+    "Gewonnen! Fangzahn flieht in die Tiefe!": [
+      "audio/d4bf7aaf4242.mp3",
+      "audio/14dcc11bba46.mp3",
+      "audio/85057f406a46.mp3"
     ],
     "Gießkanne": [
       "audio/71ba4c297dc7.mp3",
@@ -2465,10 +2496,20 @@
       "audio/8da7fd868562.mp3",
       "audio/583cb8f2a008.mp3"
     ],
+    "Neue Trophäe: Fangzahn!": [
+      "audio/d69f9a10160d.mp3",
+      "audio/e7b3dbef5d93.mp3",
+      "audio/870345084681.mp3"
+    ],
     "Nicht schlimm. Probier es noch mal.": [
       "audio/d499f9abb41c.mp3",
       "audio/84a4b1f7c036.mp3",
       "audio/910dc0c144a1.mp3"
+    ],
+    "Noch ein Buchstabe für dich!": [
+      "audio/674ee4018833.mp3",
+      "audio/f0b26652d420.mp3",
+      "audio/4052920db20f.mp3"
     ],
     "Noch nicht ganz.": [
       "audio/32f9458c4475.mp3",
@@ -2878,6 +2919,11 @@
       "audio/30fc4f538adf.mp3",
       "audio/6f3545da1931.mp3"
     ],
+    "So fängt das Wort an.": [
+      "audio/b2ea80b504fc.mp3",
+      "audio/4f8965a5d9f2.mp3",
+      "audio/e2dc7b51ce59.mp3"
+    ],
     "So fängt es an. Schreib weiter!": [
       "audio/5200e29ab7f4.mp3",
       "audio/29660a432c13.mp3",
@@ -3188,6 +3234,11 @@
       "audio/63f28bea8baf.mp3",
       "audio/9b5821cea664.mp3",
       "audio/458a2141da76.mp3"
+    ],
+    "Tipp: Hör noch einmal genau hin.": [
+      "audio/f57ee87c35db.mp3",
+      "audio/2b1eca89947d.mp3",
+      "audio/91876e79c93e.mp3"
     ],
     "Tipp: ie ist immer lang.": [
       "audio/77d507ae6486.mp3",

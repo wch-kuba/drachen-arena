@@ -19,6 +19,8 @@ import { Reward, type RewardGoal } from './screens/Reward.tsx'
 import { Session } from './screens/Session.tsx'
 import { Welcome } from './screens/Welcome.tsx'
 import { Arena } from './screens/Arena.tsx'
+import { MONSTERS } from './content/monsters.ts'
+import { MONSTER_LINES } from './strings.ts'
 
 // The game runs on the engine with the seed content (Part 5) and the reward loop (Part 6).
 // `#/vorschau` lists every key screen with demo data for review; `#/<screen>` opens one.
@@ -57,6 +59,12 @@ const SCREENS = {
   'arena-kampf': 'Arena, Kampf (Demo)',
   'arena-sieg': 'Arena, Krake flieht (Demo)',
   'arena-pokal': 'Arena, Belohnung mit Trophäe (Demo)',
+  tiefsee: 'Tiefsee-Arena',
+  'tiefsee-intro': 'Tiefsee-Arena, Fangzahn taucht auf (Demo)',
+  'tiefsee-ei': 'Tiefsee-Arena, das Ei kämpft (Demo)',
+  'tiefsee-kampf': 'Tiefsee-Arena, Kampf (Demo)',
+  'tiefsee-kampf-ei': 'Tiefsee-Arena, Kampf mit dem Ei (Demo)',
+  'tiefsee-sieg': 'Tiefsee-Arena, Fangzahn flieht (Demo)',
   'demo-drache': 'Testprofil: großer Drache (nur Dev)',
 } as const
 type Screen = keyof typeof SCREENS
@@ -146,11 +154,18 @@ function HomeScreen() {
       ambient={p.ambient}
       onSound={game.setSound}
       onAmbient={game.setAmbient}
-      arena={{ open: arenaOpen(p), beaten: !!p.trophies?.includes('krake') }}
-      onArena={() => go('arena')}
+      arenas={arenasOf(p)}
+      onArena={(id) => go(ARENA_ROUTE[id])}
     />
   )
 }
+
+/** Route of each monster's chamber. */
+const ARENA_ROUTE: Record<string, string> = { krake: 'arena', fangzahn: 'tiefsee' }
+
+/** The Arena chambers on Home's path, one per monster. */
+const arenasOf = (p: Profile) =>
+  MONSTERS.map((m) => ({ id: m.id, place: MONSTER_LINES[m.id].place, what: MONSTER_LINES[m.id].what, open: arenaOpen(p, m.fromStart), beaten: !!p.trophies?.includes(m.id) }))
 
 /** The goal on the hoard: the dragon being fed, or the egg (against the newest dragon, if any). */
 function homeGoal(p: Profile): { on: OnHoard; hint: string; step: string } {
@@ -266,7 +281,7 @@ const demoHome = (p: Profile) => (
     ambient={false}
     onSound={noop}
     onAmbient={noop}
-    arena={{ open: true, beaten: false }}
+    arenas={arenasOf(p)}
     onArena={noop}
   />
 )
@@ -329,6 +344,18 @@ function render(s: Screen) {
       return <Arena key={s} start="fight" demo={DEMO_FIGHTER} onExit={noop} />
     case 'arena-sieg':
       return <Arena key={s} start="won" demo={DEMO_FIGHTER} onExit={noop} />
+    case 'tiefsee':
+      return <Arena monster="fangzahn" onExit={() => go('')} />
+    case 'tiefsee-intro':
+      return <Arena key={s} monster="fangzahn" demo={DEMO_FIGHTER} onExit={noop} />
+    case 'tiefsee-ei':
+      return <Arena key={s} monster="fangzahn" demo={{ egg: 'tang' }} onExit={noop} />
+    case 'tiefsee-kampf':
+      return <Arena key={s} monster="fangzahn" start="fight" demo={DEMO_FIGHTER} onExit={noop} />
+    case 'tiefsee-kampf-ei':
+      return <Arena key={s} monster="fangzahn" start="fight" demo={{ egg: 'tang' }} onExit={noop} />
+    case 'tiefsee-sieg':
+      return <Arena key={s} monster="fangzahn" start="won" demo={DEMO_FIGHTER} onExit={noop} />
     case 'demo-drache':
       return <DevDragon />
     case 'arena-pokal':

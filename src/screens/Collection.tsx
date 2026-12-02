@@ -72,7 +72,7 @@ export function Collection({ profile, onBack, onFly, card }: Props) {
           </div>
         ))}
         {/* Arena trophies (Part 18): every monster, beaten ones on a gold plinth, the rest as a shadow. */}
-        {profile.dragons.length > 0 && (
+        {(profile.dragons.length > 0 || !!profile.trophies?.length) && (
           <section class="trophies" aria-labelledby="trophies-title">
             <h2 id="trophies-title">{T.trophies}</h2>
             {MONSTERS.map((m) => {

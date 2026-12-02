@@ -4,8 +4,9 @@ import type { Stage } from './rewards.ts'
 
 /** The lands: one grotto chamber per exercise (see lands.ts). */
 export type LandType = 'laute' | 'mehrzahl' | 'umlaut' | 'einzahl' | 'gross' | 'luecke' | 'kurzlang' | 'ie' | 'lesen'
-/** Arena formats (Part 18): not lands, they open nothing. */
-export type ArenaType = 'fehler' | 'diktat' | 'satz'
+/** Arena formats (Parts 18, 19): not lands, they open nothing. `hoeren` is Fangzahn's dictation:
+ *  heard word + picture, typed on a free line with no letter cells. */
+export type ArenaType = 'fehler' | 'diktat' | 'satz' | 'hoeren'
 export type ExerciseType = LandType | ArenaType
 
 /** The spelling pattern an Arena word trains (Part 18); picks its made mistake and its rule. */

@@ -73,8 +73,9 @@ export function endRound(p: Profile, land?: LandType): Profile {
   return takeStep({ ...addCrystals(p, ROUND_BONUS), rounds: p.rounds + 1, lastLand: land ?? p.lastLand })
 }
 
-/** The Arena opens once the child has a dragon to fight with (Part 18). */
-export const arenaOpen = (p: Profile) => p.dragons.length > 0
+/** The Tintenkrake opens once the child has a dragon to fight with (Part 18); a monster that is
+ *  open from the start (Fangzahn, Part 19) is fought by the child's egg until then. */
+export const arenaOpen = (p: Profile, fromStart = false) => fromStart || p.dragons.length > 0
 
 /** A monster beaten in the Arena becomes a trophy. Display only; a second win adds nothing. */
 export const beatMonster = (p: Profile, id: string): Profile =>

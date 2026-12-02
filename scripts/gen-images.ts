@@ -45,7 +45,7 @@ const STYLE = (() => {
 type Group = 'word' | 'dragon' | 'pose' | 'egg' | 'land' | 'icon' | 'prop' | 'cave' | 'backdrop' | 'fly' | 'flight' | 'boss'
 const GROUPS: Group[] = ['word', 'dragon', 'pose', 'egg', 'land', 'icon', 'prop', 'cave', 'backdrop', 'fly', 'flight', 'boss']
 
-type Model = 'gpt-image-1-mini' | 'gpt-image-1.5'
+type Model = 'gpt-image-2.6-flare' | 'gemini-3-pro-image'
 type Size = '1024x1024' | '1536x1024' | '1024x1536'
 type Quality = 'low' | 'medium' | 'high'
 
@@ -64,10 +64,14 @@ interface Job {
   label: string
 }
 
-/** Rough per-image prices (USD) from OpenAI's model pages, checked 2026-11-04. Edits add input tokens. */
+/** Rough per-image prices (USD). Edits add input tokens.
+ *  gpt-image-1.5 and gpt-image-1-mini were retired ("model does not exist", 2026-12-02), so every
+ *  OpenAI job uses gpt-image-2.6-flare. Its price is not checked yet: the numbers below are the old
+ *  gpt-image-1.5 ones as an estimate. */
 const PRICE: Record<Model, Record<Quality, number>> = {
-  'gpt-image-1-mini': { low: 0.005, medium: 0.011, high: 0.036 },
-  'gpt-image-1.5': { low: 0.009, medium: 0.034, high: 0.133 },
+  'gpt-image-2.6-flare': { low: 0.009, medium: 0.034, high: 0.133 },
+  // Google's price page, checked 2026-12-02 (one 1K/2K image, any quality).
+  'gemini-3-pro-image': { low: 0.134, medium: 0.134, high: 0.134 },
 }
 const cost = (j: Job) => PRICE[j.model][j.quality] * (j.size === '1024x1024' ? 1 : 1.5) + (j.ref ? 0.01 : 0)
 
@@ -106,39 +110,41 @@ function jobs(): Job[] {
     list.push({ ...rest, prompt: `${style}\n\n${note}` })
   }
   for (const [key, what] of Object.entries(PICTURE_PROMPTS))
-    add({ group: 'word', key, label: what, model: 'gpt-image-1-mini', size: '1024x1024', quality: 'medium', transparent: true, variants: 3, note: `Word picture, one object only: ${what}. No background shape, no backdrop, no frame, no square tile behind it: the object floats on a fully transparent background.` })
+    add({ group: 'word', key, label: what, model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'medium', transparent: true, variants: 3, note: `Word picture, one object only: ${what}. No background shape, no backdrop, no frame, no square tile behind it: the object floats on a fully transparent background.` })
   for (const d of DRAGONS) {
     const look = DRAGON_LOOKS[d.id]
-    add({ group: 'dragon', key: d.id, label: look, model: 'gpt-image-1.5', size: '1024x1024', quality: 'medium', transparent: true, variants: 3, note: `${DRAGON_BASE} ${look} Its body plan exactly as described by its type (count the legs, wings and heads). Fully grown, in a proud, alert pose that suits its type, head held high. Full body, side three-quarter view.` })
+    add({ group: 'dragon', key: d.id, label: look, model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'medium', transparent: true, variants: 3, note: `${DRAGON_BASE} ${look} Its body plan exactly as described by its type (count the legs, wings and heads). Fully grown, in a proud, alert pose that suits its type, head held high. Full body, side three-quarter view.` })
     for (const stage of Object.keys(STAGES) as Stage[])
       for (const pose of Object.keys(POSES) as Pose[]) {
         if (stage === 'grown' && pose === 'idle') continue // that is the reference itself
-        add({ group: 'pose', key: `${d.id}-${stage}-${pose}`, label: `${stage}, ${pose}`, ref: `dragon/${d.id}`, model: 'gpt-image-1.5', size: '1024x1024', quality: 'medium', transparent: true, variants: 1, note: `${SAME} Show it ${STAGES[stage]}, ${POSES[pose]}. Full body.` })
+        add({ group: 'pose', key: `${d.id}-${stage}-${pose}`, label: `${stage}, ${pose}`, ref: `dragon/${d.id}`, model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'medium', transparent: true, variants: 1, note: `${SAME} Show it ${STAGES[stage]}, ${POSES[pose]}. Full body.` })
       }
     // The Drachenflug (Part 6b): the grown dragon in flight, seen from the side.
-    add({ group: 'fly', key: d.id, label: 'flying', ref: `dragon/${d.id}`, model: 'gpt-image-1.5', size: '1536x1024', quality: 'medium', transparent: true, variants: 1, note: `${SAME} ${FLY_POSE}` })
-    add({ group: 'egg', key: d.id, label: 'egg', ref: `dragon/${d.id}`, model: 'gpt-image-1.5', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: `Draw only the egg this dragon hatches from, no dragon: a smooth rounded egg standing upright. Its shell uses this dragon's main colors and pattern (not turquoise unless the dragon is turquoise), with a few gold spots.` })
+    add({ group: 'fly', key: d.id, label: 'flying', ref: `dragon/${d.id}`, model: 'gpt-image-2.6-flare', size: '1536x1024', quality: 'medium', transparent: true, variants: 1, note: `${SAME} ${FLY_POSE}` })
+    add({ group: 'egg', key: d.id, label: 'egg', ref: `dragon/${d.id}`, model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: `Draw only the egg this dragon hatches from, no dragon: a smooth rounded egg standing upright. Its shell uses this dragon's main colors and pattern (not turquoise unless the dragon is turquoise), with a few gold spots.` })
   }
   // Painted world pieces: the hoard in 4 sizes (made from the big one), gem, coin.
-  add({ group: 'prop', key: 'hoard-4', label: 'hoard, biggest (reference)', model: 'gpt-image-1.5', size: '1536x1024', quality: 'medium', transparent: true, variants: 3, note: HOARD_PROMPT })
+  add({ group: 'prop', key: 'hoard-4', label: 'hoard, biggest (reference)', model: 'gpt-image-2.6-flare', size: '1536x1024', quality: 'medium', transparent: true, variants: 3, note: HOARD_PROMPT })
   for (const n of [1, 2, 3])
-    add({ group: 'prop', key: `hoard-${n}`, label: `hoard size ${n}`, ref: 'prop/hoard-4', model: 'gpt-image-1.5', size: '1536x1024', quality: 'medium', transparent: true, variants: 2, note: `This is the same treasure hoard as in the reference image, same coins, gems, colors and light. ${HOARD_SIZES[n]}` })
+    add({ group: 'prop', key: `hoard-${n}`, label: `hoard size ${n}`, ref: 'prop/hoard-4', model: 'gpt-image-2.6-flare', size: '1536x1024', quality: 'medium', transparent: true, variants: 2, note: `This is the same treasure hoard as in the reference image, same coins, gems, colors and light. ${HOARD_SIZES[n]}` })
   for (const [key, what] of Object.entries(PROP_PROMPTS))
-    add({ group: 'prop', key, label: key, model: 'gpt-image-1.5', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: what })
+    add({ group: 'prop', key, label: key, model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: what })
   for (const [key, what] of Object.entries(LAND_PROMPTS))
     if (key !== 'map')
-      add({ group: 'cave', key, label: what, model: 'gpt-image-1.5', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: CAVE_PROMPT(what.replace(/^[^:]*: /, '')) })
+      add({ group: 'cave', key, label: what, model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: CAVE_PROMPT(what.replace(/^[^:]*: /, '')) })
   // What the dragon flies past (Part 6b): single pieces, placed along the flight by the app.
   // Arena monsters (Part 18): wide, faces left, kept in its own shape like the flight art.
+  // Fangzahn (Part 19) came after the OpenAI key lost its image models (2026-12-02): Gemini,
+  // with the Tintenkrake as the style reference.
   for (const [key, what] of Object.entries(BOSS_PROMPTS))
-    add({ group: 'boss', key, label: key, model: 'gpt-image-1.5', size: '1536x1024', quality: 'medium', transparent: true, variants: 2, note: what })
+    add({ group: 'boss', key, label: key, model: key === 'krake' ? 'gpt-image-2.6-flare' : 'gemini-3-pro-image', ...(key === 'krake' ? {} : { ref: 'boss/krake' }), size: '1536x1024', quality: 'medium', transparent: true, variants: 2, note: what })
   for (const [key, what] of Object.entries(FLIGHT_PROMPTS))
-    add({ group: 'flight', key, label: key, model: 'gpt-image-1.5', size: key === 'pillar' || key === 'kelp' ? '1024x1536' : '1024x1024', quality: 'medium', transparent: true, variants: 2, note: what })
+    add({ group: 'flight', key, label: key, model: 'gpt-image-2.6-flare', size: key === 'pillar' || key === 'kelp' ? '1024x1536' : '1024x1024', quality: 'medium', transparent: true, variants: 2, note: what })
   for (const [key, size] of [['portrait', '1024x1536'], ['landscape', '1536x1024']] as const)
-    list.push({ group: 'backdrop', key, label: `grotto wall, ${key}`, model: 'gpt-image-1.5', size, quality: 'medium', transparent: false, variants: 2, prompt: `${STYLE.replace(/Single subject[^.]*\.|transparent background,?/g, '').replace(/Palette: [^.]*\([^)]*\)[^.]*\./, 'Palette: only very dark deep teal rock (#041c22, #072830, #0b3540, #10444f) and a faint amber glow (#5c4a24, #e2a23c) at the very bottom.').replace('Gentle warm light from below as if lit by treasure.', '')}\n\n${BACKDROP_PROMPT}` })
+    list.push({ group: 'backdrop', key, label: `grotto wall, ${key}`, model: 'gpt-image-2.6-flare', size, quality: 'medium', transparent: false, variants: 2, prompt: `${STYLE.replace(/Single subject[^.]*\.|transparent background,?/g, '').replace(/Palette: [^.]*\([^)]*\)[^.]*\./, 'Palette: only very dark deep teal rock (#041c22, #072830, #0b3540, #10444f) and a faint amber glow (#5c4a24, #e2a23c) at the very bottom.').replace('Gentle warm light from below as if lit by treasure.', '')}\n\n${BACKDROP_PROMPT}` })
   for (const [key, what] of Object.entries(LAND_PROMPTS))
-    list.push({ group: 'land', key, label: what, model: 'gpt-image-1.5', size: '1536x1024', quality: 'medium', transparent: false, variants: 2, prompt: `${STYLE.replace(/Single subject[^.]*\.|transparent background,?/g, '')}\n\nA wide background scene with no characters and no text: ${what}` })
-  list.push({ group: 'icon', key: 'icon', label: 'app icon', ref: 'dragon/perle', model: 'gpt-image-1.5', size: '1024x1024', quality: 'high', transparent: false, variants: 3, prompt: `${HERO_STYLE.replace(/Single subject[^.]*\./, '')}\n\n${SAME} App icon: this dragon's head and shoulders, proud and confident with a grin, rising over a pile of gold coins and gems, in a dark-teal grotto (#072830). Full-bleed square artwork that fills the whole canvas edge to edge: no rounded corners, no frame, no border, no margin. Bold and readable at small sizes, no text.` })
+    list.push({ group: 'land', key, label: what, model: 'gpt-image-2.6-flare', size: '1536x1024', quality: 'medium', transparent: false, variants: 2, prompt: `${STYLE.replace(/Single subject[^.]*\.|transparent background,?/g, '')}\n\nA wide background scene with no characters and no text: ${what}` })
+  list.push({ group: 'icon', key: 'icon', label: 'app icon', ref: 'dragon/perle', model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'high', transparent: false, variants: 3, prompt: `${HERO_STYLE.replace(/Single subject[^.]*\./, '')}\n\n${SAME} App icon: this dragon's head and shoulders, proud and confident with a grin, rising over a pile of gold coins and gems, in a dark-teal grotto (#072830). Full-bleed square artwork that fills the whole canvas edge to edge: no rounded corners, no frame, no border, no margin. Bold and readable at small sizes, no text.` })
   return list
 }
 
@@ -153,7 +159,38 @@ const pickOf = (id: string, picks = readPicks()): number | undefined => picks[id
 // ------------------------------------------------------------------------------------------------
 // OpenAI
 
+/**
+ * Gemini makes no transparent images: the picture comes on flat magenta, which is keyed out
+ * here (the same trick as the sprite clips). The reference is shown for style only.
+ */
+async function generateGemini(j: Job, v: number) {
+  const parts: object[] = []
+  if (j.ref) {
+    const pick = pickOf(j.ref)
+    if (!pick) throw new Error(`pick a variant of ${j.ref} first`)
+    const flat = join(RAW, 'tmp-ref.png')
+    execFileSync('magick', [join(RAW, `${j.ref}-v${pick}.png`), '-background', '#ff00ff', '-flatten', '-resize', '1024x1024>', flat])
+    parts.push({ inline_data: { mime_type: 'image/png', data: readFileSync(flat).toString('base64') } })
+    parts.push({ text: 'Style reference only (a different monster from the same picture book): match its painting style, outline thickness, texture and light exactly, but draw the new creature described below, not this one.' })
+  }
+  parts.push({ text: `${j.prompt}\n\nThe background is a perfectly flat, solid magenta (#ff00ff) everywhere: no shadow on it, no glow, no gradient, no text. Nothing of the creature itself is magenta or pink.` })
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${j.model}:generateContent`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY! },
+    body: JSON.stringify({ contents: [{ parts }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: j.size === '1536x1024' ? '3:2' : j.size === '1024x1536' ? '2:3' : '1:1' } } }),
+  })
+  const body = (await res.json()) as { candidates?: { content?: { parts?: { inlineData?: { data: string } }[] } }[]; error?: { message: string } }
+  const data = body.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData?.data
+  if (!res.ok || !data) throw new Error(body.error?.message ?? `HTTP ${res.status}, no image`)
+  mkdirSync(join(RAW, j.group), { recursive: true })
+  const raw = join(RAW, j.group, `${j.key}-v${v}-key.png`)
+  writeFileSync(raw, Buffer.from(data, 'base64'))
+  // Key out the magenta (with a soft edge), then pull leftover pink off the outline.
+  execFileSync('magick', [raw, '-alpha', 'set', '-fuzz', '22%', '-fill', 'none', '-draw', 'alpha 2,2 floodfill', '-channel', 'A', '-morphology', 'Erode', 'Disk:1', '+channel', rawPath(j, v)])
+}
+
 async function generate(j: Job, v: number) {
+  if (j.model.startsWith('gemini')) return generateGemini(j, v)
   const key = process.env.OPENAI_API_KEY!
   let res: Response
   if (j.ref) {
@@ -233,7 +270,7 @@ if (cmd === 'plan') {
   }
   console.log(`total ~$${total.toFixed(2)} for everything listed (already made images are skipped by gen)`)
 } else if (cmd === 'gen') {
-  if (!process.env.OPENAI_API_KEY) {
+  if (!process.env.OPENAI_API_KEY && !selected().every((j) => j.model.startsWith('gemini'))) {
     console.error('OPENAI_API_KEY missing. Put it in .env.local (never commit it).')
     process.exit(1)
   }
@@ -359,10 +396,11 @@ function build() {
   }
   rmSync(tmp, { recursive: true, force: true })
   const old = existsSync(SOURCES) ? JSON.parse(readFileSync(SOURCES, 'utf8')) : {}
-  for (const k of Object.keys(sources)) if (old[k]?.prompt === sources[k].prompt) sources[k].made = old[k].made
+  // An unchanged prompt means the same picture: keep the model and date it was really made with.
+  for (const k of Object.keys(sources)) if (old[k]?.prompt === sources[k].prompt) sources[k] = { ...sources[k], model: old[k].model, made: old[k].made }
   writeFileSync(MANIFEST, JSON.stringify(sortKeys(manifest), null, 2) + '\n')
   // Sprite sheets from scripts/gen-flap.ts are recorded in the same file: keep them.
-  for (const [k, v] of Object.entries(old)) if (k.startsWith('img/flap/') && !(k in sources)) (sources as Record<string, unknown>)[k] = v
+  for (const [k, v] of Object.entries(old)) if (/^img\/(flap|arena)\//.test(k) && !(k in sources)) (sources as Record<string, unknown>)[k] = v
   writeFileSync(SOURCES, JSON.stringify(sortKeys(sources), null, 2) + '\n')
   const kb = Number(execFileSync('du', ['-sk', OUT]).toString().split('\t')[0])
   console.log(`${Object.keys(manifest).length} images, public/img ${(kb / 1024).toFixed(1)} MB`)

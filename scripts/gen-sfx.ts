@@ -48,6 +48,15 @@ export const EFFECTS: Record<string, Effect> = {
   blast: { prompt: 'A young dragon shoots a powerful blast of glowing water and light underwater: a short punchy whoosh that ends in a big splashy impact with bubbles. Heroic and exciting, never harsh or scary. No speech, no music.', seconds: 1.2, lufs: -20 },
   flee: { prompt: 'A giant octopus monster gives up and sinks away into the deep sea: a deep wobbly gurgle, a puff of ink and a long sinking whoosh with bubbles fading out. Funny-defeated, not scary. No speech, no music.', seconds: 2.4, lufs: -21 },
   rise: { prompt: 'A giant sea monster rises out of the dark deep water: a deep rumbling swell, swirling water and bubbles, building tension then a short dramatic hit. Exciting adventure, not horror. No speech, no music.', seconds: 2.2, lufs: -21 },
+  // Arena spectacle (Part 19). The monster's gloat on a miss is the one exception to "never a harsh
+  // sound for a mistake" (user's ask, 2026-12-02): a cartoon villain laugh aimed at the dragon,
+  // short, never mocking words. Three takes, played in turn, pitched per monster.
+  laugh1: { prompt: 'A giant cartoon sea monster villain gives a short deep evil gloating laugh, "mwa-ha-ha-ha", booming and bubbly underwater. Theatrical cartoon villain, fun for kids, not horror. No words, no music.', seconds: 1.6, lufs: -21 },
+  laugh2: { prompt: 'A huge cartoon sea monster chuckles with a low rumbling evil snicker, "hehehehe", through bubbles underwater, smug and theatrical. Cartoon villain for a kids adventure, not horror. No words, no music.', seconds: 1.4, lufs: -21 },
+  laugh3: { prompt: 'A giant cartoon sea beast lets out a booming triumphant villain laugh, "ho-ho-ho-HAA", echoing in an underwater cave with bubbles. Theatrical, fun for kids, not horror. No words, no music.', seconds: 1.8, lufs: -21 },
+  boom: { prompt: 'A big punchy underwater explosion: a deep thump, a burst of rushing water and fizzing bubbles, debris rattling. Exciting action-adventure for kids, impactful but not harsh. No speech, no music.', seconds: 1.6, lufs: -19 },
+  mega: { prompt: 'An epic final chain of three huge underwater explosions getting bigger, then a deep rumbling shockwave and a long rush of bubbles settling. Triumphant action-movie finale for a kids adventure, powerful but not harsh. No speech, no music.', seconds: 3.2, lufs: -18 },
+  clang: { prompt: 'A magic shield blocks a blast underwater: a short deep metallic clang with a shimmering echo and a puff of bubbles. Cartoon action for kids. No speech, no music.', seconds: 0.9, lufs: -22 },
   // Quiet water under the background music (Home and reward only, off by default).
   grotto: { prompt: 'Calm underwater sea grotto ambience: soft distant water, gentle drips, faint bubbles. Seamless, no music.', seconds: 12, loop: true, lufs: -34 },
 }

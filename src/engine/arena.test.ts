@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { ARENA, ARENA_WORDS, SENTENCES } from '../content/arena-words.ts'
+import { ARENA, ARENA_WORDS, FANGZAHN_WORDS, SENTENCES } from '../content/arena-words.ts'
+import { hasPicture } from '../ui/WordPicture.tsx'
+import { MONSTERS } from '../content/monsters.ts'
 import { SEED } from '../content/seed.ts'
-import { ARENA_TYPES, block, isBeaten, ownSpells, pickArena, startFight, strike } from './arena.ts'
+import { ARENA_TYPES, block, isBeaten, ownSpells, pickArena, pickFor, stageMarks, stageOf, startFight, strike } from './arena.ts'
 import { bare, sentenceWords, spellOf } from './words.ts'
 import { pickRound } from './leitner.ts'
-import { beatMonster, endRound } from './rewards.ts'
+import { arenaOpen, beatMonster, endRound } from './rewards.ts'
 import type { Result } from './round.ts'
 import { isNearMiss, misspell } from './spell.ts'
 import { emptyProfile } from './storage.ts'
@@ -129,5 +131,58 @@ describe('Arena rewards', () => {
   it('a monster becomes a trophy once', () => {
     const p = beatMonster(beatMonster(emptyProfile(), 'krake'), 'krake')
     expect(p.trophies).toEqual(['krake'])
+  })
+})
+
+describe('Fangzahn (Part 19)', () => {
+  const fangzahn = MONSTERS.find((m) => m.id === 'fangzahn')!
+  const hoeren = ARENA.filter((i) => i.type === 'hoeren')
+
+  it('has exactly the school list of 2026-12-02: no Fluss, Christina in, each word once', () => {
+    const words = FANGZAHN_WORDS.map((w) => w.word)
+    expect(words).toContain('Christina')
+    expect(words).toContain('Floß')
+    expect(words).not.toContain('Fluss')
+    expect(new Set(words).size).toBe(words.length)
+    expect(words).toHaveLength(90)
+    expect(hoeren.map((i) => i.answer)).toEqual(words)
+  })
+
+  it('casts only Hördiktat, with no rule hint', () => {
+    const round = pickFor(fangzahn, [...SEED, ...ARENA], {}, 0)
+    expect(round.length).toBe(10)
+    expect(round.every((i) => i.type === 'hoeren' && !i.hint)).toBe(true)
+  })
+
+  it('is open from the start; the Tintenkrake needs a dragon', () => {
+    expect(arenaOpen(emptyProfile(), fangzahn.fromStart)).toBe(true)
+    expect(arenaOpen(emptyProfile(), false)).toBe(false)
+  })
+})
+
+describe('damage stages', () => {
+  it('break after a third and two thirds of the hits', () => {
+    let f = startFight(10)
+    const stages = []
+    for (let i = 0; i < 10; i++) {
+      f = strike(f, result(3))
+      stages.push(stageOf(f))
+    }
+    expect(stages).toEqual([0, 0, 0, 1, 1, 1, 2, 2, 2, 2])
+    expect(stageMarks(10)).toEqual([4, 7])
+  })
+
+  it('a short round still has every stage', () => {
+    let f = startFight(3)
+    const stages = [stageOf(f)]
+    for (let i = 0; i < 3; i++) stages.push(stageOf((f = strike(f, result(1)))))
+    expect(stages).toEqual([0, 1, 2, 2])
+  })
+})
+
+describe('arena pictures (Part 19)', () => {
+  it('every Fehlerzauber and Hördiktat task has a picture that exists', () => {
+    const missing = ARENA.filter((i) => (i.type === 'fehler' || i.type === 'hoeren') && !hasPicture(i.image)).map((i) => i.id)
+    expect(missing).toEqual([])
   })
 })

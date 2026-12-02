@@ -411,6 +411,12 @@
     "emmy",
     "knurps"
   ],
+  "Christina": [
+    "kermy",
+    "hopsi",
+    "emmy",
+    "knurps"
+  ],
   "Dächer": [
     "kermy",
     "hopsi",
@@ -571,6 +577,11 @@
     "knurps (warmly)"
   ],
   "Dein Drache ist satt!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Dein Ei leuchtet und kämpft mit!": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -1282,6 +1293,11 @@
     "emmy",
     "knurps"
   ],
+  "Er hat die Buchstaben verschluckt. Hör gut zu und schreib die Wörter!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Er hütet die Flaschenpost.": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -1390,6 +1406,16 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Fangzahn ist wieder geflohen!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Fangzahn taucht auf!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Fast! Achte auf große und kleine Buchstaben.": [
     "knurps (cheerful)",
@@ -1568,6 +1594,11 @@
     "knurps"
   ],
   "Gewonnen! Die Tintenkrake flieht in die Tiefe!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Gewonnen! Fangzahn flieht in die Tiefe!": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -2449,7 +2480,17 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Neue Trophäe: Fangzahn!": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Nicht schlimm. Probier es noch mal.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Noch ein Buchstabe für dich!": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -2862,6 +2903,11 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "So fängt das Wort an.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "So fängt es an. Schreib weiter!": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -3169,6 +3215,11 @@
     "knurps (warmly)"
   ],
   "Tipp: Hör genau hin: Hier schreibt man nk.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Tipp: Hör noch einmal genau hin.": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"

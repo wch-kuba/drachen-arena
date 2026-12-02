@@ -8,6 +8,7 @@ import { T } from '../../strings.ts'
 import { Keyboard } from '../../ui/Keyboard.tsx'
 import { Speak } from '../../ui/Speak.tsx'
 import { hasPicture, WordPicture } from '../../ui/WordPicture.tsx'
+import { ARENA_SAY_ALOUD } from '../../content/arena-words.ts'
 import { Feedback, HintFeedback, NextButton, RightFeedback, type Play } from '../Exercise.tsx'
 
 // The typed exercises: Einzahl und Mehrzahl (2), Fehlende Buchstaben (3), Wörter mit ie (5),
@@ -30,8 +31,12 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
   const spell = item.type === 'fehler'
   const trap = item.type === 'satz'
   const heard = item.type === 'diktat'
+  // Fangzahn's Hördiktat (Part 19): the word is heard, its picture glows in the monster's lure,
+  // and it is typed on a free line with no cells, so nothing gives its length away. Each wrong
+  // try shows one more letter of the word.
+  const lure = item.type === 'hoeren'
   // Wörter mit ie without a picture yet (Part 7): the spoken word carries the task.
-  const listenFirst = (item.type === 'ie' && !hasPicture(item.image)) || item.type === 'diktat'
+  const listenFirst = (item.type === 'ie' && !hasPicture(item.image)) || item.type === 'diktat' || lure
 
   const [text, setText] = useState('')
   const [upper, setUpper] = useState(startUpper)
@@ -39,8 +44,8 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
   // Editing after feedback hides the verdict until the next try.
   const [fresh, setFresh] = useState(false)
 
-  // Fehlerzauber without a picture: the word is read, so the spell can't pass for another word.
-  const saySpell = spell && !hasPicture(item.image)
+  // Fehlerzauber without a picture that names the word: the word is read, so the spell can't pass for another word.
+  const saySpell = spell && (!hasPicture(item.image) || ARENA_SAY_ALOUD.has(item.answer))
   useEffect(() => {
     if (listenFirst || saySpell) speak([askOf(item), word])
   }, [])
@@ -50,7 +55,7 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
   const showVerdict = verdict && !fresh
   const ans = [...item.answer]
   /** Room for a few extra letters past the answer, so a wrong (longer) try can be typed. */
-  const max = ans.length + (gap ? 1 : 3)
+  const max = lure ? FREE_MAX : ans.length + (gap ? 1 : 3)
 
   // Functional updates: a fast hardware keyboard can send several keys before one render.
   const type = (ch: string) => {
@@ -77,7 +82,7 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
     setNudge((n) => n + 1)
     // Once letters are revealed (or the answer is shown) the child starts fresh on top of the
     // model; before that (rule hint, "almost") the typed letters stay so they can be fixed.
-    if (at.last?.kind === 'wrong' && at.hint >= 2) {
+    if (at.last?.kind === 'wrong' && (at.hint >= 2 || lure)) {
       setText('')
       setUpper(startUpper)
     }
@@ -87,7 +92,7 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
 
   // Cells: one per letter of the answer (plus room while typing past it).
   const typed = [...text]
-  const reveal = a.hint >= 3 ? ans.length : a.hint >= 2 ? revealCount(item) : 0
+  const reveal = lure ? Math.min(a.wrongs, ans.length) : a.hint >= 3 ? ans.length : a.hint >= 2 ? revealCount(item) : 0
   const flagged = new Set(showVerdict && verdict.kind === 'almost' ? verdict.flag : [])
   const width = Math.max(ans.length, typed.length)
   const cells = Array.from({ length: width }, (_, i) => {
@@ -112,6 +117,16 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
   const because = single && right ? becauseOf(item) : undefined
   if (because) feedback = <BecauseFeedback item={item} />
   else if (right) feedback = spell || trap || heard ? <RightFeedback line={T.spellBroken} /> : <RightFeedback />
+  else if (lure && showVerdict && verdict.kind === 'almost')
+    feedback = <Feedback tone="almost">{verdict.reason === 'noun-case' ? T.almostNoun : T.almostCase}</Feedback>
+  else if (lure && reveal > 0) {
+    const line = reveal >= ans.length ? T.hintShow : reveal === 1 ? T.letterFirst : T.letterMore
+    feedback = (
+      <Feedback tone="almost" say={[line, word]}>
+        {line}
+      </Feedback>
+    )
+  }
   else if (showVerdict && verdict.kind === 'almost')
     feedback = <Feedback tone="almost">{verdict.reason === 'noun-case' ? T.almostNoun : T.almostCase}</Feedback>
   else if (a.hint === 1)
@@ -150,6 +165,8 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
             </>
           ) : trap ? (
             <TrapSentence item={item} broken={right} />
+          ) : lure ? (
+            <Lure image={item.image} word={word} caught={right} />
           ) : heard ? (
             <p class="spell spell-heard" data-broken={right ? '' : undefined}>
               <SpellBlot />
@@ -212,6 +229,9 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
       </div>
 
       <div class="ex-right">
+        {lure ? (
+          <FreeLine typed={typed} ghost={ans.slice(typed.length, reveal)} right={right} nudge={nudge} anchor={anchor} />
+        ) : (
         <div
           class="cells"
           ref={anchor}
@@ -237,6 +257,7 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
           ))}
           {after && <span class="cell-fixed">{after}</span>}
         </div>
+        )}
 
         {right ? (
           <NextButton onClick={next} />
@@ -252,6 +273,44 @@ export function Typed({ item, attempt: a, submit, next, anchor }: Play) {
         )}
       </div>
     </>
+  )
+}
+
+/** Room on the free line: enough for any word, so the line itself never hints at the length. */
+const FREE_MAX = 16
+
+/**
+ * Hördiktat: Fangzahn's lure, a glowing bulb on a bent stalk with the word's picture inside.
+ * Without a picture the bulb holds the speaker. Caught (typed right): the light turns gold.
+ */
+function Lure({ image, word, caught }: { image?: string; word: string; caught: boolean }) {
+  const pic = hasPicture(image)
+  return (
+    <div class="lure" data-caught={caught ? '' : undefined}>
+      <svg class="lure-stalk" viewBox="0 0 120 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M118 4C80-2 44 6 60 58" />
+      </svg>
+      <span class="lure-bulb">{pic ? <WordPicture image={image} label={word} /> : <Speak big text={[word]} label={T.listen} />}</span>
+      {pic && <Speak big text={[word]} label={T.listen} />}
+    </div>
+  )
+}
+
+/**
+ * Hördiktat: one free writing line instead of letter cells. Typed letters sit on an ink baseline;
+ * the letters a hint has shown wait as gold ghosts after them, to be typed over.
+ */
+function FreeLine({ typed, ghost, right, nudge, anchor }: { typed: string[]; ghost: string[]; right: boolean; nudge: number; anchor: Play['anchor'] }) {
+  return (
+    <div class="free-line" ref={anchor} data-state={right ? 'right' : nudge ? 'nudge' : undefined} key={nudge} role="textbox" aria-readonly="true" aria-label={T.freeLine} aria-live="polite" lang="de">
+      <span class="free-text">
+        {typed.map((ch, i) => (
+          <span style={{ '--i': i }}>{ch}</span>
+        ))}
+      </span>
+      {!right && <span class="free-caret" aria-hidden="true" />}
+      {ghost.length > 0 && <span class="free-ghost" aria-hidden="true">{ghost.join('')}</span>}
+    </div>
   )
 }
 

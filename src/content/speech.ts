@@ -5,7 +5,7 @@ import { normalize } from '../engine/check.ts'
 import type { Item } from '../engine/types.ts'
 import { becauseOf, isGapSentence, isSentence, pearlVowel, singularChange, umlautChange, wordOf } from '../engine/words.ts'
 import { DRAGONS } from './dragons.ts'
-import { ASK, ASK_ENDE, ASK_GROUP, ASK_SATZ, DEFAULT_HINT, HINT_ENDE, T, GENTLE, PRAISE } from '../strings.ts'
+import { ASK, ASK_ENDE, ASK_GROUP, ASK_SATZ, DEFAULT_HINT, HINT_ENDE, MONSTER_LINES, T, GENTLE, PRAISE } from '../strings.ts'
 
 /** Clip lookup key: same text → same clip, regardless of stray spaces or Unicode form. */
 export const speechKey = (text: string) => normalize(text)
@@ -91,8 +91,10 @@ export function spokenRoles(items: Item[]): { narrator: string[]; words: string[
     T.arenaRises,
     T.arenaStory,
     T.arenaWonSay,
-    T.trophyNew,
-    T.trophyAgain,
+    ...Object.values(MONSTER_LINES).flatMap((m) => [m.rises, m.story, m.wonSay, m.trophyNew, m.trophyAgain]),
+    T.eggFights,
+    T.letterFirst,
+    T.letterMore,
     T.spellBroken,
     T.trapKeep,
     ...DRAGONS.flatMap((d) => cardSay(d.id)),

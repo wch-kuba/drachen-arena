@@ -9,6 +9,11 @@
     "w": 933,
     "h": 1400
   },
+  "boss/fangzahn": {
+    "src": "img/boss/fangzahn.webp",
+    "w": 720,
+    "h": 477
+  },
   "boss/krake": {
     "src": "img/boss/krake.webp",
     "w": 720,
@@ -1224,6 +1229,11 @@
     "w": 400,
     "h": 400
   },
+  "word/april": {
+    "src": "img/word/april.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/auge": {
     "src": "img/word/auge.webp",
     "w": 400,
@@ -1289,6 +1299,11 @@
     "w": 400,
     "h": 400
   },
+  "word/bitten": {
+    "src": "img/word/bitten.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/blatt": {
     "src": "img/word/blatt.webp",
     "w": 400,
@@ -1324,6 +1339,11 @@
     "w": 400,
     "h": 400
   },
+  "word/bringen": {
+    "src": "img/word/bringen.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/broetchen": {
     "src": "img/word/broetchen.webp",
     "w": 400,
@@ -1349,6 +1369,16 @@
     "w": 400,
     "h": 400
   },
+  "word/chaos": {
+    "src": "img/word/chaos.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/chlor": {
+    "src": "img/word/chlor.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/chor": {
     "src": "img/word/chor.webp",
     "w": 400,
@@ -1359,6 +1389,11 @@
     "w": 400,
     "h": 400
   },
+  "word/christina": {
+    "src": "img/word/christina.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/dach": {
     "src": "img/word/dach.webp",
     "w": 400,
@@ -1366,6 +1401,11 @@
   },
   "word/dach-viele": {
     "src": "img/word/dach-viele.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/dank": {
+    "src": "img/word/dank.webp",
     "w": 400,
     "h": 400
   },
@@ -1381,6 +1421,11 @@
   },
   "word/diebe": {
     "src": "img/word/diebe.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/dienstag": {
+    "src": "img/word/dienstag.webp",
     "w": 400,
     "h": 400
   },
@@ -1406,6 +1451,16 @@
   },
   "word/engel": {
     "src": "img/word/engel.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/enkel": {
+    "src": "img/word/enkel.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/essen": {
+    "src": "img/word/essen.webp",
     "w": 400,
     "h": 400
   },
@@ -1534,6 +1589,11 @@
     "w": 400,
     "h": 400
   },
+  "word/gruessen": {
+    "src": "img/word/gruessen.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/haeuser": {
     "src": "img/word/haeuser.webp",
     "w": 400,
@@ -1659,6 +1719,11 @@
     "w": 400,
     "h": 400
   },
+  "word/klasse": {
+    "src": "img/word/klasse.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/klavier": {
     "src": "img/word/klavier.webp",
     "w": 400,
@@ -1666,6 +1731,11 @@
   },
   "word/kleid": {
     "src": "img/word/kleid.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/klinge": {
+    "src": "img/word/klinge.webp",
     "w": 400,
     "h": 400
   },
@@ -1734,6 +1804,16 @@
     "w": 400,
     "h": 400
   },
+  "word/lieben": {
+    "src": "img/word/lieben.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/liegen": {
+    "src": "img/word/liegen.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/loeffel": {
     "src": "img/word/loeffel.webp",
     "w": 400,
@@ -1799,6 +1879,11 @@
     "w": 400,
     "h": 400
   },
+  "word/mutter": {
+    "src": "img/word/mutter.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/nuss": {
     "src": "img/word/nuss.webp",
     "w": 400,
@@ -1841,6 +1926,11 @@
   },
   "word/radiergummi": {
     "src": "img/word/radiergummi.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/reise": {
+    "src": "img/word/reise.webp",
     "w": 400,
     "h": 400
   },
@@ -2014,8 +2104,23 @@
     "w": 400,
     "h": 400
   },
+  "word/singen": {
+    "src": "img/word/singen.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/sommer": {
+    "src": "img/word/sommer.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/sonne": {
     "src": "img/word/sonne.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/spass": {
+    "src": "img/word/spass.webp",
     "w": 400,
     "h": 400
   },
@@ -2089,6 +2194,11 @@
     "w": 400,
     "h": 400
   },
+  "word/tochter": {
+    "src": "img/word/tochter.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/topf": {
     "src": "img/word/topf.webp",
     "w": 400,
@@ -2144,6 +2254,11 @@
     "w": 400,
     "h": 400
   },
+  "word/wange": {
+    "src": "img/word/wange.webp",
+    "w": 400,
+    "h": 400
+  },
   "word/wasser": {
     "src": "img/word/wasser.webp",
     "w": 400,
@@ -2156,6 +2271,11 @@
   },
   "word/wiese": {
     "src": "img/word/wiese.webp",
+    "w": 400,
+    "h": 400
+  },
+  "word/winken": {
+    "src": "img/word/winken.webp",
     "w": 400,
     "h": 400
   },

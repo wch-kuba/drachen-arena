@@ -79,6 +79,31 @@
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-11-29"
   },
+  "img/arena/fangzahn-flee.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-02"
+  },
+  "img/arena/fangzahn-hit.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-02"
+  },
+  "img/arena/fangzahn-hurt.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-02"
+  },
+  "img/arena/fangzahn-idle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-02"
+  },
+  "img/arena/fangzahn-laugh.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-02"
+  },
   "img/arena/krake-flee.webp": {
     "model": "gemini-omni-1.2-flash",
     "prompt": "scripts/gen-flap.ts",
@@ -89,10 +114,20 @@
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-11-29"
   },
+  "img/arena/krake-hurt.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-02"
+  },
   "img/arena/krake-idle.webp": {
     "model": "gemini-omni-1.2-flash",
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-11-29"
+  },
+  "img/arena/krake-laugh.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-02"
   },
   "img/backdrop/landscape.webp": {
     "model": "gpt-image-1.5",
@@ -103,6 +138,11 @@
     "model": "gpt-image-1.5",
     "prompt": "e115a6363bf7",
     "made": "2026-11-04"
+  },
+  "img/boss/fangzahn.webp": {
+    "model": "gemini-3-pro-image",
+    "prompt": "ba7e8ab3ddb8",
+    "made": "2026-12-02"
   },
   "img/boss/krake.webp": {
     "model": "gpt-image-1.5",
@@ -1239,6 +1279,11 @@
     "prompt": "93e9ee7ddcbf",
     "made": "2026-11-04"
   },
+  "img/word/april.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "1efeeddced91",
+    "made": "2026-12-02"
+  },
   "img/word/auge.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "b2c4162147e5",
@@ -1304,6 +1349,11 @@
     "prompt": "4e2c8dd7bee7",
     "made": "2026-11-04"
   },
+  "img/word/bitten.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "ee40da0766e8",
+    "made": "2026-12-02"
+  },
   "img/word/blatt-viele.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "f04c6b7ab650",
@@ -1339,6 +1389,11 @@
     "prompt": "dc12f6b9707f",
     "made": "2026-11-04"
   },
+  "img/word/bringen.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "f84292d0df1d",
+    "made": "2026-12-02"
+  },
   "img/word/broetchen.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "aff7924c8db6",
@@ -1364,6 +1419,16 @@
     "prompt": "dcf1b692e9ea",
     "made": "2026-11-29"
   },
+  "img/word/chaos.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "1dad2ca3a132",
+    "made": "2026-12-02"
+  },
+  "img/word/chlor.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "e796baab939a",
+    "made": "2026-12-02"
+  },
   "img/word/chor.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "3ae69c7ec550",
@@ -1374,6 +1439,11 @@
     "prompt": "5a64b17c247c",
     "made": "2026-11-29"
   },
+  "img/word/christina.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "535f63fc6d12",
+    "made": "2026-12-02"
+  },
   "img/word/dach-viele.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "106e6bce7d59",
@@ -1383,6 +1453,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "4ab4ed5f69a7",
     "made": "2026-11-04"
+  },
+  "img/word/dank.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "6fe6bda6125f",
+    "made": "2026-12-02"
   },
   "img/word/daumen.webp": {
     "model": "gpt-image-1-mini",
@@ -1398,6 +1473,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "d12f0bcfa5db",
     "made": "2026-11-29"
+  },
+  "img/word/dienstag.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "55ba2a6182b0",
+    "made": "2026-12-02"
   },
   "img/word/drachen.webp": {
     "model": "gpt-image-1-mini",
@@ -1423,6 +1503,16 @@
     "model": "gpt-image-1-mini",
     "prompt": "07ad9a1d78cb",
     "made": "2026-11-29"
+  },
+  "img/word/enkel.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "30ba4a89dbe4",
+    "made": "2026-12-02"
+  },
+  "img/word/essen.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "5df68b1932d1",
+    "made": "2026-12-02"
   },
   "img/word/eule.webp": {
     "model": "gpt-image-1-mini",
@@ -1549,6 +1639,11 @@
     "prompt": "bd7f8947c93b",
     "made": "2026-11-29"
   },
+  "img/word/gruessen.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "2aa443250569",
+    "made": "2026-12-02"
+  },
   "img/word/haeuser.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "1e1cbc214eee",
@@ -1674,6 +1769,11 @@
     "prompt": "c87a907f13fb",
     "made": "2026-11-04"
   },
+  "img/word/klasse.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "31ff9760c97c",
+    "made": "2026-12-02"
+  },
   "img/word/klavier.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "8394e9208d88",
@@ -1683,6 +1783,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "f0eb95ee2655",
     "made": "2026-11-04"
+  },
+  "img/word/klinge.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "c05f44d8ef9f",
+    "made": "2026-12-02"
   },
   "img/word/klinke.webp": {
     "model": "gpt-image-1-mini",
@@ -1749,6 +1854,16 @@
     "prompt": "3844d2b97458",
     "made": "2026-11-29"
   },
+  "img/word/lieben.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "47727d121fa1",
+    "made": "2026-12-02"
+  },
+  "img/word/liegen.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "4074e7333bb1",
+    "made": "2026-12-02"
+  },
   "img/word/loeffel.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "80fd0c432d4f",
@@ -1814,6 +1929,11 @@
     "prompt": "1082ca46c744",
     "made": "2026-11-04"
   },
+  "img/word/mutter.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "ba74f8ad0a9f",
+    "made": "2026-12-02"
+  },
   "img/word/nuss.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "21f6b2f7c222",
@@ -1858,6 +1978,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "6bbba042cf51",
     "made": "2026-11-04"
+  },
+  "img/word/reise.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "9cf4ace2d450",
+    "made": "2026-12-02"
   },
   "img/word/riese.webp": {
     "model": "gpt-image-1-mini",
@@ -2029,10 +2154,25 @@
     "prompt": "9eb014f32129",
     "made": "2026-11-04"
   },
+  "img/word/singen.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "f95b3d8bbdeb",
+    "made": "2026-12-02"
+  },
+  "img/word/sommer.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "1de0a4e09e65",
+    "made": "2026-12-02"
+  },
   "img/word/sonne.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "f00151368039",
     "made": "2026-11-29"
+  },
+  "img/word/spass.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "e6fd11526533",
+    "made": "2026-12-02"
   },
   "img/word/spiegel.webp": {
     "model": "gpt-image-1-mini",
@@ -2104,6 +2244,11 @@
     "prompt": "484f5f560c44",
     "made": "2026-11-04"
   },
+  "img/word/tochter.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "10e909196b5e",
+    "made": "2026-12-02"
+  },
   "img/word/topf-viele.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "d94c7b2d8f5d",
@@ -2159,6 +2304,11 @@
     "prompt": "fe6028ad9858",
     "made": "2026-11-04"
   },
+  "img/word/wange.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "df680e453aa5",
+    "made": "2026-12-02"
+  },
   "img/word/wasser.webp": {
     "model": "gpt-image-1-mini",
     "prompt": "002f4aef5057",
@@ -2173,6 +2323,11 @@
     "model": "gpt-image-1-mini",
     "prompt": "7f8fef3f1100",
     "made": "2026-11-04"
+  },
+  "img/word/winken.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "bfae76d8fef8",
+    "made": "2026-12-02"
   },
   "img/word/wolf.webp": {
     "model": "gpt-image-1-mini",

@@ -4108,8 +4108,9 @@ button.niche:active .niche-arch {
 }
 
 .fight-dragon > *,
-.fight-monster > .sprite,
-.fight-monster > img {
+.fight-monster > .monster-swim,
+.monster-swim > .sprite,
+.monster-swim > img {
   display: block;
   width: 100%;
   height: auto;
@@ -4148,7 +4149,7 @@ button.niche:active .niche-arch {
 }
 
 /* A wrong try: the monster raises an ink shield. Gentle: no shake of the task, no red. */
-.fight-monster[data-block] > .sprite {
+.fight-monster[data-block] .sprite {
   animation: block-lean 600ms var(--ease-settle);
 }
 
@@ -4305,39 +4306,6 @@ button.niche:active .niche-arch {
   30% {
     filter: none;
   }
-}
-
-/* The blast: from the dragon's mouth across to the monster, bigger for a better answer. */
-.moment-blast {
-  position: absolute;
-  left: 30%;
-  top: 40%;
-  width: 42cqi;
-  overflow: visible;
-  transform-origin: 0 50%;
-  animation: blast-fly 520ms var(--ease-out) 360ms both;
-}
-
-.arena-moment[data-hit='small'] .moment-blast {
-  scale: 0.65;
-}
-
-.arena-moment[data-hit='crit'] .moment-blast {
-  scale: 1.35;
-  top: 30%;
-}
-
-.blast-trail {
-  fill: var(--gold-300);
-  fill-opacity: 0.75;
-  stroke: var(--ink);
-  stroke-width: 2;
-}
-
-.blast-ring {
-  fill: none;
-  stroke: var(--gold-100);
-  stroke-width: 3;
 }
 
 @keyframes blast-fly {
@@ -4839,4 +4807,1187 @@ button.niche:active .niche-arch {
 
 .spell[data-small] + .trap-punct {
   margin-left: -0.15rem;
+}
+
+/* ---------- Arena II (Part 19): Fangzahn, the egg as fighter, the spectacle ----------
+   Fangzahn's world is a bruised deep-sea plum (--maw) lit by its lure's cold pale green (--lure).
+   Gold and turquoise still belong to the child's side. Every hit lands hard (flare, shake),
+   two damage stages break with a blow-up, the last hit is a chain of blasts, and a miss lets
+   the monster gloat: it rears up and laughs while the task below keeps its calm, kind hint. */
+
+:root {
+  --maw: #1d0f24;
+  --maw-2: #3d2148;
+  --lure: #c8f7d8;
+  --lure-deep: #6fd3a0;
+}
+
+[data-monster='fangzahn'] {
+  --abyss: var(--maw);
+  --abyss-2: var(--maw-2);
+}
+
+.arena-scene[data-monster='fangzahn']::before {
+  background: linear-gradient(rgb(14 6 18 / 0.85), rgb(14 6 18 / 0.5) 55%, transparent 85%);
+}
+
+.arena-scene[data-monster='fangzahn'] .arena-ink span {
+  background: radial-gradient(closest-side, rgb(61 33 72 / 0.6), transparent);
+}
+
+.arena-scene[data-monster='fangzahn'] .arena-monster {
+  filter: drop-shadow(0 0 1.4rem rgb(200 247 216 / 0.16));
+}
+
+.arena-moment[data-monster='fangzahn'] .moment-veil,
+.arena-gloat[data-monster='fangzahn'] .gloat-veil {
+  background: linear-gradient(rgb(14 6 18 / 0.96), rgb(14 6 18 / 0.93) 88%, transparent);
+}
+
+.arena-egg-line {
+  color: var(--gold-300) !important;
+  font-weight: 700;
+}
+
+/* ---------- Hördiktat: the lure and the free line ---------- */
+
+.lure {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  padding-top: 1.4rem;
+}
+
+/* The bent spine the bulb hangs from, coming in from the top right like Fangzahn's own. */
+.lure-stalk {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 3.5rem);
+  width: 7rem;
+  height: 1.7rem;
+  overflow: visible;
+}
+
+.lure-stalk path {
+  fill: none;
+  stroke: var(--maw-2);
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.lure-bulb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(8.6rem, 24dvh);
+  max-width: 50cqi;
+  aspect-ratio: 1;
+  border: var(--outline) solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 46% 40%, #f6fffa, var(--lure) 52%, var(--lure-deep));
+  box-shadow:
+    0 6px 14px rgb(0 0 0 / 0.35),
+    0 0 1.6rem 0.4rem rgb(200 247 216 / 0.45);
+  transform-origin: 50% -1.4rem;
+  animation: lure-sway 3.4s ease-in-out infinite;
+}
+
+.lure-bulb .ex-picture {
+  width: 76%;
+  height: 76%;
+}
+
+.lure-bulb .speak-big {
+  margin: 0;
+}
+
+@keyframes lure-sway {
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.lure[data-caught] .lure-bulb {
+  background: radial-gradient(circle at 46% 40%, var(--gold-100), var(--gold-300) 55%, var(--gold-500));
+  box-shadow:
+    0 6px 14px rgb(0 0 0 / 0.35),
+    0 0 1.8rem 0.5rem rgb(255 207 107 / 0.5);
+  animation: cell-pop 620ms var(--ease-settle) both;
+}
+
+/* Hear it again: beside the bulb, so the lure costs no extra height on a phone. */
+.lure > .speak-big {
+  position: absolute;
+  left: calc(50% + min(4.3rem, 12dvh) + 0.4rem);
+  bottom: 0;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin: 0;
+}
+
+.lure > .speak-big svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+/* One slate to write on: no cells, so its size never tells the word's length. */
+.free-line {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 26rem);
+  min-height: 4.4rem;
+  margin-inline: auto;
+  padding: 0.3rem 1rem;
+  border: var(--outline) solid var(--foam-soft);
+  border-radius: 14px;
+  background: var(--rock-3);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--foam);
+  white-space: pre;
+}
+
+.free-text,
+.free-ghost {
+  font-size: clamp(1.5rem, 10cqi, 2.6rem);
+}
+
+.free-caret {
+  flex: none;
+  width: 4px;
+  height: clamp(1.6rem, 10cqi, 2.6rem);
+  margin-inline: 0.12rem;
+  border-radius: 2px;
+  background: var(--gold-300);
+}
+
+/* Letters a hint has shown: gold and dashed, like a revealed cell, to be typed over. */
+.free-ghost {
+  color: var(--gold-300);
+  opacity: 0.75;
+  text-decoration: underline dashed var(--gold-300) 3px;
+  text-underline-offset: 0.18em;
+}
+
+.free-line[data-state='nudge'] {
+  animation: nudge 420ms var(--ease-out);
+}
+
+.free-line[data-state='right'] {
+  border-color: var(--ink);
+  background: var(--gold-300);
+  color: var(--ink);
+}
+
+.free-line[data-state='right'] .free-text span {
+  display: inline-block;
+  animation: cell-pop 520ms var(--ease-settle) calc(var(--i) * 50ms) both;
+}
+
+/* ---------- The egg fights (before the first hatch) ---------- */
+
+.fighter-egg {
+  display: block;
+  width: 58% !important;
+  margin-inline: auto;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.4)) drop-shadow(0 0 0.8rem rgb(255 207 107 / 0.55));
+  animation: egg-hover 2.6s ease-in-out infinite;
+}
+
+.fighter-egg img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes egg-hover {
+  50% {
+    transform: translateY(-6%) rotate(-3deg);
+  }
+}
+
+.fighter-egg-fire {
+  animation: egg-charge 900ms var(--ease-settle) both;
+}
+
+@keyframes egg-charge {
+  30% {
+    transform: scale(0.88) rotate(-6deg);
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.4)) drop-shadow(0 0 1.6rem rgb(255 207 107 / 0.9)) brightness(1.3);
+  }
+  50% {
+    transform: scale(1.14) rotate(4deg);
+    filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.4)) drop-shadow(0 0 2.4rem rgb(255 240 200 / 1)) brightness(1.6);
+  }
+}
+
+.moment-dragon[data-egg] {
+  left: 8%;
+  width: min(30cqi, 70cqh);
+}
+
+.arena-dragon[data-egg] {
+  left: 6%;
+  bottom: 14%;
+  width: min(34cqi, 62cqh);
+}
+
+.arena-dragon[data-egg] .fighter-egg {
+  width: 72% !important;
+}
+
+/* ---------- Damage stages on the monster ---------- */
+
+.monster-damage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fight-monster[data-stage='1'] .sprite,
+.moment-monster:has([data-stage='1']) > .sprite,
+.gloat-monster:has([data-stage='1']) > .sprite {
+  filter: saturate(0.85) brightness(0.9);
+}
+
+.fight-monster[data-stage='2'] .sprite,
+.moment-monster:has([data-stage='2']) > .sprite,
+.gloat-monster:has([data-stage='2']) > .sprite {
+  filter: saturate(0.7) brightness(0.78) sepia(0.15);
+}
+
+.fight-monster[data-stage='2'] {
+  animation: monster-reel 2.2s ease-in-out infinite;
+}
+
+@keyframes monster-reel {
+  50% {
+    transform: rotate(-4deg) translateY(4%);
+  }
+}
+
+.smoke {
+  position: absolute;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(30 26 36 / 0.6), transparent);
+  animation: smoke-rise 2.8s linear infinite;
+}
+
+.smoke:nth-child(1) {
+  left: 30%;
+  top: 30%;
+}
+
+.smoke:nth-child(2) {
+  left: 52%;
+  top: 22%;
+  animation-delay: -1s;
+}
+
+.smoke:nth-child(3) {
+  left: 18%;
+  top: 40%;
+  animation-delay: -1.9s;
+}
+
+@keyframes smoke-rise {
+  from {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-70%) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Cracks the dragon's light has burnt in. */
+.scorch {
+  position: absolute;
+  left: 22%;
+  top: 22%;
+  width: 52%;
+  height: 52%;
+  overflow: visible;
+}
+
+.scorch path {
+  fill: none;
+  stroke: var(--gold-300);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px var(--gold-500));
+}
+
+.ember {
+  position: absolute;
+  left: calc(28% + var(--i) * 10%);
+  top: 55%;
+  width: 0.35rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gold-300);
+  animation: ember-rise 1.7s var(--ease-out) calc(var(--i) * -330ms) infinite;
+}
+
+@keyframes ember-rise {
+  from {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate(calc((var(--i) - 2) * 0.5rem), -2.6rem);
+    opacity: 0;
+  }
+}
+
+/* The monster's armor under it on the strip: one plate breaks at each damage stage. */
+.fight-armor {
+  position: absolute;
+  left: 50%;
+  bottom: -0.3rem;
+  translate: -50% 0;
+  display: flex;
+  gap: 3px;
+}
+
+.fight-armor span {
+  width: 1rem;
+  height: 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--abyss-2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
+}
+
+.fight-armor span[data-broken] {
+  background: var(--rock-3);
+  opacity: 0.45;
+  transform: rotate(-14deg) translateY(2px);
+}
+
+/* ---------- The blow-ups ---------- */
+
+.arena-moment[data-break] {
+  animation-duration: 2000ms;
+}
+
+.arena-moment[data-last] {
+  animation-duration: 2300ms;
+}
+
+.moment-impact > * {
+  animation-delay: calc(680ms + var(--delay, 0ms)) !important;
+}
+
+.impact-flare {
+  width: 11rem;
+  height: 11rem;
+  margin: -5.5rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--gold-100), rgb(255 207 107 / 0.7) 45%, transparent);
+  animation: flare 620ms var(--ease-out) both;
+}
+
+.arena-moment[data-hit='small']:not([data-break], [data-last]) .impact-flare {
+  scale: 0.6;
+}
+
+.arena-moment[data-break] .impact-flare,
+.arena-moment[data-last] .impact-flare {
+  scale: 1.7;
+}
+
+@keyframes flare {
+  from {
+    transform: scale(0.15);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+.arena-moment[data-break] .impact-ray,
+.arena-moment[data-last] .impact-ray {
+  height: 5.6rem;
+  background: var(--gold-100);
+}
+
+.impact-shard {
+  position: absolute;
+  width: 1.7rem;
+  margin: -0.85rem;
+  overflow: visible;
+  animation: shard-fly 950ms var(--ease-out) both;
+}
+
+.impact-shard path {
+  fill: var(--abyss-2);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+@keyframes shard-fly {
+  from {
+    transform: rotate(var(--a)) translateY(0) rotate(0) scale(0.4);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--a)) translateY(-11rem) rotate(300deg) scale(1);
+    opacity: 0;
+  }
+}
+
+.moment-loot {
+  position: absolute;
+  right: 22cqi;
+  top: 54%;
+  width: 0;
+  height: 0;
+}
+
+.arena-moment[data-break] .moment-crit,
+.arena-moment[data-last] .moment-crit {
+  font-size: 3.4rem;
+}
+
+.arena-moment[data-last] .moment-monster {
+  animation:
+    monster-struck 1100ms var(--ease-out) 640ms both,
+    monster-quake 900ms linear 700ms both;
+}
+
+@keyframes monster-quake {
+  10%,
+  50%,
+  90% {
+    translate: -3% 1%;
+  }
+  30%,
+  70% {
+    translate: 3% -1%;
+  }
+}
+
+/* One warm flash of light over everything when a stage breaks or the monster falls. */
+.moment-flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 70% 30%, var(--gold-100), rgb(255 207 107 / 0.55) 60%, rgb(255 207 107 / 0.2));
+  animation: flash 560ms var(--ease-out) 660ms both;
+}
+
+.arena-moment[data-last] .moment-flash {
+  animation: flash 560ms var(--ease-out) 660ms both, flash 420ms var(--ease-out) 940ms both, flash 520ms var(--ease-out) 1200ms both;
+}
+
+@keyframes flash {
+  from {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Every hit shakes the grotto a little; a broken stage and the finale shake it hard. */
+.ex:has(+ .arena-moment[data-hit='hit']) {
+  animation: crit-shake 360ms var(--ease-out) 680ms;
+}
+
+.ex:has(+ .arena-moment[data-break]),
+.ex:has(+ .arena-moment[data-last]) {
+  animation: big-shake 720ms var(--ease-out) 680ms;
+}
+
+@keyframes big-shake {
+  10% {
+    transform: translate(-12px, 6px) rotate(-0.6deg);
+  }
+  25% {
+    transform: translate(10px, -7px) rotate(0.5deg);
+  }
+  40% {
+    transform: translate(-8px, 5px);
+  }
+  55% {
+    transform: translate(6px, -4px);
+  }
+  70% {
+    transform: translate(-4px, 2px);
+  }
+  85% {
+    transform: translate(2px, -1px);
+  }
+}
+
+/* ---------- A miss: the monster gloats ---------- */
+
+.arena-gloat {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: calc(min(44dvh, 24rem) + var(--safe-top));
+  padding-top: var(--safe-top);
+  pointer-events: none;
+  container-type: size;
+  animation: moment-life 1500ms linear both;
+}
+
+.gloat-veil {
+  position: absolute;
+  inset: 0 0 -12%;
+  background: linear-gradient(rgb(6 9 32 / 0.94), rgb(6 9 32 / 0.9) 85%, transparent);
+}
+
+.gloat-monster {
+  position: absolute;
+  right: 8%;
+  bottom: 6%;
+  width: min(58cqi, 125cqh);
+  transform-origin: 50% 100%;
+  animation: gloat-rear 1500ms var(--ease-settle) both;
+}
+
+.gloat-monster > .sprite,
+.gloat-monster > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes gloat-rear {
+  from {
+    transform: translateY(25%) scale(0.8);
+  }
+  22% {
+    transform: translateY(-4%) scale(1.06) rotate(-3deg);
+  }
+  34% {
+    transform: translateY(0) scale(1.04) rotate(2deg);
+  }
+  46% {
+    transform: translateY(-3%) scale(1.05) rotate(-2deg);
+  }
+  58% {
+    transform: translateY(0) scale(1.04) rotate(2deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* The cold light of its eyes swells while it laughs. */
+.gloat-glow {
+  position: absolute;
+  right: 18%;
+  top: 18%;
+  width: 46cqi;
+  height: 60cqh;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(176 240 232 / 0.4), transparent);
+  animation: gloat-glow 1500ms var(--ease-out) both;
+}
+
+.arena-gloat[data-monster='fangzahn'] .gloat-glow {
+  background: radial-gradient(closest-side, rgb(200 247 216 / 0.42), transparent);
+}
+
+@keyframes gloat-glow {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* Laugh bubbles pouring out of it. */
+.gloat-bubble {
+  position: absolute;
+  right: calc(40% + var(--i) * 3%);
+  top: 50%;
+  width: calc(0.6rem + var(--i) * 0.12rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--foam);
+  border-radius: 50%;
+  opacity: 0;
+  animation: gloat-bubble 1100ms var(--ease-out) calc(200ms + var(--i) * 110ms) both;
+}
+
+@keyframes gloat-bubble {
+  from {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(calc((var(--i) - 2) * -1.2rem), -9rem) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Home: Fangzahn's chamber ---------- */
+
+.arena-mouth[data-monster='fangzahn'] .arena-mouth-dark {
+  background: radial-gradient(ellipse at 50% 70%, var(--maw-2), #07030a 75%);
+}
+
+.arena-mouth[data-monster='fangzahn'] .arena-mouth-dark img {
+  top: 14%;
+  width: 175%;
+  translate: -42% 0;
+}
+
+/* ==========================================================================
+   Part 19b: a living monster, four attacks, a bigger finale and a prize
+   ========================================================================== */
+
+/* ---------- The monster swims on top of its idle clip ---------- */
+
+.monster-swim {
+  position: relative;
+  display: block;
+}
+
+.monster-swim > .sprite,
+.monster-swim > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Fangzahn hangs in the dark and noses forward, tilting like a fish. */
+.monster-swim[data-monster='fangzahn'] {
+  transform-origin: 40% 50%;
+  animation: swim-fish 3.6s ease-in-out infinite;
+}
+
+@keyframes swim-fish {
+  25% {
+    translate: -5% -6%;
+    rotate: -4deg;
+  }
+  50% {
+    translate: -9% 1%;
+    rotate: 1deg;
+  }
+  75% {
+    translate: -3% 6%;
+    rotate: 4deg;
+  }
+}
+
+/* The Tintenkrake breathes from its base and sways. */
+.monster-swim[data-monster='krake'] {
+  transform-origin: 50% 100%;
+  animation: swim-krake 3.2s ease-in-out infinite;
+}
+
+@keyframes swim-krake {
+  30% {
+    translate: -2% -5%;
+    scale: 0.97 1.04;
+    rotate: -2.5deg;
+  }
+  65% {
+    translate: 2% -2%;
+    scale: 1.03 0.97;
+    rotate: 2deg;
+  }
+}
+
+/* Hurt, it slows down and sinks; nearly beaten, it sinks further (and reels, above). */
+.fight-monster[data-stage='1'] .monster-swim {
+  top: 6%;
+  animation-duration: 4.8s;
+}
+
+.fight-monster[data-stage='2'] .monster-swim {
+  top: 11%;
+  animation-duration: 6s;
+}
+
+/* On an iPad the monster is big enough to see it move, hanging below the strip. */
+@media (min-width: 900px) and (min-height: 700px) {
+  .fight-monster {
+    width: 8.6rem;
+    margin-block: -1.2rem -2.6rem;
+  }
+
+  .fight-dragon {
+    width: 6rem;
+  }
+}
+
+/* ---------- Four attacks, one per hit ---------- */
+
+.arena-moment {
+  --fx: var(--gold-300);
+  --fx-hi: var(--gold-100);
+}
+
+.arena-moment[data-fx='bolt'] {
+  --fx: var(--gold-100);
+  --fx-hi: var(--foam);
+}
+
+.arena-moment[data-fx='crystal'] {
+  --fx: var(--tq-300);
+  --fx-hi: var(--tq-100);
+}
+
+.moment-shot {
+  position: absolute;
+  left: 32%;
+  top: 42%;
+  width: 34cqi;
+  overflow: visible;
+  filter: drop-shadow(0 0 0.7rem var(--fx));
+  transform-origin: 0 50%;
+  animation: blast-fly 520ms var(--ease-out) calc(360ms + var(--v) * 120ms) both;
+}
+
+/* A volley: two or three shots, spread up and down. */
+.arena-moment[data-volley='2'] .moment-shot {
+  translate: 0 calc((var(--v) - 0.5) * 34%);
+}
+
+.arena-moment[data-volley='3'] .moment-shot {
+  translate: 0 calc((var(--v) - 1) * 30%);
+}
+
+.arena-moment[data-hit='small'] .moment-shot {
+  scale: 0.7;
+}
+
+.arena-moment[data-hit='crit'] .moment-shot {
+  scale: 1.25;
+}
+
+.moment-shot .shot-body,
+.moment-shot .shot-trail {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+
+/* Fire: a ball of flame with a forked tail. */
+.moment-shot[data-fx='fire'] .shot-trail {
+  fill: var(--gold-500);
+  fill-opacity: 0.9;
+}
+
+.moment-shot[data-fx='fire'] .shot-body {
+  fill: var(--gold-300);
+}
+
+.moment-shot[data-fx='fire'] .shot-core {
+  fill: var(--gold-100);
+}
+
+/* Crystal: a turquoise lance, cut like a gem. */
+.moment-shot[data-fx='crystal'] .shot-body {
+  fill: var(--tq-300);
+}
+
+.moment-shot[data-fx='crystal'] .shot-glint {
+  stroke: var(--tq-100);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.moment-shot .shot-tail {
+  fill: none;
+  stroke: var(--fx-hi);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+/* Star: a spinning gold star with streaks behind it. */
+.moment-shot[data-fx='star'] .shot-body {
+  fill: var(--gold-300);
+}
+
+.moment-shot[data-fx='star'] .shot-tail {
+  stroke-dasharray: 10 8;
+}
+
+.shot-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shot-spin 520ms linear calc(360ms + var(--v) * 120ms) both;
+}
+
+@keyframes shot-spin {
+  to {
+    rotate: 540deg;
+  }
+}
+
+/* Lightning: it doesn't fly, it strikes across at once and flickers. */
+.moment-shot[data-fx='bolt'] {
+  left: 31%;
+  top: 36%;
+  width: 46cqi;
+  height: 22cqi;
+  animation: bolt-strike 560ms linear calc(420ms + var(--v) * 120ms) both;
+}
+
+.moment-shot[data-fx='bolt'] polyline {
+  fill: none;
+  stroke-linejoin: miter;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bolt-edge {
+  stroke: var(--ink);
+  stroke-width: 11px;
+}
+
+.bolt-core {
+  stroke: var(--gold-100);
+  stroke-width: 5px;
+}
+
+@keyframes bolt-strike {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 1;
+  }
+  22% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+  34% {
+    opacity: 0.25;
+  }
+  46% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.4;
+  }
+  72% {
+    opacity: 1;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+  }
+}
+
+/* The strike lights up the whole veil for a moment. */
+.moment-zap {
+  position: absolute;
+  inset: 0;
+  background: rgb(255 240 200 / 0.3);
+  animation: zap 320ms linear 500ms both;
+}
+
+@keyframes zap {
+  from,
+  to {
+    opacity: 0;
+  }
+  15%,
+  55% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0.2;
+  }
+}
+
+/* The impact takes the attack's color: rays, a shock ring, and shards for crystal and star. */
+.arena-moment[data-fx] .impact-ray {
+  background: var(--fx);
+}
+
+.arena-moment[data-fx]:is([data-hit='crit'], [data-break], [data-last]) .impact-ray {
+  background: var(--fx-hi);
+}
+
+.arena-moment[data-fx='crystal'] .impact-flare {
+  background: radial-gradient(closest-side, var(--tq-100), rgb(63 211 198 / 0.7) 45%, transparent);
+}
+
+.arena-moment[data-volley='2']:not([data-break], [data-last]) .impact-flare {
+  scale: 1.3;
+}
+
+.arena-moment[data-volley='3']:not([data-break], [data-last]) .impact-flare {
+  scale: 1.6;
+}
+
+.impact-wave {
+  position: absolute;
+  width: 6rem;
+  height: 6rem;
+  margin: -3rem;
+  border: 5px solid var(--fx);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--ink),
+    inset 0 0 0 2px var(--ink);
+  animation: shock-wave 640ms var(--ease-out) both;
+}
+
+.arena-moment:is([data-break], [data-last], [data-volley='3']) .impact-wave {
+  border-width: 7px;
+  animation-name: shock-wave-big;
+}
+
+@keyframes shock-wave {
+  from {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes shock-wave-big {
+  from {
+    transform: scale(0.2);
+    opacity: 1;
+  }
+  to {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+.impact-crystal path {
+  fill: var(--tq-300);
+}
+
+.impact-star path {
+  fill: var(--gold-300);
+}
+
+/* The streak: ×2, ×3 … in the crit lettering by the monster. */
+.moment-combo {
+  position: absolute;
+  right: 6%;
+  top: 8%;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-100);
+  -webkit-text-stroke: 6px var(--ink);
+  paint-order: stroke fill;
+  animation: combo-pop 700ms var(--ease-settle) 760ms both;
+}
+
+.arena-moment[data-volley='3'] .moment-combo {
+  font-size: 3.2rem;
+}
+
+@keyframes combo-pop {
+  from {
+    transform: scale(0.2) rotate(18deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.25) rotate(4deg);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1) rotate(6deg);
+    opacity: 1;
+  }
+}
+
+/* ---------- The finale: five blasts, five flashes, a long quake ---------- */
+
+.arena-moment[data-last] {
+  animation-duration: 2900ms;
+}
+
+.arena-moment[data-last] .moment-monster {
+  animation:
+    monster-struck 1100ms var(--ease-out) 640ms both,
+    monster-quake 1600ms linear 700ms both;
+}
+
+.arena-moment[data-last] .moment-flash {
+  animation:
+    flash 560ms var(--ease-out) 660ms both,
+    flash 420ms var(--ease-out) 940ms both,
+    flash 420ms var(--ease-out) 1200ms both,
+    flash 420ms var(--ease-out) 1480ms both,
+    flash 620ms var(--ease-out) 1760ms both;
+}
+
+.ex:has(+ .arena-moment[data-last]) {
+  animation: mega-shake 1500ms var(--ease-out) 680ms;
+}
+
+@keyframes mega-shake {
+  6% {
+    transform: translate(-16px, 8px) rotate(-0.8deg);
+  }
+  14% {
+    transform: translate(14px, -9px) rotate(0.7deg);
+  }
+  22% {
+    transform: translate(-10px, 6px);
+  }
+  30% {
+    transform: translate(12px, -7px) rotate(0.5deg);
+  }
+  40% {
+    transform: translate(-9px, 5px) rotate(-0.4deg);
+  }
+  50% {
+    transform: translate(8px, -5px);
+  }
+  62% {
+    transform: translate(-5px, 3px);
+  }
+  76% {
+    transform: translate(3px, -2px);
+  }
+  90% {
+    transform: translate(-1px, 1px);
+  }
+}
+
+/* ---------- The prize: the monster's treasure bursts out, the trophy rises ---------- */
+
+.won-prize {
+  position: absolute;
+  right: 16%;
+  bottom: 30%;
+  width: min(28cqi, 50cqh);
+  aspect-ratio: 40 / 44;
+}
+
+.won-glow {
+  position: absolute;
+  inset: -90%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 231 181 / 0.8), rgb(247 200 110 / 0.35) 50%, transparent);
+  animation: prize-glow 900ms var(--ease-out) 200ms both;
+}
+
+@keyframes prize-glow {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+
+.won-trophy {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.45));
+  animation: trophy-rise 1100ms var(--ease-settle) 380ms both;
+}
+
+@keyframes trophy-rise {
+  from {
+    transform: translateY(70%) scale(0.3);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.won-loot {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  width: 2.2rem;
+  margin: -1.1rem;
+  animation: loot-fountain 1300ms cubic-bezier(0.3, 0.7, 0.5, 1) calc(150ms + var(--d)) both;
+}
+
+.won-loot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes loot-fountain {
+  from {
+    transform: translate(0, 0) scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(calc(var(--x) * 0.6), calc(var(--h) * -1)) scale(1) rotate(200deg);
+  }
+  to {
+    transform: translate(var(--x), var(--y)) scale(0.9) rotate(var(--r));
+    opacity: 1;
+  }
+}
+
+/* ---------- Reduced motion: no movement, the marks stay readable ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  /* The moment and the gloat stay up for their time instead of fading at once. */
+  .arena-moment,
+  .arena-gloat {
+    animation: none !important;
+  }
+
+  .moment-shot,
+  .moment-zap,
+  .moment-flash,
+  .impact-ray,
+  .impact-splat,
+  .impact-shard,
+  .impact-coin {
+    display: none;
+  }
+
+  .impact-flare,
+  .impact-wave {
+    animation: none !important;
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  .moment-crit,
+  .moment-combo {
+    animation: none !important;
+    transform: rotate(-4deg);
+  }
 }

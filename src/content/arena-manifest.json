@@ -26,6 +26,69 @@
     "frames": 16,
     "ms": 1500
   },
+  "krake-laugh": {
+    "src": "img/arena/krake-laugh.webp",
+    "w": 420,
+    "h": 298,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1400
+  },
+  "krake-hurt": {
+    "src": "img/arena/krake-hurt.webp",
+    "w": 420,
+    "h": 334,
+    "cols": 8,
+    "rows": 3,
+    "frames": 24,
+    "ms": 2917
+  },
+  "fangzahn-idle": {
+    "src": "img/arena/fangzahn-idle.webp",
+    "w": 420,
+    "h": 291,
+    "cols": 8,
+    "rows": 3,
+    "frames": 24,
+    "ms": 2917
+  },
+  "fangzahn-hit": {
+    "src": "img/arena/fangzahn-hit.webp",
+    "w": 420,
+    "h": 271,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1100
+  },
+  "fangzahn-flee": {
+    "src": "img/arena/fangzahn-flee.webp",
+    "w": 420,
+    "h": 256,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1500
+  },
+  "fangzahn-laugh": {
+    "src": "img/arena/fangzahn-laugh.webp",
+    "w": 420,
+    "h": 317,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1400
+  },
+  "fangzahn-hurt": {
+    "src": "img/arena/fangzahn-hurt.webp",
+    "w": 420,
+    "h": 281,
+    "cols": 8,
+    "rows": 3,
+    "frames": 24,
+    "ms": 2917
+  },
   "attack-perle": {
     "src": "img/arena/attack-perle.webp",
     "w": 420,

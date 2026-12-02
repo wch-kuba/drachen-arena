@@ -136,6 +136,12 @@ export const T = {
   arenaGo: 'Kämpfen!',
   arenaVs: (dragon: string) => `${dragon} gegen die Tintenkrake`,
   crit: 'Volltreffer!',
+  /** A damage stage reached (Part 19): shown in the blow-up, not spoken. */
+  stageBreak: ['Das hat gesessen!', 'Gleich ist es geschafft!'],
+  /** The last hit: the finale before the monster flees. */
+  finale: 'Super-Treffer!',
+  /** A streak of first tries in the Arena: a number, no words. */
+  streak: (n: number) => `×${n}`,
   blocked: 'Abgewehrt!',
   spellBroken: 'Zauber gebrochen!',
   monsterLeft: (n: number) => (n === 1 ? 'Noch 1 Treffer!' : `Noch ${n} Treffer`),
@@ -146,8 +152,41 @@ export const T = {
   trophies: 'Trophäen',
   trophyOpen: 'Noch nicht besiegt',
   trapKeep: 'Dieses Wort ist richtig. Such weiter!',
+  /** Fangzahn (Part 19): the second Arena chamber, open from the start. */
+  arenaDeep: 'Tiefsee-Arena',
+  /** Before the first hatch the child's egg fights. */
+  eggFights: 'Dein Ei leuchtet und kämpft mit!',
+  /** Hördiktat: each wrong try shows one more letter of the word. */
+  letterFirst: 'So fängt das Wort an.',
+  letterMore: 'Noch ein Buchstabe für dich!',
+  /** The free line has no cells; its label says what goes there. */
+  freeLine: 'Hier schreiben',
   trapRing: 'Schau auf das Wort mit dem goldenen Ring.',
 } as const
+
+/** What each Arena monster says and shows (Parts 18, 19), by monster id. Spoken lines are name-free. */
+export const MONSTER_LINES: Record<string, { place: string; what: string; rises: string; story: string; won: string; wonSay: string; trophyNew: string; trophyAgain: string }> = {
+  krake: {
+    place: T.arena,
+    what: T.arenaWhat,
+    rises: T.arenaRises,
+    story: T.arenaStory,
+    won: T.arenaWon,
+    wonSay: T.arenaWonSay,
+    trophyNew: T.trophyNew,
+    trophyAgain: T.trophyAgain,
+  },
+  fangzahn: {
+    place: T.arenaDeep,
+    what: 'Kampf gegen Fangzahn',
+    rises: 'Fangzahn taucht auf!',
+    story: 'Er hat die Buchstaben verschluckt. Hör gut zu und schreib die Wörter!',
+    won: 'Fangzahn flieht!',
+    wonSay: 'Gewonnen! Fangzahn flieht in die Tiefe!',
+    trophyNew: 'Neue Trophäe: Fangzahn!',
+    trophyAgain: 'Fangzahn ist wieder geflohen!',
+  },
+}
 
 /** Praise for a right answer. Rotates, never the same line twice in a row. */
 export const PRAISE = [
@@ -186,6 +225,7 @@ export const DEFAULT_HINT: Record<ExerciseType, string> = {
   ie: 'Langes i schreibt man ie. Kurzes i schreibt man i.',
   fehler: 'Sprich das Wort langsam. Wo steckt der Fehler?',
   diktat: 'Sprich das Wort langsam mit.',
+  hoeren: 'Hör noch einmal genau hin.',
   satz: 'Lies jedes Wort ganz genau.',
   lesen: 'Lies den ganzen Satz. Was passt?',
 }
@@ -221,6 +261,7 @@ export const ASK: Record<ExerciseType, string> = {
   ie: 'Schreib das Wort.',
   fehler: 'Brich den Zauber! Schreib das Wort richtig.',
   diktat: 'Hör gut zu. Schreib das Wort.',
+  hoeren: 'Hör gut zu. Schreib das Wort.',
   satz: 'Ein Wort ist falsch. Tipp darauf.',
   lesen: 'Lies den Satz. Welches Wort passt?',
 }

@@ -404,10 +404,10 @@ export function CaveMouth({ land, locked = false }: { land: string; locked?: boo
  * The Arena's mouth on the path (Part 18): a dark cave with the Tintenkrake lurking inside, only
  * its pale spots and cold eyes catching the light. Locked: the same lock as a closed grotto.
  */
-export function ArenaMouth({ locked = false }: { locked?: boolean }) {
-  const p = pic('boss/krake')
+export function ArenaMouth({ monster = 'krake', locked = false }: { monster?: string; locked?: boolean }) {
+  const p = pic(`boss/${monster}`)
   return (
-    <span class="land-mouth arena-mouth" data-locked={locked ? '' : undefined} aria-hidden="true">
+    <span class="land-mouth arena-mouth" data-monster={monster} data-locked={locked ? '' : undefined} aria-hidden="true">
       <span class="arena-mouth-dark">{p && <img src={p.src} width={p.w} height={p.h} alt="" draggable={false} />}</span>
       {locked && (
         <svg class="land-lock" viewBox="0 0 32 40" stroke="var(--foam)" stroke-width="4" fill="none">

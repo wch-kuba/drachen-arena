@@ -244,13 +244,14 @@ export const FLIGHT_PROMPTS: Record<string, string> = {
 export const BOSS_PROMPTS: Record<string, string> = {
   krake:
     "A giant ink-dark deep-sea octopus monster, the villain of an adventure story for a 7-year-old boy who loves dragons. Huge domed head, deep indigo and ink-black skin with rows of small pale glowing bioluminescent spots, cold pale turquoise eyes that glow, a sly menacing frown. Eight thick curling tentacles with pale suckers, two raised as if ready to strike, the rest curling below it. Wisps of dark ink cloud drift around its tentacles. Seen from the side, facing left. Menacing and powerful, but not gory and not horror: no blood, no teeth dripping, no gore. Full figure, floating, nothing else in the picture.",
+  fangzahn:
+    "A giant deep-sea anglerfish monster, the villain of an adventure story for a 7-year-old boy who loves dragons. A huge heavy head and a short armored body, dark charcoal and deep plum-purple skin with rough knobby scales and a few pale sickly-green glowing spots along its side. An enormous wide-open underbite jaw with long crooked needle teeth, small cruel glowing pale-green eyes and a sneering grin. A long bent fishing-rod spine rises from its forehead and arches forward, ending in a big round glowing lantern bulb of cold pale-green light. Ragged dark fins, a short whip tail. Seen from the side, facing left. Menacing and powerful, but not gory and not horror: no blood, no gore. Full figure, floating, nothing else in the picture.",
 }
 
 /**
  * Arena word pictures (Part 18): Fehlerzauber shows the word's picture over the monster's spell,
- * so a misspelling can never be read as another word. Our own descriptions. Words a picture
- * would mislead on (verbs, days, feelings, people, a picture that reads as another word) have
- * none: `ARENA_NO_PICTURE` in arena-words.ts; the word is read aloud for them instead.
+ * so a misspelling can never be read as another word. Our own descriptions. Every arena word has
+ * one (Part 19); words a picture can't name alone are also read aloud (`ARENA_SAY_ALOUD`).
  */
 export const ARENA_PICTURES: Record<string, string> = {
   auge: 'one big friendly cartoon eye with a turquoise iris and eyelashes, seen from the front, nothing else',
@@ -300,6 +301,32 @@ export const ARENA_PICTURES: Record<string, string> = {
   chor: 'a small choir of four children singing together, mouths open, holding song books',
   gesicht: 'a happy child face seen from the front, simple, smiling',
   kirche: 'a small white village church with a tall pointed tower and a bell',
+  // Part 19 (user's ask, 2026-12-02): 8 more of Fangzahn's words get a picture.
+  reise: 'a packed travel suitcase with colorful travel stickers, a rolled-up map and a small toy airplane beside it, ready for a trip',
+  sommer: 'a bright summer beach scene: a big round sun above golden sand, a sunhat and a striped beach ball on the sand',
+  essen: 'a full dinner plate with potatoes, carrots, peas and a sausage, a fork and a knife beside the plate, warm steam rising',
+  chaos: 'a big wild messy heap of toys, clothes, books, shoes and building blocks all jumbled together, total mess',
+  singen: 'one single child singing loudly alone, mouth wide open, eyes closed, colorful musical notes flying out of the mouth; no microphone, no other children',
+  winken: 'a smiling child waving hello with one raised open hand, little motion lines next to the hand',
+  klasse: 'a school classroom: rows of small desks with children sitting at them, seen from behind, a blank green chalkboard at the front with no writing',
+  mutter: 'a mother kneeling and hugging her small child, both smiling, warm and loving',
+  // The rest of Fangzahn's words (user's ask, 2026-12-02: a picture for every word). The word is
+  // always heard as well, so a picture only has to support it, never to name it alone. No text.
+  lieben: 'two people in love holding hands, a big red heart floating above them',
+  liegen: 'a child lying flat on its back in soft green grass, relaxed, eyes closed, hands behind the head',
+  gruessen: 'two friendly adults greeting each other on the street with a handshake and a polite nod',
+  bitten: 'a small child asking nicely with both hands pressed together, big hopeful eyes, looking up',
+  bringen: 'a child carrying a wrapped present in both arms, walking towards someone, motion lines behind',
+  dienstag: 'a wall calendar page with seven day boxes in a row and NO letters or numbers anywhere; the second box from the left glows golden with a star in it',
+  april: 'spring weather: a small rain cloud and a bright sun side by side, rain drops and a little rainbow over fresh spring flowers and tulips',
+  spass: 'two children laughing happily while sliding down a big playground slide, arms up',
+  dank: 'a child giving a bunch of flowers to an older woman, both smiling, the woman holds her hand on her heart in thanks',
+  tochter: 'a father holding his young daughter on his shoulders, both smiling',
+  enkel: 'a grandmother with grey hair and glasses hugging her small grandson on her lap',
+  chlor: 'a bright blue swimming pool corner with a white plastic chlorine bottle with a blue cap and a few round white chlorine tablets beside the water',
+  klinge: 'one shining steel blade lying on its own, only the long polished blade with a glint of light, no handle',
+  wange: 'a child face seen from the side, the round rosy cheek glowing pink, a small golden arrow pointing at the cheek',
+  christina: 'a girl of about eight with long brown hair in a braid and a friendly smile, upper body, waving',
   drachen: 'a colorful diamond-shaped paper kite flying, with a long tail of bows on its string',
 }
 

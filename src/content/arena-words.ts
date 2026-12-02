@@ -147,12 +147,24 @@ const SLUG: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
 const slug = (s: string) => s.toLowerCase().replace(/[äöüß]/g, (c) => SLUG[c])
 
 /**
- * Words with no picture: a picture would mislead (verbs, days, feelings, people, or a picture
- * that reads as another word: a suitcase for Reise is a Koffer). Fehlerzauber reads them aloud.
+ * Words whose picture can't name the word alone (verbs, days, feelings, people, a blade).
+ * Since Part 19 every arena word has a picture (the parent's ask, 2026-12-02), but Fehlerzauber
+ * still reads these aloud so a misspelling can never be read as another word.
  */
-export const ARENA_NO_PICTURE = new Set(
-  'lieben liegen grüßen bitten winken bringen singen Dienstag April Spaß Dank Mutter Tochter Enkel Chlor Sommer Reise Essen Klinge Wange Chaos Klasse'.split(' '),
+export const ARENA_SAY_ALOUD = new Set(
+  'lieben liegen grüßen bitten bringen Dienstag April Spaß Dank Tochter Enkel Chlor Klinge Wange Christina'.split(' '),
 )
+
+/**
+ * Fangzahn's words (Part 19): the parent's school list of 2026-12-02, exactly as given, with
+ * typos fixed (Fisch, Löffel, Mücke, grüßen, "Flaß" → Floß) and duplicates once. Unlike the
+ * Tintenkrake's pool it has no Fluss and keeps the name Christina (the parent's decision: it is
+ * on the school list as a Ch word).
+ */
+export const FANGZAHN_WORDS: ArenaWord[] = [
+  ...ARENA_WORDS.filter((w) => w.word !== 'Fluss'),
+  { word: 'Christina', pattern: 'chk' },
+]
 
 /** Fehlerzauber: the monster's spell is the word with one made mistake; the answer is the word. */
 const fehler = (w: ArenaWord): Item => ({
@@ -160,7 +172,7 @@ const fehler = (w: ArenaWord): Item => ({
   type: 'fehler',
   prompt: misspell(w.word, w.pattern, KNOWN) ?? w.word,
   answer: w.word,
-  ...(ARENA_NO_PICTURE.has(w.word) ? {} : { image: slug(w.word) }),
+  image: slug(w.word),
   hint: SPELL_RULE[w.pattern],
   pattern: w.pattern,
   source: 'seed',
@@ -198,5 +210,18 @@ function satz(w: ArenaWord): Item[] {
   }]
 }
 
-/** Every Arena item: each word as Fehlerzauber, Zauberspruch and Satzfalle. */
-export const ARENA: Item[] = ARENA_WORDS.flatMap((w) => [fehler(w), diktat(w), ...satz(w)])
+/** Hördiktat (Fangzahn): the word is heard and its picture shown; no rule hint, the help is letters. */
+const hoeren = (w: ArenaWord): Item => ({
+  id: `hoeren:${slug(w.word)}`,
+  type: 'hoeren',
+  prompt: w.word,
+  answer: w.word,
+  image: slug(w.word),
+  pattern: w.pattern,
+  source: 'seed',
+  active: true,
+})
+
+/** Every Arena item: the Tintenkrake's words as Fehlerzauber, Zauberspruch and Satzfalle, and
+ *  Fangzahn's as Hördiktat. */
+export const ARENA: Item[] = [...ARENA_WORDS.flatMap((w) => [fehler(w), diktat(w), ...satz(w)]), ...FANGZAHN_WORDS.map(hoeren)]

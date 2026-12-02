@@ -1,6 +1,7 @@
 // Arena (Part 18): which spells the monster casts, and the fight around a normal round.
 // The fight is looks only: crystals, boxes and hints are the round's own (round.ts, attempt.ts).
 
+import type { Monster } from '../content/monsters.ts'
 import { ruleOf } from '../content/speech.ts'
 import { pickRound, ROUND_SIZE } from './leitner.ts'
 import type { Result } from './round.ts'
@@ -68,6 +69,12 @@ export function pickArena(
   return kept.map((i) => withOwnSpell(i, progress))
 }
 
+/** A monster's round: the Tintenkrake mixes its three formats with the child's own mistakes;
+ *  any other monster casts its own formats in the usual Leitner order. */
+export function pickFor(m: Monster, items: Item[], progress: Record<string, Progress>, now: number): Item[] {
+  return m.id === 'krake' ? pickArena(items, progress, now) : pickRound(items, progress, m.formats, now)
+}
+
 /** How hard a finished item hits: first try is a critical hit. Same steps as the crystals. */
 export type Hit = 'crit' | 'hit' | 'small'
 
@@ -90,3 +97,18 @@ export const strike = (f: Fight, r: Result): Fight => ({ ...f, hp: Math.max(0, f
 export const block = (f: Fight): Fight => ({ ...f, last: 'block' })
 
 export const isBeaten = (f: Fight) => f.max > 0 && f.hp === 0
+
+/**
+ * Damage stage (Part 19), looks only: 0 fresh, 1 wounded after the first third of the hits,
+ * 2 nearly beaten after two thirds. Crossing into a new stage is a big blow-up moment.
+ */
+export type DamageStage = 0 | 1 | 2
+
+export function stageOf(f: Fight): DamageStage {
+  if (!f.max) return 0
+  const lost = (f.max - f.hp) / f.max
+  return lost >= 2 / 3 ? 2 : lost >= 1 / 3 ? 1 : 0
+}
+
+/** The slots after which a new stage starts (the marks on the fight strip). */
+export const stageMarks = (max: number): number[] => [Math.ceil(max / 3), Math.ceil((2 * max) / 3)].filter((n, i, a) => n > 0 && n < max && a.indexOf(n) === i)

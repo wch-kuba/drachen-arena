@@ -5,7 +5,7 @@
 //   npm run flap -- build            clips → public/img/flap/<kind>.webp + src/content/flap-manifest.json
 //   npm run flap -- dive             the shared take-off clip, landscape and portrait (~$0.28 each)
 //                                    → public/video/dive-*.mp4 (--redo for new takes)
-//   npm run flap -- arena gen [name…]   Arena clips (Part 18): the monster's idle, hit and flee,
+//   npm run flap -- arena gen [name…]   Arena clips (Parts 18, 19): each monster's idle, hit, flee, laugh, hurt,
 //                                    and every dragon's attack lunge, ~$0.21 each
 //   npm run flap -- arena build      → public/img/arena/<name>.webp + src/content/arena-manifest.json
 //
@@ -227,18 +227,45 @@ const STYLE_LOCK =
   'Keep the flat gouache illustration style with thick dark-teal outlines, the same colors and the same character in every frame; never add or remove limbs, wings or heads. The camera is locked: no zoom, no pan, no cuts.'
 const flatBg = (key: string) => `The background stays a perfectly flat, solid ${key} everywhere: no shadows, no glow, no particles, no bubbles, no splashes, no gradients, no text. Silent.`
 
+/** Arena monsters (Parts 18, 19): what each one is, for the clip prompts, and how it moves. */
+const MONSTER_CLIPS: Record<string, { what: string; idle: string; hit: string; flee: string; laugh: string; hurt: string }> = {
+  krake: {
+    what: 'giant octopus sea monster',
+    idle: 'It floats in place, menacing: its tentacles curl and uncurl slowly in waves, its head rises and sinks a little, its eyes narrow.',
+    hit: 'It is struck hard from the left: it jolts back to the right, squeezes its eyes shut in surprise, its tentacles fly up and wobble, then it recovers and returns to exactly the pose it started with.',
+    flee: 'It is beaten: it gives up with a dizzy look, puffs out a big dark cloud of ink, shrinks back and swims away fast, down and to the right, out of the frame, until only the flat background is left.',
+    laugh: 'It gloats with a big evil laugh: it throws its head back, its whole body shakes with laughter, its tentacles slap and wiggle in triumph, then it settles back to exactly the pose it started with.',
+    hurt: 'It is badly hurt but still fighting: it floats lower and sways unsteadily, its tentacles hang heavier and twitch, its eyes are half shut and angry, its head droops and rises again.',
+  },
+  fangzahn: {
+    what: 'giant deep-sea anglerfish monster',
+    idle: 'It floats in place, menacing: its huge jaw slowly opens and closes, its fins ripple, its tail sways, and the glowing lantern on its forehead swings gently.',
+    hit: 'It is struck hard from the left: it jolts back to the right, its jaw snaps shut, its eyes squeeze shut, its lantern swings wildly, then it recovers and returns to exactly the pose it started with.',
+    flee: 'It is beaten: it looks dizzy, its lantern flickers, it turns away and swims off fast, down and to the right, out of the frame, until only the flat background is left.',
+    laugh: 'It gloats with a big evil laugh: its jaw opens wide, it tips its head back, its whole body shakes with laughter and its lantern bounces, then it settles back to exactly the pose it started with.',
+    hurt: 'It is badly hurt but still fighting: it floats lower and sways unsteadily, its fins droop and twitch, its eyes are half shut and angry, its lantern hangs low and dim.',
+  },
+}
+
 function arenaClips(): ArenaClip[] {
   const picks = JSON.parse(readFileSync(join(RAW, 'picks.json'), 'utf8'))
-  const krake = join(RAW, 'boss', `krake-v${picks['boss/krake'] ?? 1}.png`)
-  const monster = (name: string, move: string, back: boolean, loop: boolean, frames: number, ms?: number, cut?: number): ArenaClip => ({
-    name: `krake-${name}`, src: krake, flop: false, key: 'magenta', back, loop, frames, ms, cut,
-    prompt: (k) => `Animate this giant octopus sea monster from a picture book, seen from the side, facing left. ${move} ${STYLE_LOCK} ${flatBg(k)}`,
-  })
-  const list: ArenaClip[] = [
-    monster('idle', 'It floats in place, menacing: its tentacles curl and uncurl slowly in waves, its head rises and sinks a little, its eyes narrow. It stays the same size in the centre of the frame. The video ends on exactly the same pose it starts with, so it loops.', true, true, 24),
-    monster('hit', 'It is struck hard from the left: it jolts back to the right, squeezes its eyes shut in surprise, its tentacles fly up and wobble, then it recovers and returns to exactly the pose it started with.', true, false, 16, 1100),
-    monster('flee', 'It is beaten: it gives up with a dizzy look, puffs out a big dark cloud of ink, shrinks back and swims away fast, down and to the right, out of the frame, until only the flat background is left.', false, false, 16, 1500, 2.2),
-  ]
+  const list: ArenaClip[] = []
+  for (const [id, m] of Object.entries(MONSTER_CLIPS)) {
+    const still = join(RAW, 'boss', `${id}-v${picks[`boss/${id}`] ?? 1}.png`)
+    if (!existsSync(still)) continue
+    const clip = (name: string, move: string, back: boolean, loop: boolean, frames: number, ms?: number, cut?: number): ArenaClip => ({
+      name: `${id}-${name}`, src: still, flop: false, key: 'magenta', back, loop, frames, ms, cut,
+      prompt: (k) => `Animate this ${m.what} from a picture book, seen from the side, facing left. ${move} ${STYLE_LOCK} ${flatBg(k)}`,
+    })
+    const stay = 'It stays the same size in the centre of the frame. The video ends on exactly the same pose it starts with, so it loops.'
+    list.push(
+      clip('idle', `${m.idle} ${stay}`, true, true, 24),
+      clip('hit', m.hit, true, false, 16, 1100),
+      clip('flee', m.flee, false, false, 16, 1500, 2.2),
+      clip('laugh', m.laugh, true, false, 16, 1400),
+      clip('hurt', `${m.hurt} ${stay}`, true, true, 24),
+    )
+  }
   for (const { id } of DRAGONS) {
     const fly = join(RAW, 'fly', `${id}-v1.png`)
     if (!existsSync(fly)) continue

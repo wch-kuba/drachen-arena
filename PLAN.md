@@ -36,6 +36,8 @@ Product facts live in [PRODUCT.md](PRODUCT.md).
   Flaschenpost: read sentences, pick the ending that fits the picture or the right word of a look-alike pair. Open from the start.
 - [ ] **Part 18 – Arena** → [plan/v1-18-arena.md](plan/v1-18-arena.md)
   The child's dragon fights a sea monster; every task is a misspelled spell to type right. Words from the school list.
+- [ ] **Part 19 – Fangzahn and the big fight** → [plan/v1-19-fangzahn.md](plan/v1-19-fangzahn.md)
+  A second boss, open from the start (the egg fights before the first hatch): heard word + picture, typed on a free line, one more letter per wrong try. Both bosses get blow-ups, damage stages and a gloating laugh on a miss.
 
 ## v2 – Parent panel
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useRef } from 'preact/hooks'
 import sheets from '../content/arena-manifest.json'
 import { pic } from './images.ts'
 
@@ -39,6 +39,12 @@ export function Sprite({ name, loop = false, onEnd, fallback, class: cls }: Prop
   const img = useRef<HTMLImageElement>(null)
   const end = useRef(onEnd)
   end.current = onEnd
+
+  // A new sheet starts on its first frame before it is painted; otherwise it shows for a moment
+  // at the old sheet's offset (half frames when the two sheets have a different number of rows).
+  useLayoutEffect(() => {
+    if (img.current) img.current.style.transform = ''
+  }, [name])
 
   useEffect(() => {
     if (!s) {

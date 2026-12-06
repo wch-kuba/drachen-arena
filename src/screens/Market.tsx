@@ -64,7 +64,8 @@ export function Market({ profile, onChange, onBack, view: first = 'shop', hasArt
     ro.observe(box)
     ro.observe(k)
     return () => ro.disconnect()
-  }, [])
+    // Her strip exists only past the shop front: measure again whenever it appears.
+  }, [view === 'shop'])
 
   const say = (show: string, sayIt = show, move?: Clip) => {
     setLine({ show, say: sayIt })

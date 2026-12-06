@@ -67,6 +67,17 @@ export function Market({ profile, onChange, onBack, view: first = 'shop', hasArt
     // Her strip exists only past the shop front: measure again whenever it appears.
   }, [view === 'shop'])
 
+  // On the shop front she is never still for long: every 6–9 s one of her moves plays once
+  // (a laugh, offering something, a turn at her anvil), then she is idle again. Not while a sheet
+  // is open, and not with reduced motion.
+  useEffect(() => {
+    if (view !== 'shop' || pick || clip !== 'oma-idle') return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const moves: Clip[] = ['oma-laugh', 'oma-give', 'oma-forge']
+    const t = window.setTimeout(() => setClip(moves[Math.floor(Math.random() * moves.length)]), 6000 + Math.random() * 3000)
+    return () => clearTimeout(t)
+  }, [view, pick, clip])
+
   const say = (show: string, sayIt = show, move?: Clip) => {
     setLine({ show, say: sayIt })
     speak(sayIt)
@@ -101,7 +112,7 @@ export function Market({ profile, onChange, onBack, view: first = 'shop', hasArt
 
   const oma = (
     <div class="oma">
-      <Sprite name={clip} loop={clip === 'oma-idle' || clip === 'oma-forge'} fallback="oma/oma" class="oma-sprite" onEnd={() => setClip('oma-idle')} />
+      <Sprite name={clip} loop={clip === 'oma-idle' || (clip === 'oma-forge' && !!pick)} fallback="oma/oma" class="oma-sprite" onEnd={() => setClip('oma-idle')} />
     </div>
   )
   const bubble = (

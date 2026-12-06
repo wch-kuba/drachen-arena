@@ -164,6 +164,72 @@ export const T = {
   trapRing: 'Schau auf das Wort mit dem goldenen Ring.',
 } as const
 
+/**
+ * The Drachenmarkt (Part 22): Oma Gischt's EDEKA. Shown lines may use the child's name (from the
+ * profile); spoken lines (`…Say`) are name-free, because clips are made at build time.
+ * EDEKA is a family joke for this personal app: rename `shop` and the drawn sign before any release.
+ */
+export const MARKET = {
+  shop: 'EDEKA',
+  /** The sign spells it out. */
+  shopLong: ['Eisen', 'Drachenrüstungen', 'Edelsteine', 'Kram', 'Allerlei'],
+  keeper: 'Oma Gischt',
+  /** Her chamber on the grotto path. */
+  place: 'Oma Gischts Laden',
+  what: 'Rüstungen, Schätze, Kräfte',
+  open: 'Zu Oma Gischts Laden',
+  hello: (name: string) => (name ? `Na, ${name}? Was darf’s denn sein?` : 'Na? Was darf’s denn sein?'),
+  helloSay: 'Na? Was darf’s denn sein?',
+  shelves: { armor: 'Rüstung', lair: 'Hort', powers: 'Kräfte' },
+  shelfSay: {
+    armor: 'Rüstungen für große Drachen. Frisch geschmiedet!',
+    lair: 'Schöne Sachen für deinen Hort.',
+    powers: 'Drachenkräfte! Tipp drauf, dann zeig ich sie dir.',
+  },
+  spots: { bed: 'Zum Schlafen', light: 'Licht', wall: 'Für die Wand', floor: 'Für den Boden' },
+  wallet: 'Deine Kristalle',
+  price: (n: number) => `${n} Kristalle`,
+  buy: 'Kaufen',
+  missing: (n: number) => `Noch ${n} ${n === 1 ? 'Kristall' : 'Kristalle'}`,
+  notYetSay: 'Spar noch ein bisschen. Dann gehört es dir!',
+  thanksSay: 'Bitte schön! Viel Spaß damit!',
+  owned: 'Gehört dir',
+  placed: 'Steht im Hort',
+  setUp: 'Aufstellen',
+  use: 'Benutzen',
+  inUse: 'Ist an',
+  back: 'Zurück',
+  close: 'Schließen',
+  forgingSay: 'Daran schmiede ich noch!',
+  notGrownSay: 'Erst muss ein Drache groß werden.',
+  allDoneSay: 'Mehr hab ich nicht! Die beste Rüstung hat er schon.',
+  step: (n: number) => `Stufe ${n}`,
+  armorFor: (name: string) => `Rüstung für ${name}`,
+  reveal: (name: string) => `${name} sieht jetzt richtig stark aus!`,
+  revealSay: 'Dein Drache sieht jetzt richtig stark aus!',
+  preview: 'Noch mal ansehen',
+  takeAway: 'Wegräumen',
+  armorNames: ['Muschelpanzer', 'Wrack-Bronze', 'Kristallrüstung', 'Goldene Hortrüstung'],
+  lairNames: {
+    'clam-bed': 'Muschelbett',
+    'fur-slab': 'Fell-Lager',
+    'velvet-cushion': 'Kapitänskissen',
+    'crystal-lantern': 'Kristall-Laterne',
+    'lava-stone': 'Lavastein',
+    'shields-swords': 'Schilde und Schwerter',
+    'coral-throne': 'Korallenthron',
+    'kraken-skull': 'Krakenschädel',
+    'christmas-tree': 'Weihnachtsbaum',
+  } as Record<string, string>,
+  powerNames: { bubbles: 'Blasensturm', fire: 'Feueratem', ice: 'Eisatem', lightning: 'Blitzatem' } as Record<string, string>,
+  /** On a grown dragon's card. */
+  wearArmor: 'Rüstung anziehen',
+  takeOffArmor: 'Rüstung ablegen',
+  makeGuard: 'Als Wächter wählen',
+  isGuard: 'Hält Wache am Hort',
+  toMarket: 'Zu Oma Gischt',
+} as const
+
 /** What each Arena monster says and shows (Parts 18, 19), by monster id. Spoken lines are name-free. */
 export const MONSTER_LINES: Record<string, { place: string; what: string; rises: string; story: string; won: string; wonSay: string; trophyNew: string; trophyAgain: string }> = {
   krake: {

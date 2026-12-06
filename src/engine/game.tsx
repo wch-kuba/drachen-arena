@@ -27,6 +27,8 @@ interface Game {
   /** A goal filled outside a finished round (round left early): make the egg ready or grow the dragon. */
   takeStep: () => void
   setChildName: (name: string) => void
+  /** A Drachenmarkt action (engine/market.ts), saved and synced like every profile change (Part 22). */
+  market: (f: (p: Profile) => Profile) => void
   setSound: (on: boolean) => void
   setAmbient: (on: boolean) => void
   /** Sync with our server (Part 20). `undefined`: this build has no server. */
@@ -117,6 +119,7 @@ export function GameProvider({ seed, children }: { seed: Item[]; children: Compo
     seeGrowth: () => changeProfile(seeGrowth),
     takeStep: () => changeProfile(takeStep),
     setChildName: (name) => changeProfile((p) => ({ ...p, childName: name.trim() })),
+    market: (f) => changeProfile(f),
     setSound: (on) => changeProfile((p) => ({ ...p, sound: on }), true),
     setAmbient: (on) => changeProfile((p) => ({ ...p, ambient: on }), true),
     account,

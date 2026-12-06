@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from 'preact/hooks'
 import { LANDS, type LandId } from '../lands.ts'
-import { T } from '../strings.ts'
+import { MARKET, T } from '../strings.ts'
 import { ArenaMouth, CaveMouth, GemPic, HoardScene, IconMusic, IconSoundOff, IconSpeaker, type OnHoard } from '../ui/art.tsx'
 
 interface Props {
@@ -28,21 +28,26 @@ interface Props {
   /** The Arena chambers at the end of the path (Parts 18, 19), one per monster. */
   arenas?: { id: string; place: string; what: string; open: boolean; beaten: boolean }[]
   onArena?: (id: string) => void
+  /** Oma Gischt's market (Part 22): the counter opens it, and its chamber ends the path. */
+  onMarket?: () => void
 }
 
-/** The winding path through the chambers: one S-bend per land, alternating sides, 100 units apart. */
-const PATH_H = (LANDS.length - 1) * 100
-const PATH =
+/** The winding path through the chambers: one S-bend per stop (lands, Arenas, the market),
+ *  alternating sides, 100 units apart. */
+const pathFor = (stops: number) =>
   'M0 0 C0 60 100 40 100 100' +
-  Array.from({ length: LANDS.length - 2 }, (_, k) => {
+  Array.from({ length: Math.max(0, stops - 2) }, (_, k) => {
     const y = 200 + k * 100
     const x = k % 2 ? 100 : 0
     return ` S${x} ${y - 60} ${x} ${y}`
   }).join('')
 
-export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena }: Props) {
+export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena, onMarket }: Props) {
   // The path's ends sit on the first and last mouth centers, measured, so its bends stay on
   // the mouths whatever the labels' height (seven lands since Part 15).
+  const stops = LANDS.length + arenas.length + (onMarket ? 1 : 0)
+  const PATH_H = (stops - 1) * 100
+  const PATH = pathFor(stops)
   const landsRef = useRef<HTMLDivElement>(null)
   const pathRef = useRef<SVGSVGElement>(null)
   useLayoutEffect(() => {
@@ -73,10 +78,17 @@ export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen
         <header class="home-top">
           <h1 class="home-hello">{T.hello(name)}</h1>
           <div class="home-tools">
-            <span class="plaque counter" aria-label={`${crystals} ${T.crystalsWord(crystals)}`}>
-              <GemPic />
-              {crystals}
-            </span>
+            {onMarket ? (
+              <button type="button" class="plaque counter counter-shop" aria-label={`${crystals} ${T.crystalsWord(crystals)}. ${MARKET.open}`} onClick={onMarket}>
+                <GemPic />
+                {crystals}
+              </button>
+            ) : (
+              <span class="plaque counter" aria-label={`${crystals} ${T.crystalsWord(crystals)}`}>
+                <GemPic />
+                {crystals}
+              </span>
+            )}
             <button type="button" class="btn-round sound-toggle" aria-label={T.sounds} aria-pressed={sound} onClick={() => onSound(!sound)}>
               {sound ? <IconSpeaker /> : <IconSoundOff />}
             </button>
@@ -152,6 +164,15 @@ export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen
               </span>
             </button>
           ))}
+          {onMarket && (
+            <button type="button" class="land land-market" onClick={onMarket}>
+              <CaveMouth land="market" />
+              <span>
+                <span class="land-name">{MARKET.place}</span>
+                <span class="land-what">{MARKET.what}</span>
+              </span>
+            </button>
+          )}
           <p class="build-tag">v{__APP_BUILD__}</p>
         </div>
       </section>

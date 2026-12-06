@@ -8,6 +8,8 @@ import {
   canBuy,
   checkArmor,
   earned,
+  guardOf,
+  setGuard,
   nextArmor,
   owns,
   place,
@@ -138,5 +140,19 @@ describe('armor', () => {
     expect(armorStep(off, 'perle')).toBe(1)
     expect(armorWorn(wearArmor(off, 'perle', true), 'perle')).toBe(1)
     expect(wearArmor(rich(1000), 'perle', true)).toEqual(rich(1000))
+  })
+})
+
+describe('Hort-Wächter', () => {
+  it('is the newest grown dragon until the child picks one', () => {
+    const p = rich(0, { dragons: [dragon('perle', 'grown'), dragon('auster', 'grown'), dragon('strudel', 'young')] })
+    expect(guardOf(p)).toBe('auster')
+    expect(guardOf(setGuard(p, 'perle'))).toBe('perle')
+  })
+
+  it('can only be a grown dragon, and there is none without one', () => {
+    const p = rich(0)
+    expect(setGuard(p, 'auster')).toBe(p)
+    expect(guardOf(rich(0, { dragons: [dragon('perle', 'young')] }))).toBeUndefined()
   })
 })

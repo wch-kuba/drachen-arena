@@ -53,6 +53,21 @@ export function setPower(p: Profile, id: string | undefined): Profile {
 }
 
 // ------------------------------------------------------------------------------------------------
+// The Hort-Wächter: one grown dragon stands awake by the hoard on Home.
+
+/** The guard's kind: the one the child picked while it is grown, else the newest grown dragon. */
+export function guardOf(p: Profile): string | undefined {
+  const grown = p.dragons.filter((d) => d.stage === 'grown')
+  if (p.guard && grown.some((d) => d.kind === p.guard)) return p.guard
+  return grown.at(-1)?.kind
+}
+
+/** Pick a grown dragon as the guard. */
+export function setGuard(p: Profile, kind: string): Profile {
+  return isGrown(p, kind) ? { ...p, guard: kind } : p
+}
+
+// ------------------------------------------------------------------------------------------------
 // Armor: 4 steps per grown dragon, bought in order, each replaces the last.
 
 /** Whether the picture of a dragon kind in an armor step exists (art is made when a dragon grows). */

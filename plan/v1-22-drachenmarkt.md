@@ -106,10 +106,10 @@ A round brings about 30–40 crystals.
 
 ### Screens (build from the brief, via `/impeccable`)
 - [x] Oma Gischt and the market chamber (user: "you can spend $4 for her, make it cool, can be more videos"; ~$1.70 spent): stills `oma/oma` (v1 of 3), `oma/oma-laugh`, `oma/oma-forge`; the inner wall `market/portrait`, `market/landscape`; the path entrance `cave/market`; 5 clips cut into sheets with one shared crop box (`npm run flap -- arena gen|build`): `oma-idle` (loop), `oma-laugh`, `oma-forge` (loop), `oma-give`, `oma-notyet`.
-- [ ] The market screen: chamber, Oma Gischt + speech plaque, wallet, 3 shelves, buy sheet, kind states, flying crystals. Route + chamber on the path + counter tap.
+- [x] The market screen: chamber, Oma Gischt + speech plaque, wallet, 3 shelves, buy sheet, kind states, flying crystals. Route + chamber on the path + counter tap. Built 2026-12-06 (`screens/Market.tsx`, previews `#/markt-ruestung`, `#/markt-hort`, `#/markt-kraefte`, `#/markt-leer`); WebKit walk on iPad and iPhone: buy, reveal, forging, too few, breath previews. The grotto path now bends once per stop (lands, Arenas, market).
 - [ ] Armor on the dragon's card (front shows it; wear / take off; "Als Wächter wählen") and the armor reveal.
 - [ ] Hort-Wächter on Home (awake, armored, on its bed; hop + roar + breath on tap) and the lair spots (iPad portrait/landscape, iPhone).
-- [ ] Powers: breath on tap (mouth points per dragon), preview in the market.
+- [ ] Powers: breath on tap on Home (mouth points per dragon: `content/mouths.ts`, done; the market preview is built).
 - [ ] Powers in the Arena attack and the flight trail.
 - [ ] Oma Gischt's voice (parent picks it in ElevenLabs), her lines and the item names as clips (`npm run audio`, ask before spending).
 

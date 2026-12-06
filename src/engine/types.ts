@@ -96,6 +96,9 @@ export interface Profile {
   lair?: Partial<Record<LairSpot, string>>
   /** The power shown when the child taps the dragon (Part 22), one of the owned powers. */
   power?: string
+  /** The Hort-Wächter (Part 22): the grown dragon kind the child picked to stand awake by the
+   *  hoard on Home. Unset: the newest grown dragon. */
+  guard?: string
   /** Crystals in the current goal: the egg, or the newest dragon's next growth step. */
   goalCrystals: number
   /** Finished rounds, all lands. */

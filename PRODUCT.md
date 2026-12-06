@@ -6,7 +6,7 @@
 
 web
 
-(Installable PWA, used as a home-screen app. **Mainly on an iPad** (portrait and landscape), also on an iPhone (portrait). Touch only. Layout scales with the screen; iPad landscape uses two panes.)
+(Installable PWA, used as a home-screen app. **Mainly on an iPad, mostly in portrait** (the child's usual posture, confirmed by the parent 2026-12-06; landscape works too), also on an iPhone (portrait). Touch only. Layout scales with the screen; iPad landscape uses two panes.)
 
 ## Stack
 

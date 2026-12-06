@@ -56,6 +56,12 @@
         ],
         "createdAt": "2026-11-04T17:54:52.401Z",
         "reason": "agent: Nunito is part of the throwaway canon-card sketch depicting the category standard; not shipped"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.34, 1.4, 0.64, 1)",
+        "createdAt": "2026-12-06T18:29:28.651Z",
+        "reason": "DESIGN.md Motion vocabulary: ease-settle overshoots a little before settling (the world's sanctioned easing, pre-existing)"
       }
     ]
   }

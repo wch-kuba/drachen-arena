@@ -56,7 +56,7 @@ A round brings about 30–40 crystals.
 ### Engine and content
 - [x] `Profile`: optional `spent`, `owned` (lair items, powers), `armor` (per dragon: step bought, worn or not), `lair` (spot → item), `breath` (active power). No storage migration (all optional).
 - [x] `src/content/market.ts`: lair items (spot, price), powers (price), `ARMOR_PRICES`.
-- [ ] Child-facing names in `strings.ts` (with the screens; independent AI review of the German).
+- [x] Child-facing names and lines in `strings.ts` (`MARKET`), checked by an independent AI German review (2026-12-06).
 - [x] `src/engine/market.ts`: `earned`, `canBuy` / `buy`, `canBuyArmor` / `buyArmor` (grown, next step, art exists), `wearArmor`, `place` (lair spot), `setBreath`. Pure functions, like `rewards.ts`.
 - [x] Home pile sized by `earned`, not `crystals`.
 - [x] `merge.ts`: lead by `earned`, join `owned`, max armor step per dragon. Tests.

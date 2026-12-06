@@ -7240,3 +7240,105 @@ img.power-icon {
     margin-inline: -32.5%;
   }
 }
+
+/* ---------- Drachenmarkt: second review round (2026-12-06) ---------- */
+
+/* Only the sheet's ✕ closes it; the page's back arrow rests while a sheet is open. */
+.market:has(.buy-view) .market-back {
+  opacity: 0.35;
+  box-shadow: none;
+}
+
+/* iPad portrait (the child's usual posture): the sheet fills the band under Oma Gischt as a wide
+   card, the thing big on the left, its name and price on the right. */
+@media (min-width: 700px) and (orientation: portrait) {
+  .market[data-keeper='top'] .buy {
+    width: min(100cqi, 44rem);
+    height: min(100cqh, 30rem);
+    aspect-ratio: auto;
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    column-gap: 0.75em;
+    align-items: center;
+    font-size: calc(min(100cqi, 44rem) * 0.045);
+    padding: 1.1rem;
+  }
+
+  .market[data-keeper='top'] .buy-window {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: stretch;
+    margin: 0;
+  }
+
+  .market[data-keeper='top'] .buy-name {
+    grid-column: 2;
+    grid-row: 2;
+    flex-direction: column;
+  }
+
+  .market[data-keeper='top'] .buy-price {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .market[data-keeper='top'] .buy-actions {
+    width: min(100%, 44rem);
+  }
+}
+
+/* Small labels on the painted ledge sit on a calm dark plate, never on its mottled texture. */
+.armor-meta,
+.good-state,
+.armor-step-tag {
+  padding: 0.05rem 0.45rem;
+  border-radius: 8px;
+  background: rgb(4 28 34 / 0.82);
+}
+
+.good-name,
+.armor-name {
+  padding: 0 0.4rem;
+  border-radius: 8px;
+  background: rgb(4 28 34 / 0.7);
+}
+
+.armor-step[data-state='next'] .armor-step-tag {
+  padding: 0;
+  background: none;
+}
+
+/* iPad landscape: steps get room, labels stay apart. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .armor-steps {
+    gap: 0.7rem;
+  }
+
+  .armor-step-tag {
+    font-size: 0.78rem;
+  }
+}
+
+/* Four steps always fit their row: columns may shrink below a label's width. */
+.armor-steps {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.armor-step-tag {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .armor-steps {
+    gap: 0.55rem;
+  }
+
+  .armor-step-tag {
+    padding-inline: 0.3rem;
+  }
+}
+
+.armor-step[data-state='next'] .armor-step-tag {
+  overflow: visible;
+}

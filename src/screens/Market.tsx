@@ -5,7 +5,7 @@ import { armorPrice, armorStep, buy, buyArmor, checkArmor, nextArmor, owns, plac
 import { play } from '../engine/sfx.ts'
 import type { Dragon, LairSpot, Profile } from '../engine/types.ts'
 import { MARKET as M, T } from '../strings.ts'
-import { DragonPic, GemPic, IconBack } from '../ui/art.tsx'
+import { DragonPic, GemPic, IconBack, IconClose } from '../ui/art.tsx'
 import { Breath, type BreathKind } from '../ui/Breath.tsx'
 import { mouthsOf } from '../content/mouths.ts'
 import { armorPic, goodsPic, hasArmorArt, lairPic } from '../ui/images.ts'
@@ -80,8 +80,8 @@ export function Market({ profile, onChange, onBack, shelf: first = 'armor', hasA
 
   return (
     <div class="market grotto" ref={root}>
-      <header class="market-top">
-        <button type="button" class="btn-round" aria-label={T.toGrotto} onClick={onBack}>
+      <header class="market-top" inert={!!pick}>
+        <button type="button" class="btn-round market-back" aria-label={T.toGrotto} onClick={onBack}>
           <IconBack />
         </button>
         <ShopSign />
@@ -479,7 +479,7 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
     <div class="buy-view" role="dialog" aria-modal="true" aria-label={name}>
       <button type="button" class="card-shade" aria-label={M.close} tabIndex={-1} onClick={onClose} />
       <button type="button" class="btn-round card-close" aria-label={M.close} onClick={onClose}>
-        <IconBack />
+        <IconClose />
       </button>
       <div class="buy-room">
         <div class="buy" data-shelf={pick.shelf}>

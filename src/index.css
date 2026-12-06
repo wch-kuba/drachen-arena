@@ -5993,9 +5993,13 @@ button.niche:active .niche-arch {
 }
 
 /* ---------- Drachenmarkt (Part 22): Oma Gischt's EDEKA ---------- */
+/* Goods lead (layout pass 2026-12-06, after the parent's look on the iPad): a slim top bar with
+   the wallet, a compact strip with Oma Gischt and her line, slim tabs, and the shelf gets the rest
+   of the screen. Normal-size type and targets: the child is 6–7 and reads well enough. */
 
 :root {
   --market-wall: url('/img/market/portrait.webp');
+  --ledge: url('/img/goods/ledge.webp');
 }
 
 @media (orientation: landscape) {
@@ -6004,39 +6008,44 @@ button.niche:active .niche-arch {
   }
 }
 
-/* Her cluttered nook: the painted wall (shelves of jars, the forge glow below) behind everything;
-   the content keeps to the shared 46rem column. */
 .market.grotto {
   display: grid;
   grid-template-rows: auto auto auto minmax(0, 1fr);
   grid-template-areas: 'top' 'keeper' 'tabs' 'shelf';
-  gap: 0.9rem;
-  padding: 1.25rem max(1rem, (100% - 46rem) / 2) 0;
+  gap: 0.75rem;
+  padding: 0.9rem max(1rem, (100% - 46rem) / 2) 0;
   border-top: var(--safe-top) solid transparent;
   border-bottom: var(--safe-bottom) solid transparent;
   overflow: hidden;
   background: var(--market-wall) 50% 100% / cover no-repeat border-box, var(--rock-1);
 }
 
+/* Top bar: back, the sign, the wallet. */
 .market-top {
   grid-area: top;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
+}
+
+.market:has(.buy-view) .market-back {
+  opacity: 0.35;
+  box-shadow: none;
 }
 
 .shop-sign {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   min-width: 0;
 }
 
 .shop-e {
-  width: 3.4rem;
-  height: 3.4rem;
+  width: 2.6rem;
+  height: 2.6rem;
   flex: none;
-  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.4));
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.4));
 }
 
 .shop-e-plate {
@@ -6068,15 +6077,18 @@ button.niche:active .niche-arch {
 }
 
 .shop-title {
-  font-size: 1.9rem;
+  font-size: 1.45rem;
   font-weight: 700;
   line-height: 1;
   color: var(--gold-300);
 }
 
 .shop-long {
-  margin-top: 0.2rem;
-  font-size: 0.85rem;
+  margin-top: 0.15rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.78rem;
   color: var(--foam-soft);
 }
 
@@ -6084,44 +6096,66 @@ button.niche:active .niche-arch {
   color: var(--gold-300);
 }
 
-/* Oma Gischt and what she says. */
+.shop-title,
+.shop-long {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.85), 0 0 8px rgb(0 0 0 / 0.5);
+}
+
+.market-wallet {
+  flex: none;
+}
+
+/* Oma Gischt's strip: her (animated) figure and her line, nothing else. Her sheets share a wide
+   frame (an anvil, a held-out hand), so the figure is placed by its center and may reach past
+   her slot; the line's plaque sits above any reach. */
 .market-keeper {
   grid-area: keeper;
   display: grid;
-  grid-template-columns: minmax(7rem, 34%) 1fr;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   align-items: end;
-  gap: 0.75rem;
+  gap: 0.6rem;
+}
+
+.oma {
+  position: relative;
+  height: 10.5rem;
 }
 
 .oma .sprite,
-.oma img {
-  width: 100%;
-  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.45));
+.oma > img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 11.5rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgb(0 0 0 / 0.45));
 }
 
-.market-talk {
-  display: grid;
-  align-content: end;
-  gap: 0.6rem;
-  min-width: 0;
+/* Absolutely placed, the frame must take its height from its width, not from the whole sheet. */
+.oma .sprite {
+  contain: size;
+  overflow: hidden;
 }
 
 .market-say {
   position: relative;
+  z-index: 1;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.6rem;
-  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.6rem 0.6rem 0.9rem;
 }
 
 /* The speech plaque's tail points at her. */
 .market-say::before {
   content: '';
   position: absolute;
-  left: -0.75rem;
-  bottom: 1.1rem;
-  width: 1.1rem;
-  height: 1.1rem;
+  left: -0.7rem;
+  bottom: 1rem;
+  width: 1rem;
+  height: 1rem;
   background: var(--glass);
   border: var(--outline) solid var(--ink);
   border-top: 0;
@@ -6132,35 +6166,38 @@ button.niche:active .niche-arch {
 .market-say p {
   flex: 1;
   margin: 0;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   line-height: 1.35;
 }
 
-.market-wallet {
-  justify-self: start;
+.market-say .speak {
+  width: 2.6rem;
+  height: 2.6rem;
 }
 
-/* Three big shelf tabs: a picture and a word. */
+/* Slim shelf tabs: a small painted picture and a word in one pill. */
 .market-tabs {
   grid-area: tabs;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 .market-tab {
-  display: grid;
-  justify-items: center;
-  gap: 0.15rem;
-  padding: 0.4rem 0.3rem 0.5rem;
-  border: var(--outline) solid var(--ink);
-  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.9rem;
+  padding: 0.2rem 0.8rem 0.2rem 0.5rem;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
   background: var(--rock-3);
   color: var(--foam);
   font: inherit;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
-  box-shadow: inset 0 10px 18px rgb(0 0 0 / 0.35), 0 4px 10px rgb(0 0 0 / 0.35);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.35);
   transition: transform 120ms var(--ease-out);
 }
 
@@ -6170,8 +6207,8 @@ button.niche:active .niche-arch {
 
 .market-tab img,
 .market-tab .power-icon {
-  width: 3.4rem;
-  height: 3.4rem;
+  width: 2rem;
+  height: 2rem;
   object-fit: contain;
 }
 
@@ -6179,12 +6216,12 @@ button.niche:active .niche-arch {
   background: var(--glass);
   color: var(--ink);
   box-shadow:
-    inset 0 0 0 3px var(--gold-300),
-    inset 0 0 0 6px var(--gold-600),
-    0 6px 14px rgb(0 0 0 / 0.4);
+    inset 0 0 0 2px var(--gold-300),
+    inset 0 0 0 4px var(--gold-600),
+    0 4px 10px rgb(0 0 0 / 0.4);
 }
 
-/* The open shelf: the one pane that scrolls. */
+/* The shelf: most of the screen, the one pane that scrolls. */
 .market-shelf {
   grid-area: shelf;
   min-height: 0;
@@ -6192,7 +6229,7 @@ button.niche:active .niche-arch {
   overscroll-behavior: contain;
   scrollbar-width: none;
   margin-inline: -0.5rem;
-  padding: 0.25rem 0.5rem 3rem;
+  padding: 0.15rem 0.5rem 2.5rem;
 }
 
 .market-shelf ul,
@@ -6206,42 +6243,61 @@ button.niche:active .niche-arch {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
-  padding: 0.05rem 0.45rem 0.05rem 0.6rem;
+  padding: 0 0.4rem 0 0.55rem;
   border-width: 3px;
   border-radius: 999px;
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   box-shadow: 0 3px 6px rgb(0 0 0 / 0.3);
 }
 
 .price .gem-pic {
-  width: 1.2rem;
-  height: 1.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
-/* Armor: one rock ledge per grown dragon, its four steps beside it. */
+/* Small labels on the painted ledge sit on a calm dark plate. */
+.armor-meta,
+.good-state,
+.armor-step-tag {
+  padding: 0 0.4rem;
+  border-radius: 8px;
+  background: rgb(4 28 34 / 0.82);
+  white-space: nowrap;
+}
+
+.good-name,
+.armor-name {
+  padding: 0 0.35rem;
+  border-radius: 8px;
+  background: rgb(4 28 34 / 0.7);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.7);
+}
+
+/* Armor: one ledge per grown dragon, its picture and four step niches. */
 .armor-list {
   display: grid;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .armor-row {
   display: grid;
-  grid-template-columns: minmax(6.5rem, 30%) 1fr;
-  align-items: center;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: end;
   gap: 0.75rem;
-  padding: 0.6rem;
-  border: var(--outline) solid var(--ink);
-  border-radius: var(--radius-plaque);
-  background: rgb(4 28 34 / 0.62);
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+  padding: 0 0.35rem 0.55rem;
+  background: var(--ledge) 50% 100% / 100% 46% no-repeat;
 }
 
 .armor-who {
   display: grid;
   justify-items: center;
   gap: 0.2rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--foam);
   font: inherit;
   text-align: center;
@@ -6257,44 +6313,61 @@ button.niche:active .niche-arch {
 }
 
 .armor-name {
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .armor-meta {
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   color: var(--foam-soft);
 }
 
 .armor-steps {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.45rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.armor-steps > li {
+  min-width: 0;
 }
 
 .armor-step {
   display: grid;
   justify-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
   width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--foam);
   font: inherit;
 }
 
-.armor-step > img,
-.armor-step > .cloth {
+.armor-niche {
+  position: relative;
+  display: block;
   width: 100%;
-  aspect-ratio: 1 / 1.1;
-  object-fit: contain;
-  object-position: 50% 100%;
-  padding: 10% 4% 4%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1.05;
   border: var(--outline) solid var(--ink);
   border-radius: 999px 999px 14px 14px;
   background: var(--rock-3);
   box-shadow: inset 0 10px 18px rgb(0 0 0 / 0.45);
+  overflow: hidden;
 }
 
-.armor-step[data-state='owned'] > img {
+.armor-niche > img {
+  position: absolute;
+  inset: 12% 5% 4%;
+  width: 90%;
+  height: 84%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.armor-step[data-state='owned'] .armor-niche {
   background: var(--rock-4);
   box-shadow:
     inset 0 0 0 3px var(--gold-300),
@@ -6302,17 +6375,27 @@ button.niche:active .niche-arch {
     inset 0 10px 18px rgb(0 0 0 / 0.3);
 }
 
-.armor-step[data-state='next'] > img {
+.armor-step[data-state='next'] .armor-niche {
   background: var(--rock-4);
 }
 
-/* Steps further on: their shape only, a promise. */
-.armor-step[data-state='later'] > img {
-  filter: brightness(0) opacity(0.4);
+.armor-step[data-state='later'] .armor-niche {
+  background: var(--rock-2);
+}
+
+.armor-step[data-state='later'] .armor-niche > img {
+  filter: brightness(0) opacity(0.35);
+}
+
+.armor-step[data-state='later'] .armor-niche > img.cloth {
+  filter: brightness(0.5) saturate(0.4);
+  opacity: 0.6;
 }
 
 .armor-step-tag {
-  font-size: 0.85rem;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.78rem;
   color: var(--foam-soft);
 }
 
@@ -6321,43 +6404,65 @@ button.niche:active .niche-arch {
   font-weight: 700;
 }
 
-.cloth path {
-  fill: var(--rock-4);
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linejoin: round;
+.armor-step[data-state='next'] .armor-step-tag {
+  overflow: visible;
+  padding: 0;
+  background: none;
 }
 
-.cloth .fold {
-  fill: none;
-  stroke: var(--rock-2);
+.armor-who:active,
+.armor-step:active,
+.good:active {
+  transform: translateY(2px);
 }
 
-/* Hoard chamber things and powers: goods in niches, grouped by spot. */
+/* Hoard-chamber things and powers: niches on a painted ledge, grouped by spot. */
 .lair-group + .lair-group {
-  margin-top: 1.25rem;
+  margin-top: 0.9rem;
 }
 
 .lair-group h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.2rem;
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
   color: var(--gold-300);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.85), 0 0 8px rgb(0 0 0 / 0.5);
 }
 
 .goods {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
-  gap: 1rem 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem 0.7rem;
 }
 
 .good {
+  position: relative;
+  isolation: isolate;
   display: grid;
   justify-items: center;
-  gap: 0.3rem;
+  gap: 0.2rem;
   width: 100%;
+  padding: 0 0 0.45rem;
+  border: 0;
+  background: none;
   color: var(--foam);
   font: inherit;
   text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.good::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -0.4rem;
+  right: -0.4rem;
+  bottom: 0;
+  height: 48%;
+  background: var(--ledge) 50% 100% / 100% 100% no-repeat;
+}
+
+.good .niche-arch {
+  aspect-ratio: 1 / 0.82;
 }
 
 .good .niche-arch img,
@@ -6379,28 +6484,30 @@ button.niche:active .niche-arch {
 }
 
 .good-name {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .good-state {
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: var(--gold-300);
 }
 
 .shelf-empty {
   display: grid;
   justify-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   max-width: 18rem;
-  margin: 1rem auto;
+  margin: 0.75rem auto;
+  padding-bottom: 0.8rem;
   text-align: center;
   color: var(--foam);
-  font-size: 1.15rem;
+  background: var(--ledge) 50% 100% / 100% 45% no-repeat;
 }
 
 .shelf-empty .niche-arch {
+  width: min(100%, 10rem);
   background: var(--rock-2);
   border-style: dashed;
   border-color: var(--rock-4);
@@ -6419,7 +6526,7 @@ button.niche:active .niche-arch {
   stroke-linejoin: round;
 }
 
-/* Power pictures: each breath frozen mid-stream, inked like everything drawn. */
+/* Fallback drawings (used only when a painted picture is missing). */
 .power-icon .flame,
 .breath .flame {
   stroke: var(--ink);
@@ -6469,52 +6576,110 @@ button.niche:active .niche-arch {
   stroke-linecap: round;
 }
 
-/* The buy sheet: held up over the dimmed market like a dragon card. */
+img.power-icon {
+  object-fit: contain;
+}
+
+svg.cloth path {
+  fill: var(--rock-4);
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+svg.cloth .fold {
+  fill: none;
+  stroke: var(--rock-2);
+}
+
+/* The buy sheet: a layer that rises from the bottom, under Oma's strip (beside her pane on iPad
+   landscape), so she, her line and the wallet stay in view. Title, speaker, ✕ and the gold button
+   all sit inside it. */
 .buy-view {
   position: absolute;
   inset: 0;
   z-index: 4;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  justify-items: center;
-  gap: 1rem;
-  padding: calc(4.75rem + var(--safe-top)) 1.25rem calc(1.25rem + var(--safe-bottom));
 }
 
-.buy-room {
-  position: relative;
-  width: 100%;
-  min-height: 0;
-  display: grid;
-  place-items: center;
-  container-type: size;
+.market[data-keeper='top'] .buy-view {
+  top: var(--keep-b, 0px);
+}
+
+.market[data-keeper='side'] .buy-view {
+  left: var(--keep-r, 0px);
+}
+
+.buy-shade {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(4 28 34 / 0.72);
+  animation: card-dim 260ms var(--ease-out) both;
 }
 
 .buy {
-  width: min(100cqi, 25rem, 100cqh * 5 / 6);
-  aspect-ratio: 5 / 6;
-  container-type: inline-size;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(100%, 46rem);
+  max-height: calc(100% - 0.75rem);
+  overflow-y: auto;
+  scrollbar-width: none;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto auto;
-  gap: 0.25em;
-  padding: 6cqi;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas: 'head head' 'win side';
+  gap: 0.75rem 1.1rem;
+  padding: 0.9rem 1.1rem calc(1.1rem + var(--safe-bottom));
   border: var(--outline) solid var(--ink);
-  border-radius: var(--radius-plaque);
+  border-bottom: 0;
+  border-radius: var(--radius-plaque) var(--radius-plaque) 0 0;
   background: var(--glass);
   color: var(--ink);
-  font-size: 5.6cqi;
-  text-align: center;
   box-shadow:
     inset 0 0 0 3px var(--gold-300),
     inset 0 0 0 6px var(--gold-600),
-    0 10px 24px rgb(0 0 0 / 0.5);
-  animation: rise 420ms var(--ease-settle) both;
+    0 -8px 24px rgb(0 0 0 / 0.45);
+  transform: translateX(-50%);
+  animation: sheet-up 380ms var(--ease-out) both;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translate(-50%, 100%);
+  }
+}
+
+.buy-head {
+  grid-area: head;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.buy-title {
+  flex: 1;
+  display: grid;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.buy-title small {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.buy-head .speak,
+.buy-close {
+  width: 2.6rem;
+  height: 2.6rem;
 }
 
 .buy-window {
+  grid-area: win;
   position: relative;
-  min-height: 0;
-  margin-bottom: 0.4em;
+  aspect-ratio: 1 / 0.86;
   border: var(--outline) solid var(--ink);
   border-radius: 999px 999px 18px 18px;
   background: var(--rock-3);
@@ -6523,7 +6688,6 @@ button.niche:active .niche-arch {
 }
 
 .buy-window > img,
-.buy-window > .cloth,
 .buy-window .dragon-pic {
   position: absolute;
   inset: 8% 6% 4%;
@@ -6533,34 +6697,53 @@ button.niche:active .niche-arch {
   object-position: 50% 100%;
 }
 
-.buy-window > .cloth {
+.buy-window > svg.cloth {
+  position: absolute;
   inset: 18% 20% 6%;
   width: 60%;
   height: 76%;
 }
 
-.buy-name {
+.buy-side {
+  grid-area: side;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4em;
-  font-weight: 700;
-  line-height: 1.15;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  min-width: 0;
 }
 
 .buy-price {
   display: flex;
-  justify-content: center;
-  min-height: 1.6em;
+  align-items: center;
+  min-height: 1.8rem;
+  font-size: 1.1rem;
+  line-height: 1.35;
   color: var(--ink-soft);
+}
+
+.buy-price .price {
+  font-size: 1.15rem;
+}
+
+.buy-price .price .gem-pic {
+  width: 1.35rem;
+  height: 1.35rem;
 }
 
 .buy-actions {
   display: grid;
   justify-items: center;
-  gap: 0.5rem;
-  width: min(100%, 25rem);
-  position: relative;
+  gap: 0.3rem;
+}
+
+.buy-actions .btn-gold {
+  min-height: 3.1rem;
+  font-size: 1.25rem;
+}
+
+.buy-actions .reward-home {
+  color: var(--ink);
 }
 
 /* The armor reveal: the plain dragon gives way, the armored one settles in lit gold from below. */
@@ -6599,14 +6782,22 @@ button.niche:active .niche-arch {
   }
 }
 
-/* A square host exactly over the picture's canvas, so the breath leaves its mouth. */
+/* The power preview: a square host over the picture's canvas, the dragon stepped away from the
+   side its mouth faces, so the breath stays inside the niche. */
 .breath-host {
   position: absolute;
-  left: 50%;
   bottom: 4%;
-  height: 88%;
+  height: 72%;
   aspect-ratio: 1;
   transform: translateX(-50%);
+}
+
+.breath-host[data-faces='left'] {
+  left: 64%;
+}
+
+.breath-host[data-faces='right'] {
+  left: 36%;
 }
 
 .buy-window .breath-host .dragon-pic {
@@ -6624,6 +6815,33 @@ button.niche:active .niche-arch {
   pointer-events: none;
 }
 
+.breath-paint {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: breath-out 1200ms var(--ease-out) both;
+}
+
+@keyframes breath-out {
+  0% {
+    transform: scale(0.08, 0.35);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1, 1);
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.12, 0.92);
+    opacity: 0;
+  }
+}
+
+/* Fallback breath shapes (a painted stream is missing). */
 .breath .flame {
   stroke-width: 0.8;
   transform-box: fill-box;
@@ -6775,52 +6993,73 @@ button.niche:active .niche-arch {
   }
 }
 
-/* The Home counter opens the market. */
-.counter-shop {
-  font: inherit;
-  font-weight: 700;
-  transition: transform 120ms var(--ease-out);
-}
-
-.counter-shop:active {
-  transform: translateY(2px);
-}
-
-/* Phone: Oma smaller beside her plaque; the spelled-out sign stays on bigger screens. */
+/* Phone: the same order, tighter; the sheet stacks picture over price. */
 @media (max-width: 699px) {
   .market.grotto {
-    gap: 0.7rem;
-    padding-top: 1rem;
-  }
-
-  .market-keeper {
-    grid-template-columns: 6.5rem 1fr;
-  }
-
-  .market-say p {
-    font-size: 1.02rem;
+    gap: 0.6rem;
+    padding-top: 0.75rem;
   }
 
   .shop-long {
     display: none;
   }
 
+  .shop-title {
+    font-size: 1.3rem;
+  }
+
+  .market-keeper {
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+
+  .oma {
+    height: 8rem;
+  }
+
+  .oma .sprite,
+  .oma > img {
+    width: 8.8rem;
+  }
+
+  .market-say {
+    margin-bottom: 0.6rem;
+  }
+
+  .market-say p {
+    font-size: 1rem;
+  }
+
+  .market-tab {
+    padding-inline: 0.35rem 0.6rem;
+    font-size: 0.95rem;
+  }
+
   .market-tab img,
   .market-tab .power-icon {
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .goods {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem 0.5rem;
+  }
+
+  .good-name {
+    font-size: 0.85rem;
   }
 
   .armor-row {
     grid-template-columns: 1fr;
+    background-size: 100% 34%;
   }
 
   .armor-who {
-    grid-template-columns: 5.5rem 1fr;
+    grid-template-columns: 4.5rem 1fr;
     grid-template-rows: auto auto;
     justify-items: start;
-    text-align: left;
     column-gap: 0.6rem;
+    text-align: left;
   }
 
   .armor-who .niche-arch {
@@ -6834,197 +7073,96 @@ button.niche:active .niche-arch {
   .armor-meta {
     align-self: start;
   }
+
+  .buy {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'head' 'win' 'side';
+    gap: 0.6rem;
+  }
+
+  .buy-window {
+    aspect-ratio: auto;
+    height: min(15rem, 38dvh);
+  }
+
+  .buy-title {
+    font-size: 1.25rem;
+  }
 }
 
-/* iPad landscape: Oma, sign and wallet on the left; the shelves on the right. */
+/* iPad landscape: Oma, the sign and the wallet on the left; tabs and shelf on the right. */
 @media (min-width: 900px) and (orientation: landscape) {
   .market.grotto {
-    grid-template-columns: minmax(17rem, 0.85fr) 1.15fr;
-    grid-template-rows: auto minmax(0, 1fr);
-    grid-template-areas: 'top tabs' 'keeper shelf';
+    grid-template-columns: minmax(16rem, 0.8fr) 1.2fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: 'top tabs' 'keeper shelf' 'keeper shelf';
     column-gap: 2rem;
     padding-inline: max(1.5rem, (100% - 72rem) / 2);
   }
 
+  .shop-long {
+    display: none;
+  }
+
   .market-keeper {
     grid-template-columns: 1fr;
-    align-content: end;
+    align-self: end;
     padding-bottom: 1.5rem;
   }
 
   .oma {
-    width: min(100%, 22rem);
-    justify-self: center;
+    height: min(18rem, 42dvh);
+  }
+
+  .oma .sprite,
+  .oma > img {
+    width: min(19.5rem, 46dvh);
+  }
+
+  .market-say {
+    margin-bottom: 0;
   }
 
   .market-say::before {
     left: 2rem;
-    top: -0.75rem;
+    top: -0.7rem;
     bottom: auto;
     transform: rotate(135deg);
   }
+
+  .goods {
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  }
+
+  .armor-row {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+
+  .armor-step .price {
+    padding: 0 0.35rem 0 0.45rem;
+    font-size: 0.85rem;
+  }
+
+  .armor-step .price .gem-pic {
+    width: 1rem;
+    height: 1rem;
+  }
 }
 
-/* Fixes after the first look (2026-12-06). */
-.armor-who,
-.armor-step,
-.good {
-  padding: 0;
-  border: 0;
-  background: none;
-  -webkit-tap-highlight-color: transparent;
+/* ---------- Home and the dragon card additions (Part 22) ---------- */
+
+/* The Home counter opens the market. */
+.counter-shop {
+  font: inherit;
+  font-weight: 700;
+  transition: transform 120ms var(--ease-out);
 }
 
-.armor-step:active,
-.good:active,
-.armor-who:active {
+.counter-shop:active {
   transform: translateY(2px);
 }
 
-/* Goods sit on a dark rock ledge, so their names read over the busy wall. */
-.ledge {
-  padding: 0.75rem;
-  border: var(--outline) solid var(--ink);
-  border-radius: var(--radius-plaque);
-  background: rgb(4 28 34 / 0.68);
-  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
-}
-
-.armor-blank {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1.1;
-  border: var(--outline) solid var(--ink);
-  border-radius: 999px 999px 14px 14px;
-  background: var(--rock-2);
-  box-shadow: inset 0 10px 18px rgb(0 0 0 / 0.45);
-}
-
-/* Her sheets share one wide box (the anvil, a held-out hand): scale her up inside her column. */
-.market-keeper {
-  grid-template-columns: minmax(9rem, 38%) 1fr;
-}
-
-.oma {
-  overflow: visible;
-}
-
-.oma .sprite {
-  width: 136%;
-  margin-inline: -18%;
-}
-
-@media (max-width: 699px) {
-  .market-keeper {
-    grid-template-columns: 7.5rem 1fr;
-  }
-}
-
-/* The spelled-out sign only where the header has room: iPad portrait. */
-@media (orientation: landscape) {
-  .shop-long {
-    display: none;
-  }
-}
-
-@media (min-width: 900px) and (orientation: landscape) {
-  .market-keeper {
-    grid-template-columns: 1fr;
-    align-self: end;
-  }
-
-  .oma {
-    width: min(100%, 21rem, (100dvh - 21rem) * 1.1);
-  }
-}
-
-/* Each step is its own little niche; only the picture inside gets the silhouette filter. */
-.armor-niche {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1.1;
-  border: var(--outline) solid var(--ink);
-  border-radius: 999px 999px 14px 14px;
-  background: var(--rock-3);
-  box-shadow: inset 0 10px 18px rgb(0 0 0 / 0.45);
-  overflow: hidden;
-}
-
-.armor-niche > img,
-.armor-niche > .cloth {
-  position: absolute;
-  inset: 12% 5% 4%;
-  width: 90%;
-  height: 84%;
-  object-fit: contain;
-  object-position: 50% 100%;
-}
-
-.armor-niche > .cloth {
-  inset: 22% 14% 6%;
-  width: 72%;
-  height: 72%;
-}
-
-.armor-step[data-state='owned'] .armor-niche {
-  background: var(--rock-4);
-  box-shadow:
-    inset 0 0 0 3px var(--gold-300),
-    inset 0 0 0 6px var(--gold-600),
-    inset 0 10px 18px rgb(0 0 0 / 0.3);
-}
-
-.armor-step[data-state='next'] .armor-niche {
-  background: var(--rock-4);
-}
-
-.armor-step[data-state='later'] .armor-niche {
-  background: var(--rock-2);
-}
-
-.armor-step[data-state='later'] .armor-niche > img {
-  filter: brightness(0) opacity(0.35);
-}
-
-.shelf-empty .niche-arch {
-  width: min(100%, 12rem);
-}
-
-@media (max-width: 699px) {
-  .goods {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  /* Her line gets the plaque's full width; the speaker sits under it. */
-  .market-say {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.35rem;
-    padding: 0.6rem 0.7rem 0.55rem 0.8rem;
-  }
-
-  .market-say .speak {
-    align-self: flex-end;
-    width: 2.4rem;
-    height: 2.4rem;
-  }
-}
-
-/* The breath may leave the niche: it flies over the card. */
-.buy[data-shelf='powers'] .buy-window {
-  overflow: visible;
-}
-
-.buy {
-  font-size: 6.2cqi;
-}
-
-.armor-step-tag {
-  white-space: nowrap;
-}
-
-/* The card's quiet actions (Part 22: armor on or off, the guard) wrap in one row under its gold button. */
+/* The card's quiet actions (armor on or off, the guard) wrap in one row under its gold button. */
 .card-quiet {
   display: flex;
   flex-wrap: wrap;
@@ -7041,11 +7179,15 @@ button.niche:active .niche-arch {
   font-weight: 700;
 }
 
-/* The hoard chamber (Part 22): with a guard or things in their spots the scene is wider. */
+/* The hoard chamber: with a guard or things in their spots the scene is wider. */
 @media (min-width: 700px) {
   .hoard-scene[data-wide] {
     width: min(100%, 46rem);
   }
+}
+
+.hoard-scene[data-wide] svg {
+  overflow: visible;
 }
 
 .guard-body {
@@ -7053,319 +7195,77 @@ button.niche:active .niche-arch {
   transform-origin: 50% 100%;
 }
 
-.hoard-scene[data-wide] svg {
-  overflow: visible;
+/* No child may widen the market's column past the screen: the track and the tabs can shrink,
+   and the sign's title gives way before the wallet does. */
+.market.grotto {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-/* ---------- Drachenmarkt: finish review fixes (2026-12-06) ---------- */
-
-/* The buy sheet opens below Oma Gischt (beside her pane on iPad landscape): she, her line and
-   the wallet stay lit, so her laugh or hand-over and the flying crystals are seen. */
-.market[data-keeper='top'] .buy-view {
-  top: var(--keep-b, 0px);
-  padding-top: 0.75rem;
+.market-tabs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.market[data-keeper='side'] .buy-view {
-  left: var(--keep-r, 0px);
-  padding-top: calc(1.25rem + var(--safe-top));
-}
-
-.market .buy-view .card-close {
-  top: 0.75rem;
-}
-
-/* Oma at about a third of the width on iPad portrait: her sheets share a wide frame (the anvil,
-   a held-out hand), so the figure is scaled inside her column, never the column itself. */
-@media (min-width: 700px) and (orientation: portrait) {
-  .market-keeper {
-    grid-template-columns: minmax(9rem, 40%) 1fr;
-  }
-
-  .oma .sprite {
-    width: 182%;
-    margin-inline: -41%;
-  }
-}
-
-.oma .sprite {
-  pointer-events: none;
-}
-
-/* The spelled-out sign wraps before the painted lantern and keeps a shadow behind it. */
-.shop-name {
-  max-width: 24rem;
-}
-
-.shop-long,
-.shop-title,
-.lair-group h2 {
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.85), 0 0 8px rgb(0 0 0 / 0.5);
-}
-
-/* Sheet title: the thing on one line, the dragon it is for on its own line. */
-.buy-title {
-  display: grid;
-  justify-items: center;
-}
-
-.buy-title small {
-  font-size: 0.72em;
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-
-/* The forging anvil fills the window like every other state. */
-.buy-window > img.cloth {
-  inset: 8% 6% 4%;
-  width: 88%;
-  height: 88%;
-}
-
-.armor-niche > img.cloth {
-  inset: 14% 6% 4%;
-  width: 88%;
-  height: 82%;
-}
-
-.armor-step[data-state='later'] .armor-niche > img.cloth {
-  filter: brightness(0.5) saturate(0.4);
-  opacity: 0.6;
-}
-
-/* Painted power pictures and the Kräfte tab. */
-img.power-icon {
-  object-fit: contain;
-}
-
-/* The preview stays inside the niche: the dragon steps away from the side its mouth faces. */
-.buy[data-shelf='powers'] .buy-window {
-  overflow: hidden;
-}
-
-.buy-window .breath-host {
-  height: 72%;
-}
-
-.buy-window .breath-host[data-faces='left'] {
-  left: 64%;
-}
-
-.buy-window .breath-host[data-faces='right'] {
-  left: 36%;
-}
-
-/* The painted breath grows out of the mouth and fades. */
-.breath-paint {
-  transform-box: fill-box;
-  transform-origin: 0% 50%;
-  animation: breath-out 1200ms var(--ease-out) both;
-}
-
-@keyframes breath-out {
-  0% {
-    transform: scale(0.08, 0.35);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  60% {
-    transform: scale(1, 1);
-  }
-  82% {
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1.12, 0.92);
-    opacity: 0;
-  }
-}
-
-/* Goods stand on a carved rock ledge (painted), their names on its dark front face. */
-:root {
-  --ledge: url('/img/goods/ledge.webp');
-}
-
-.ledge {
-  padding: 0;
-  border: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.armor-row {
-  padding: 0 0.35rem 0.6rem;
-  border: 0;
-  border-radius: 0;
-  background: var(--ledge) 50% 100% / 100% 58% no-repeat;
-  box-shadow: none;
-}
-
-.good {
-  position: relative;
-  isolation: isolate;
-  padding-bottom: 0.55rem;
-}
-
-.good::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  left: -0.45rem;
-  right: -0.45rem;
-  bottom: 0;
-  height: 52%;
-  background: var(--ledge) 50% 100% / 100% 100% no-repeat;
-}
-
-.armor-name,
-.good-name {
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.7);
-}
-
-.shelf-empty {
-  padding-bottom: 1rem;
-  background: var(--ledge) 50% 100% / 100% 45% no-repeat;
-}
-
-/* The sheet's type follows the card's own width (the room can be much wider than the card). */
-.buy {
-  font-size: calc(min(100cqi, 25rem, 100cqh * 5 / 6) * 0.062);
-}
-
-@media (min-width: 700px) and (orientation: portrait) {
-  .oma .sprite {
-    width: 165%;
-    margin-inline: -32.5%;
-  }
-}
-
-/* ---------- Drachenmarkt: second review round (2026-12-06) ---------- */
-
-/* Only the sheet's ✕ closes it; the page's back arrow rests while a sheet is open. */
-.market:has(.buy-view) .market-back {
-  opacity: 0.35;
-  box-shadow: none;
-}
-
-/* iPad portrait (the child's usual posture): the sheet fills the band under Oma Gischt as a wide
-   card, the thing big on the left, its name and price on the right. */
-@media (min-width: 700px) and (orientation: portrait) {
-  .market[data-keeper='top'] .buy {
-    width: min(100cqi, 44rem);
-    height: min(100cqh, 30rem);
-    aspect-ratio: auto;
-    grid-template-columns: 1.25fr 1fr;
-    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
-    column-gap: 0.75em;
-    align-items: center;
-    font-size: calc(min(100cqi, 44rem) * 0.045);
-    padding: 1.1rem;
-  }
-
-  .market[data-keeper='top'] .buy-window {
-    grid-column: 1;
-    grid-row: 1 / -1;
-    align-self: stretch;
-    margin: 0;
-  }
-
-  .market[data-keeper='top'] .buy-name {
-    grid-column: 2;
-    grid-row: 2;
-    flex-direction: column;
-  }
-
-  .market[data-keeper='top'] .buy-price {
-    grid-column: 2;
-    grid-row: 3;
-  }
-
-  .market[data-keeper='top'] .buy-actions {
-    width: min(100%, 44rem);
-  }
-}
-
-/* Small labels on the painted ledge sit on a calm dark plate, never on its mottled texture. */
-.armor-meta,
-.good-state,
-.armor-step-tag {
-  padding: 0.05rem 0.45rem;
-  border-radius: 8px;
-  background: rgb(4 28 34 / 0.82);
-}
-
-.good-name,
-.armor-name {
-  padding: 0 0.4rem;
-  border-radius: 8px;
-  background: rgb(4 28 34 / 0.7);
-}
-
-.armor-step[data-state='next'] .armor-step-tag {
-  padding: 0;
-  background: none;
-}
-
-/* iPad landscape: steps get room, labels stay apart. */
-@media (min-width: 900px) and (orientation: landscape) {
-  .armor-steps {
-    gap: 0.7rem;
-  }
-
-  .armor-step-tag {
-    font-size: 0.78rem;
-  }
-}
-
-/* Four steps always fit their row: columns may shrink below a label's width. */
-.armor-steps {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.armor-step-tag {
-  max-width: 100%;
-  overflow: hidden;
-}
-
-@media (min-width: 900px) and (orientation: landscape) {
-  .armor-steps {
-    gap: 0.55rem;
-  }
-
-  .armor-step-tag {
-    padding-inline: 0.3rem;
-  }
-}
-
-.armor-step[data-state='next'] .armor-step-tag {
-  overflow: visible;
-}
-
-/* A step never grows past its column (the price pill used to widen the next step's niche). */
-.armor-steps > li,
-.armor-step {
+.market-tab {
   min-width: 0;
 }
 
-.armor-niche {
-  max-width: 100%;
+.market-tab span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shop-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (min-width: 900px) and (orientation: landscape) {
-  .armor-step .price {
-    padding: 0 0.35rem 0 0.45rem;
-    font-size: 0.85rem;
+  .market.grotto {
+    grid-template-columns: minmax(20rem, 0.9fr) minmax(0, 1.2fr);
+  }
+}
+
+@media (max-width: 699px) {
+  /* Words, not pictures, in the phone's tabs: all three fit whole. */
+  .market-tab img,
+  .market-tab .power-icon {
+    display: none;
   }
 
-  .armor-step .price .gem-pic {
-    width: 1rem;
-    height: 1rem;
+  .market-tab {
+    padding-inline: 0.5rem;
+  }
+}
+
+/* iPad landscape: the top bar spans both panes; Oma's pane on the left, tabs and shelf right. */
+@media (min-width: 900px) and (orientation: landscape) {
+  .market.grotto {
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: 'top top' 'keeper tabs' 'keeper shelf';
+  }
+}
+
+/* Long German nouns break with a hyphen inside their niche (Kapitäns-kissen). */
+.good-name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .market-tab {
+    gap: 0.3rem;
+    padding-inline: 0.35rem 0.6rem;
+    font-size: 0.95rem;
   }
 
-  .armor-meta {
-    white-space: nowrap;
-    font-size: 0.82rem;
+  .market-tab img,
+  .market-tab .power-icon {
+    width: 1.6rem;
+    height: 1.6rem;
   }
 }

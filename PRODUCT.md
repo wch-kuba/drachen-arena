@@ -14,7 +14,7 @@ Vite + Preact + TypeScript + `vite-plugin-pwa` (service worker precaches everyth
 
 ## Users
 
-- **Primary: one child in Klasse 2** at a German primary school. Not a native-level German speller yet. Plays alone, mostly on an iPad (sometimes an iPhone), in short sessions at home. Reads simple German; all child-facing UI is in German.
+- **Primary: one child in Klasse 2** at a German primary school. Age 6–7 per the parent (2026-12-06), who also said the UI need not be oversized: normal-size type and targets are fine where density helps (the Drachenmarkt). Not a native-level German speller yet. Plays alone, mostly on an iPad (sometimes an iPhone), in short sessions at home. Reads simple German; all child-facing UI is in German.
 - **Secondary: the parent.** Adds words, imports lists, checks progress and problem words, keeps the material aligned with what school is covering right now. Uses a separate parent mode inside the same installed app.
 
 ## Product Purpose

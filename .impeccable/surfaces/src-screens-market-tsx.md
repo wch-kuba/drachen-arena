@@ -20,7 +20,7 @@ OWN-WORLD: The Drachenhort world unchanged: the market's painted inner wall (she
 
 STORY: The child opens the market from Home (counter or the chamber), Oma Gischt greets him by name, he picks a shelf, taps a thing, sees price against his crystals, buys with the gold button, watches the crystals fly and Oma laugh or hand it over, and finds the thing on Home or his dragon's card.
 
-FIRST VIEWPORT: Top: back button, the shop sign. Oma Gischt (sprite, about a third of the width on iPad portrait) at left with her speech plaque to her right; the wallet plaque under the plaque. Below: three big shelf tabs (picture + word) and the open shelf filling the rest, scrolling inside itself. iPad landscape: Oma, sign, plaque and wallet in the left pane, tabs and shelf in the right. Phone: Oma smaller beside the plaque, tabs as a row of three. The buy sheet rises over the dimmed market with the one gold button at its bottom.
+FIRST VIEWPORT (revised 2026-12-06 after the parent's look: goods lead): slim top bar (back, the shop sign, the wallet at right); a compact strip with Oma Gischt (about 10rem tall, animated) and her speech plaque; slim pill tabs (picture + word; words only on phones); the shelf fills the rest and scrolls (several rows on iPad portrait). The buy sheet is a bottom layer under Oma's strip with title, speaker, ✕ and the gold button inside it. iPad landscape: the top bar spans both panes, Oma's pane left, tabs and shelf right. Normal-size type and targets.
 
 FORM: seed: none (pinned) – the layout was pinned in /impeccable shape and confirmed by the user ("Yes, build it"): "Oma Gischt with her speech plaque on top, the wallet plaque, then 3 big shelf tabs (picture + word: Rüstung, Hort, Kräfte), one shelf at a time".
 

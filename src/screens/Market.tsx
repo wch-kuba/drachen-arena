@@ -85,21 +85,19 @@ export function Market({ profile, onChange, onBack, shelf: first = 'armor', hasA
           <IconBack />
         </button>
         <ShopSign />
+        <span class="plaque counter market-wallet" ref={wallet} aria-label={`${M.wallet}: ${profile.crystals}`}>
+          <GemPic />
+          {profile.crystals}
+        </span>
       </header>
 
       <section class="market-keeper" aria-label={M.keeper} ref={keeper}>
         <div class="oma">
           <Sprite name={clip} loop={clip === 'oma-idle' || clip === 'oma-forge'} fallback="oma/oma" class="oma-sprite" onEnd={() => setClip('oma-idle')} />
         </div>
-        <div class="market-talk">
-          <div class="plaque market-say">
-            <p>{line.show}</p>
-            <Speak text={line.say} />
-          </div>
-          <span class="plaque counter market-wallet" ref={wallet} aria-label={`${M.wallet}: ${profile.crystals}`}>
-            <GemPic />
-            {profile.crystals}
-          </span>
+        <div class="plaque market-say">
+          <p>{line.show}</p>
+          <Speak text={line.say} />
         </div>
       </section>
 
@@ -477,27 +475,27 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
 
   return (
     <div class="buy-view" role="dialog" aria-modal="true" aria-label={name}>
-      <button type="button" class="card-shade" aria-label={M.close} tabIndex={-1} onClick={onClose} />
-      <button type="button" class="btn-round card-close" aria-label={M.close} onClick={onClose}>
-        <IconClose />
-      </button>
-      <div class="buy-room">
-        <div class="buy" data-shelf={pick.shelf}>
-          <span class="buy-window" ref={windowEl} data-done={done ? '' : undefined}>
-            {picture}
+      <button type="button" class="buy-shade" aria-label={M.close} tabIndex={-1} onClick={onClose} />
+      {/* A layer that rises from the bottom; everything it needs (title, speaker, ✕, the gold
+          button) sits inside it, nothing on its edges. */}
+      <div class="buy" data-shelf={pick.shelf}>
+        <header class="buy-head">
+          <span class="buy-title">
+            {name}
+            {sub && <small>{sub}</small>}
           </span>
-          <span class="buy-name">
-            <span class="buy-title">
-              {name}
-              {sub && <small>{sub}</small>}
-            </span>
-            <Speak text={sayName} />
-          </span>
+          <Speak text={sayName} />
+          <button type="button" class="btn-round buy-close" aria-label={M.close} onClick={onClose}>
+            <IconClose />
+          </button>
+        </header>
+        <span class="buy-window" ref={windowEl} data-done={done ? '' : undefined}>
+          {picture}
+        </span>
+        <div class="buy-side">
           <span class="buy-price">
             {done ? M.owned : state === 'buy' || state === 'missing' ? <Price n={price!} /> : state === 'placed' ? M.placed : state === 'inUse' ? M.inUse : state === 'owned' ? M.owned : state === 'forging' ? M.forgingSay : M.allDoneSay}
           </span>
-        </div>
-      </div>
       <div class="buy-actions">
         <button type="button" class="btn-gold" disabled={!done && (state === 'missing' || state === 'placed' || state === 'inUse')} onClick={action}>
           {label}
@@ -519,6 +517,8 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
             {M.takeAway}
           </button>
         )}
+      </div>
+        </div>
       </div>
       {flying.map((f) => (
         <span class="fly-gem" style={{ left: `${f.x}px`, top: `${f.y}px`, '--dx': `${f.dx}px`, '--dy': `${f.dy}px`, animationDelay: `${f.delay}ms` }}>

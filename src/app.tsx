@@ -5,6 +5,7 @@ import { SEED } from './content/seed.ts'
 import { ARENA } from './content/arena-words.ts'
 import { GameProvider, useGame } from './engine/game.tsx'
 import { arenaOpen, eggKind, goalFill, goalLeft, goalOf, isUnlocked, nextLand, pickDragon, STAGES, stepDue, UNLOCK_ORDER } from './engine/rewards.ts'
+import { earned } from './engine/market.ts'
 import { atmosphereHere } from './engine/sfx.ts'
 import { emptyProfile, saveProfile } from './engine/storage.ts'
 import type { Dragon, Profile } from './engine/types.ts'
@@ -141,6 +142,7 @@ function HomeScreen() {
     <Home
       name={p.childName}
       crystals={p.crystals}
+      pile={earned(p)}
       on={on}
       goalFill={goalFill(p)}
       isOpen={(l) => isUnlocked(p, l)}
@@ -268,6 +270,7 @@ const demoHome = (p: Profile) => (
   <Home
     name={p.childName}
     crystals={p.crystals}
+    pile={earned(p)}
     on={homeGoal(p).on}
     goalFill={goalFill(p)}
     isOpen={(l) => isUnlocked({ ...p, unlockedWorlds: ['mehrzahl', 'luecke'] }, l)}

@@ -52,13 +52,13 @@ A round brings about 30–40 crystals.
 - [x] This file, PLAN.md, PRODUCT.md › Rewards (shop decision, "nothing is ever taken away" reworded), 6b note "reversed".
 
 ### Engine and content
-- [ ] `Profile`: optional `spent`, `owned` (lair items, powers), `armor` (per dragon: step bought, worn or not), `lair` (spot → item), `breath` (active power). No storage migration (all optional).
-- [ ] `src/content/market.ts`: lair items (spot, price), powers (price), `ARMOR_PRICES`.
+- [x] `Profile`: optional `spent`, `owned` (lair items, powers), `armor` (per dragon: step bought, worn or not), `lair` (spot → item), `breath` (active power). No storage migration (all optional).
+- [x] `src/content/market.ts`: lair items (spot, price), powers (price), `ARMOR_PRICES`.
 - [ ] Child-facing names in `strings.ts` (with the screens; independent AI review of the German).
-- [ ] `src/engine/market.ts`: `earned`, `canBuy` / `buy`, `canBuyArmor` / `buyArmor` (grown, next step, art exists), `wearArmor`, `place` (lair spot), `setBreath`. Pure functions, like `rewards.ts`.
-- [ ] Home pile sized by `earned`, not `crystals`.
-- [ ] `merge.ts`: lead by `earned`, join `owned`, max armor step per dragon. Tests.
-- [ ] Tests: buying never touches `goalCrystals`, dragons or lands; can't buy without enough crystals, twice, or out of order; armor only for grown dragons with art; the existing rewards tests unchanged.
+- [x] `src/engine/market.ts`: `earned`, `canBuy` / `buy`, `canBuyArmor` / `buyArmor` (grown, next step, art exists), `wearArmor`, `place` (lair spot), `setBreath`. Pure functions, like `rewards.ts`.
+- [x] Home pile sized by `earned`, not `crystals`.
+- [x] `merge.ts`: lead by `earned`, join `owned`, max armor step per dragon. Tests.
+- [x] Tests: buying never touches `goalCrystals`, dragons or lands; can't buy without enough crystals, twice, or out of order; armor only for grown dragons with art; the existing rewards tests unchanged.
 
 ### Art (ask before spending)
 - [ ] `scripts/gen-images.ts`: drop `input_fidelity` (flare rejects it, so every ref-based job failed). Add groups `armor` (`<dragon>-step<n>`, from the dragon reference, flare) and `lair` (items).

@@ -6,6 +6,8 @@ import { ArenaMouth, CaveMouth, GemPic, HoardScene, IconMusic, IconSoundOff, Ico
 interface Props {
   name: string
   crystals: number
+  /** Crystals ever earned (Part 22): the pile grows with these, so buying never shrinks it. */
+  pile?: number
   /** The goal on the hoard: the dragon being fed, the egg, or the newest dragon with the egg. */
   on: OnHoard
   /** How full the goal is, 0..1: the egg cracks, the fed dragon glows when it is close. */
@@ -38,7 +40,7 @@ const PATH =
     return ` S${x} ${y - 60} ${x} ${y}`
   }).join('')
 
-export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena }: Props) {
+export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena }: Props) {
   // The path's ends sit on the first and last mouth centers, measured, so its bends stay on
   // the mouths whatever the labels' height (seven lands since Part 15).
   const landsRef = useRef<HTMLDivElement>(null)
@@ -87,7 +89,7 @@ export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint,
         </header>
 
         <div class="hoard-scene">
-          <HoardScene size={Math.min(1, crystals / 1000)} on={on} fill={goalFill} tappable />
+          <HoardScene size={Math.min(1, pile / 1000)} on={on} fill={goalFill} tappable />
         </div>
 
         <p class="home-caption">

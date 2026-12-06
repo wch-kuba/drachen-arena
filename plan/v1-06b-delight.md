@@ -4,7 +4,7 @@
 
 ← [Back to plan](../PLAN.md)
 
-Chosen 2026-11-16 with the user from a list of reward ideas. Parked for later: hoard treasures at crystal milestones, glowing grottos (Leitner progress per land), badges, welcome-back greeting, Urkunde per land, finale when all 12 are grown. Rejected: streaks / daily bonus (loss pressure), shop (spends crystals), random loot, timed challenges, dragon on the exercise screens (decided against in Part 7).
+Chosen 2026-11-16 with the user from a list of reward ideas. Parked for later: hoard treasures at crystal milestones, glowing grottos (Leitner progress per land), badges, welcome-back greeting, Urkunde per land, finale when all 12 are grown. Rejected: streaks / daily bonus (loss pressure), shop (spends crystals; reversed 2026-12-06, see [Part 22](v1-22-drachenmarkt.md)), random loot, timed challenges, dragon on the exercise screens (decided against in Part 7).
 
 All screen work goes through `/impeccable`. Dragons stay cool, not cute (DESIGN.md › Dragons). Built 2026-11-16 on `feat/living-dragons`; what each piece looks like is in DESIGN.md (Dragon cards, Almost there, Perfect round, Drachenflug).
 

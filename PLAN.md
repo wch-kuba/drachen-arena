@@ -44,6 +44,11 @@ Product facts live in [PRODUCT.md](PRODUCT.md).
 - [ ] **Part 20 – Backend & sync** → [plan/v1-20-backend-sync.md](plan/v1-20-backend-sync.md)
   Laravel + Filament backend: the app registers itself, the admin sets a login, the child's crystals, dragons and progress follow them to every device.
 
+## v1.3 – Drachenmarkt
+
+- [ ] **Part 22 – Drachenmarkt** → [plan/v1-22-drachenmarkt.md](plan/v1-22-drachenmarkt.md)
+  Spend crystals: 4 armor steps per grown dragon, things for the hoard chamber (incl. a Christmas tree), dragon powers. Goal, lands and pile untouched.
+
 ## v2 – Parent panel
 
 - [ ] **Part 9 – Parent mode & settings** → [plan/v2-09-parent-mode.md](plan/v2-09-parent-mode.md)

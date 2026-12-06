@@ -295,6 +295,11 @@ function arenaClips(): ArenaClip[] {
       oma('oma-forge', 'oma-forge', `She hammers the glowing armor piece on the anvil in a steady rhythm, two strong strikes, a few small gold sparks at each strike, the tip of her tongue sticking out in concentration. ${stay}`, true, 24),
       oma('oma-give', 'oma', `She leans forward to the right with a big gold-toothed grin, holds out one open hand as if handing over a treasure, gives a little bow; ${back}`, false, 16, 1500),
       oma('oma-notyet', 'oma', `She shakes her head kindly, wags one finger with a wink and counts on her fingers, as if saying "not yet, save a little more"; ${back}`, false, 16, 1800),
+      // Silly moves for the shop front's rotation (the parent's ask, 2026-12-06).
+      oma('oma-sneeze', 'oma', `The little hermit crab climbs out of her wild hair onto her long nose and pinches it; her eyes go cross-eyed behind the big spectacles, she wrinkles her nose and lets out a huge funny sneeze that makes her hair fly up, and the crab tumbles back into her hair; ${back}`, false, 16, 1800),
+      oma('oma-juggle', 'oma', `She lets go of the hammer handle and clumsily juggles three big pearls just above her head; one pearl bonks her on the head, she blinks and grins sheepishly, catches the pearls and leans on her hammer again; ${back}`, false, 16, 2000),
+      oma('oma-jig', 'oma', `She does a wobbly little jig in her big rubber boots, kicking one boot then the other, holding the hammer handle like a dance partner, the bell on her shawl jingling, her hair bouncing; she stays on the spot; ${back}`, false, 16, 2000),
+      oma('oma-fish', 'oma', `She pulls a small wriggling fish out of her apron pocket, holds it up and looks at it, puzzled, through her big spectacles while it flaps its tail, then shrugs and stuffs it back into the pocket; ${back}`, false, 16, 2000),
     ].filter((c): c is ArenaClip => !!c),
   )
   return list

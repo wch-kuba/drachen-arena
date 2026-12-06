@@ -129,6 +129,11 @@
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-12-02"
   },
+  "img/arena/oma-fish.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
   "img/arena/oma-forge.webp": {
     "model": "gemini-omni-1.2-flash",
     "prompt": "scripts/gen-flap.ts",
@@ -144,12 +149,27 @@
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-12-06"
   },
+  "img/arena/oma-jig.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-juggle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
   "img/arena/oma-laugh.webp": {
     "model": "gemini-omni-1.2-flash",
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-12-06"
   },
   "img/arena/oma-notyet.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-sneeze.webp": {
     "model": "gemini-omni-1.2-flash",
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-12-06"
@@ -1389,9 +1409,19 @@
     "prompt": "4fac0aa2c0c1",
     "made": "2026-11-16"
   },
+  "img/market/landscape-sign.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "ae4b72fd2d65",
+    "made": "2026-12-06"
+  },
   "img/market/landscape.webp": {
     "model": "gpt-image-2.6-flare",
     "prompt": "faeed86f4ce2",
+    "made": "2026-12-06"
+  },
+  "img/market/portrait-sign.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "ae4b72fd2d65",
     "made": "2026-12-06"
   },
   "img/market/portrait.webp": {

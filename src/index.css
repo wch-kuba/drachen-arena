@@ -5998,13 +5998,13 @@ button.niche:active .niche-arch {
    of the screen. Normal-size type and targets: the child is 6–7 and reads well enough. */
 
 :root {
-  --market-wall: url('/img/market/portrait.webp');
+  --market-wall: url('/img/market/portrait-sign.webp');
   --ledge: url('/img/goods/ledge.webp');
 }
 
 @media (orientation: landscape) {
   :root {
-    --market-wall: url('/img/market/landscape.webp');
+    --market-wall: url('/img/market/landscape-sign.webp');
   }
 }
 
@@ -6033,73 +6033,16 @@ button.niche:active .niche-arch {
   box-shadow: none;
 }
 
-.shop-sign {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-width: 0;
-}
 
-.shop-e {
-  width: 2.6rem;
-  height: 2.6rem;
-  flex: none;
-  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.4));
-}
 
-.shop-e-plate {
-  fill: var(--gold-500);
-  stroke: var(--ink);
-  stroke-width: 4;
-}
 
-.shop-e-rim {
-  fill: none;
-  stroke: var(--gold-300);
-  stroke-width: 2.5;
-}
 
-.shop-e-bars {
-  fill: var(--ink);
-}
 
-.shop-e-gem {
-  fill: var(--tq-300);
-  stroke: var(--ink);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-}
 
-.shop-name {
-  display: grid;
-  min-width: 0;
-}
 
-.shop-title {
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--gold-300);
-}
 
-.shop-long {
-  margin-top: 0.15rem;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 0.78rem;
-  color: var(--foam-soft);
-}
 
-.shop-long b {
-  color: var(--gold-300);
-}
 
-.shop-title,
-.shop-long {
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.85), 0 0 8px rgb(0 0 0 / 0.5);
-}
 
 .market-wallet {
   flex: none;
@@ -7000,13 +6943,7 @@ svg.cloth .fold {
     padding-top: 0.75rem;
   }
 
-  .shop-long {
-    display: none;
-  }
 
-  .shop-title {
-    font-size: 1.3rem;
-  }
 
   .market-keeper {
     grid-template-columns: 5rem minmax(0, 1fr);
@@ -7100,9 +7037,6 @@ svg.cloth .fold {
     padding-inline: max(1.5rem, (100% - 72rem) / 2);
   }
 
-  .shop-long {
-    display: none;
-  }
 
   .market-keeper {
     grid-template-columns: 1fr;
@@ -7216,11 +7150,6 @@ svg.cloth .fold {
   white-space: nowrap;
 }
 
-.shop-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 
 @media (min-width: 900px) and (orientation: landscape) {
   .market.grotto {
@@ -7461,29 +7390,10 @@ svg.cloth .fold {
   padding-bottom: calc(1.25rem + var(--safe-bottom));
 }
 
-.shop-front .shop-sign {
-  flex: none;
-  flex-direction: column;
-  gap: 0.35rem;
-  text-align: center;
-}
 
-.shop-front .shop-e {
-  width: 5.2rem;
-  height: 5.2rem;
-}
 
-.shop-front .shop-name {
-  justify-items: center;
-}
 
-.shop-front .shop-title {
-  font-size: 3.2rem;
-}
 
-.shop-front .shop-long {
-  font-size: 1rem;
-}
 
 /* Her line sits between the sign and her head, its tail pointing down at her. */
 .shop-front .market-say {
@@ -7536,9 +7446,6 @@ svg.cloth .fold {
   grid-template-areas: 'top' 'keeper' 'picks';
 }
 
-.market[data-view='shelves'] .shop-sign {
-  flex: 1;
-}
 
 .shelf-picks {
   grid-area: picks;
@@ -7626,21 +7533,8 @@ svg.cloth .fold {
 }
 
 @media (max-width: 699px) {
-  .shop-front .shop-e {
-    width: 3.8rem;
-    height: 3.8rem;
-  }
 
-  .shop-front .shop-title {
-    font-size: 2.4rem;
-  }
 
-  .shop-front .shop-long {
-    display: block;
-    font-size: 0.78rem;
-    white-space: normal;
-    max-width: 18rem;
-  }
 
   .shelf-pick {
     grid-template-columns: 6.5rem minmax(0, 1fr);
@@ -7678,10 +7572,6 @@ svg.cloth .fold {
   }
 }
 
-/* Shop front rows, pinned: sign, her line, her (the stage takes the rest), the gold button. */
-.shop-front > .shop-sign {
-  grid-row: 1;
-}
 
 .shop-front > .market-say {
   grid-row: 2;
@@ -7705,10 +7595,6 @@ svg.cloth .fold {
     column-gap: 2rem;
   }
 
-  .shop-front > .shop-sign {
-    grid-column: 1;
-    grid-row: 2;
-  }
 
   .shop-front > .market-say {
     grid-column: 1;
@@ -7749,5 +7635,32 @@ svg.cloth .fold {
     top: calc(50% - 0.5rem);
     bottom: auto;
     transform: rotate(-135deg);
+  }
+}
+
+/* The EDEKA sign is painted into her shop now: the shop front keeps the top band free for it. */
+.shop-front {
+  grid-template-rows: 15dvh auto minmax(0, 1fr) auto;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .shop-front {
+    grid-template-rows: 22dvh minmax(0, 1fr) auto auto minmax(0, 1fr);
+  }
+
+  .shop-front > .shop-stage {
+    grid-row: 2 / -1;
+  }
+}
+
+/* Shop front (portrait): nothing over the painted sign; the wallet sits just above the gold
+   button, next to what he will spend it on. */
+@media not ((min-width: 900px) and (orientation: landscape)) {
+  .market[data-view='shop'] .market-wallet {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: calc(1.25rem + var(--safe-bottom) + 3.4rem + 0.7rem);
+    transform: translateX(-50%);
   }
 }

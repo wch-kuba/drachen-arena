@@ -394,3 +394,7 @@ export const GOODS_PROMPTS: Record<string, string> = {
   'breath-lightning': 'Crackling gold lightning bolts shooting from the left edge to the right, branching and spreading toward the right. Only the lightning, no dragon, no mouth. Transparent background.',
   'breath-bubbles': 'A stream of turquoise sea bubbles flowing from the left edge to the right, small at the left and bigger toward the right, with white highlights. Only the bubbles, no dragon, no mouth. Transparent background.',
 }
+
+/** The EDEKA family joke painted into her shop (the parent's ask, 2026-12-06: in the picture, not as a UI logo). An edit of the picked inner wall. */
+export const MARKET_SIGN_PROMPT =
+  'Keep this exact picture: the same shelves, jars, nets, forge, colors, light and composition. Add only one thing: a big shop sign hanging from two ropes in the upper part of the picture, centred, a little below the very top edge, in the style of a German supermarket sign: a deep blue board with the word "EDEKA" in big, bold, bright yellow capital letters, and at its left end a big yellow rounded square with a bold blue capital letter E in it. It is Oma Gischt’s homemade version: painted on weathered driftwood planks, the paint a little chipped, a few small shells and a starfish on its corners. The letters read exactly E, D, E, K, A. It is part of the painting, in the same gouache style and thick dark-teal outlines, not a flat graphic. No other text anywhere.'

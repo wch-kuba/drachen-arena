@@ -1159,8 +1159,18 @@
     "w": 1536,
     "h": 1024
   },
+  "market/landscape-sign": {
+    "src": "img/market/landscape-sign.webp",
+    "w": 1536,
+    "h": 1024
+  },
   "market/portrait": {
     "src": "img/market/portrait.webp",
+    "w": 1024,
+    "h": 1536
+  },
+  "market/portrait-sign": {
+    "src": "img/market/portrait-sign.webp",
     "w": 1024,
     "h": 1536
   },

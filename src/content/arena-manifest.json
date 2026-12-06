@@ -236,7 +236,7 @@
   "oma-idle": {
     "src": "img/arena/oma-idle.webp",
     "w": 420,
-    "h": 383,
+    "h": 426,
     "cols": 8,
     "rows": 3,
     "frames": 24,
@@ -245,7 +245,7 @@
   "oma-laugh": {
     "src": "img/arena/oma-laugh.webp",
     "w": 420,
-    "h": 383,
+    "h": 426,
     "cols": 8,
     "rows": 2,
     "frames": 16,
@@ -254,7 +254,7 @@
   "oma-forge": {
     "src": "img/arena/oma-forge.webp",
     "w": 420,
-    "h": 383,
+    "h": 426,
     "cols": 8,
     "rows": 3,
     "frames": 24,
@@ -263,7 +263,7 @@
   "oma-give": {
     "src": "img/arena/oma-give.webp",
     "w": 420,
-    "h": 383,
+    "h": 426,
     "cols": 8,
     "rows": 2,
     "frames": 16,
@@ -272,10 +272,46 @@
   "oma-notyet": {
     "src": "img/arena/oma-notyet.webp",
     "w": 420,
-    "h": 383,
+    "h": 426,
     "cols": 8,
     "rows": 2,
     "frames": 16,
     "ms": 1800
+  },
+  "oma-sneeze": {
+    "src": "img/arena/oma-sneeze.webp",
+    "w": 420,
+    "h": 426,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1800
+  },
+  "oma-juggle": {
+    "src": "img/arena/oma-juggle.webp",
+    "w": 420,
+    "h": 426,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 2000
+  },
+  "oma-jig": {
+    "src": "img/arena/oma-jig.webp",
+    "w": 420,
+    "h": 426,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 2000
+  },
+  "oma-fish": {
+    "src": "img/arena/oma-fish.webp",
+    "w": 420,
+    "h": 426,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 2000
   }
 }

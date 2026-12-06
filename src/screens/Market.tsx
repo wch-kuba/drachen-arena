@@ -25,7 +25,7 @@ export type View = 'shop' | 'shelves' | Shelf
 const SHELVES: Shelf[] = ['armor', 'lair', 'powers']
 const isShelf = (v: View): v is Shelf => (SHELVES as string[]).includes(v)
 type Pick = { shelf: 'armor'; dragon: Dragon } | { shelf: 'lair'; item: LairItem } | { shelf: 'powers'; id: BreathKind }
-type Clip = 'oma-idle' | 'oma-laugh' | 'oma-give' | 'oma-notyet' | 'oma-forge'
+type Clip = 'oma-idle' | 'oma-laugh' | 'oma-give' | 'oma-notyet' | 'oma-forge' | 'oma-sneeze' | 'oma-juggle' | 'oma-jig' | 'oma-fish'
 
 interface Props {
   profile: Profile
@@ -68,12 +68,13 @@ export function Market({ profile, onChange, onBack, view: first = 'shop', hasArt
   }, [view === 'shop'])
 
   // On the shop front she is never still for long: every 6–9 s one of her moves plays once
-  // (a laugh, offering something, a turn at her anvil), then she is idle again. Not while a sheet
+  // (a laugh, offering something, a turn at her anvil, the crab making her sneeze, juggling pearls,
+  // a jig in her boots, a fish from her apron pocket), then she is idle again. Not while a sheet
   // is open, and not with reduced motion.
   useEffect(() => {
     if (view !== 'shop' || pick || clip !== 'oma-idle') return
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const moves: Clip[] = ['oma-laugh', 'oma-give', 'oma-forge']
+    const moves: Clip[] = ['oma-laugh', 'oma-give', 'oma-forge', 'oma-sneeze', 'oma-juggle', 'oma-jig', 'oma-fish']
     const t = window.setTimeout(() => setClip(moves[Math.floor(Math.random() * moves.length)]), 6000 + Math.random() * 3000)
     return () => clearTimeout(t)
   }, [view, pick, clip])
@@ -128,7 +129,6 @@ export function Market({ profile, onChange, onBack, view: first = 'shop', hasArt
         <button type="button" class="btn-round market-back" aria-label={view === 'shop' ? T.toGrotto : M.back} onClick={back}>
           <IconBack />
         </button>
-        {view === 'shelves' && <ShopSign small />}
         {shelf && (
           <h1 class="market-title">
             <TabPicture shelf={shelf} />
@@ -143,8 +143,7 @@ export function Market({ profile, onChange, onBack, view: first = 'shop', hasArt
 
       {view === 'shop' && (
         <section class="shop-front" aria-label={M.keeper}>
-          <ShopSign />
-          {/* A tap on her: she laughs. */}
+          {/* The EDEKA sign is painted into her shop (market/*-sign); nothing here covers it. A tap on her: she laughs. */}
           <button type="button" class="shop-stage" aria-label={M.keeper} onClick={() => setClip('oma-laugh')}>
             {oma}
           </button>
@@ -202,33 +201,6 @@ export function Market({ profile, onChange, onBack, view: first = 'shop', hasArt
           }}
         />
       )}
-    </div>
-  )
-}
-
-/** Her shop sign: our own drawing, a gold plaque with an E whose middle bar is a gem (a family
- *  joke on the supermarket; never their logo or colors). */
-function ShopSign({ small = false }: { small?: boolean }) {
-  return (
-    <div class="shop-sign" data-small={small ? '' : undefined}>
-      <svg class="shop-e" viewBox="0 0 64 64" aria-hidden="true">
-        <rect x="3" y="3" width="58" height="58" rx="14" class="shop-e-plate" />
-        <rect x="9" y="9" width="46" height="46" rx="9" class="shop-e-rim" />
-        <path d="M20 16h25v8H29v16h16v8H20z" class="shop-e-bars" />
-        <path d="M29 27.5h9l5.5 4.5-5.5 4.5h-9z" class="shop-e-gem" />
-      </svg>
-      <span class="shop-name">
-        <span class="shop-title">{M.shop}</span>
-        {!small && <span class="shop-long">
-          {M.shopLong.map((w, i) => (
-            <span>
-              {i > 0 && ' · '}
-              <b>{w[0]}</b>
-              {w.slice(1)}
-            </span>
-          ))}
-        </span>}
-      </span>
     </div>
   )
 }

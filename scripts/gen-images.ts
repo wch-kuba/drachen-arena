@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DRAGONS } from '../src/content/dragons.ts'
-import { GOODS_PROMPTS, OMA_PROMPT, OMA_POSES, MARKET_BACKDROP_PROMPT, MARKET_CAVE, ARMOR_BASE, ARMOR_STEP_PROMPTS, LAIR_ITEM, LAIR_PROMPTS, BACKDROP_PROMPT, CAVE_PROMPT, DRAGON_LOOKS, BOSS_PROMPTS, FLIGHT_PROMPTS, FLY_FACES_LEFT, FLY_POSE, HOARD_PROMPT, HOARD_SIZES, LAND_PROMPTS, PICTURE_PROMPTS, PROP_PROMPTS } from '../src/content/picture-prompts.ts'
+import { MARKET_SIGN_PROMPT, GOODS_PROMPTS, OMA_PROMPT, OMA_POSES, MARKET_BACKDROP_PROMPT, MARKET_CAVE, ARMOR_BASE, ARMOR_STEP_PROMPTS, LAIR_ITEM, LAIR_PROMPTS, BACKDROP_PROMPT, CAVE_PROMPT, DRAGON_LOOKS, BOSS_PROMPTS, FLIGHT_PROMPTS, FLY_FACES_LEFT, FLY_POSE, HOARD_PROMPT, HOARD_SIZES, LAND_PROMPTS, PICTURE_PROMPTS, PROP_PROMPTS } from '../src/content/picture-prompts.ts'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const RAW = join(ROOT, 'art-raw')
@@ -154,6 +154,8 @@ function jobs(): Job[] {
     list.push({ group: 'oma', key, label: key, ref: 'oma/oma', model: 'gpt-image-2.6-flare', size: '1024x1536', quality: 'medium', transparent: true, variants: 2, prompt: `${OMA_STYLE}\n\nThis is the same character as in the reference image: keep her face, hair, spectacles, clothes, colors and proportions exactly. ${pose}` })
   for (const [key, size] of [['portrait', '1024x1536'], ['landscape', '1536x1024']] as const)
     list.push({ group: 'market', key, label: `market inside, ${key}`, model: 'gpt-image-2.6-flare', size, quality: 'medium', transparent: false, variants: 2, prompt: `${STYLE.replace(/Single subject[^.]*\.|transparent background,?/g, '')}\n\n${MARKET_BACKDROP_PROMPT}` })
+  for (const [key, size] of [['portrait', '1024x1536'], ['landscape', '1536x1024']] as const)
+    list.push({ group: 'market', key: `${key}-sign`, label: `market inside with the EDEKA sign, ${key}`, ref: `market/${key}`, model: 'gpt-image-2.6-flare', size, quality: 'medium', transparent: false, variants: 2, prompt: `${STYLE.replace(/Single subject[^.]*\.|transparent background,?/g, '')}\n\n${MARKET_SIGN_PROMPT}` })
   for (const [key, what] of Object.entries(GOODS_PROMPTS))
     add({ group: 'goods', key, label: key, model: 'gpt-image-2.6-flare', size: key === 'ledge' || key.startsWith('breath') ? '1536x1024' : '1024x1024', quality: 'medium', transparent: true, variants: 2, note: what })
   add({ group: 'cave', key: 'market', label: 'market entrance', model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: CAVE_PROMPT(MARKET_CAVE) })

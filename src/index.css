@@ -7342,3 +7342,30 @@ img.power-icon {
 .armor-step[data-state='next'] .armor-step-tag {
   overflow: visible;
 }
+
+/* A step never grows past its column (the price pill used to widen the next step's niche). */
+.armor-steps > li,
+.armor-step {
+  min-width: 0;
+}
+
+.armor-niche {
+  max-width: 100%;
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .armor-step .price {
+    padding: 0 0.35rem 0 0.45rem;
+    font-size: 0.85rem;
+  }
+
+  .armor-step .price .gem-pic {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .armor-meta {
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+}

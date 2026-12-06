@@ -68,6 +68,13 @@ export const T = {
   locked: 'Noch verschlossen',
   nextEgg: 'Öffnet sich mit dem nächsten Ei',
   roundBonus: (n: number) => `+${n} extra für die ganze Runde!`,
+  // Part 21: a wrong tap in a quiz costs crystals. Said at once and leading the hint pane.
+  lossTwo: 'Das kostet zwei Kristalle.',
+  lossOne: 'Das kostet einen Kristall.',
+  lossNone: 'Lies genau, sonst kostet es Kristalle.',
+  /** The line for what a wrong tap took: 2, 1 (the goal had only one left) or 0 (it was empty). */
+  loss: (taken: number): string => (taken >= 2 ? T.lossTwo : taken === 1 ? T.lossOne : T.lossNone),
+  roundLost: (n: number) => `−${n} ${n === 1 ? 'Kristall' : 'Kristalle'} verloren`,
   eggLeft: (n: number) => `Noch ${n} ${n === 1 ? 'Kristall' : 'Kristalle'}, dann schlüpft dein Ei.`,
   eggReady: 'Dein Ei wackelt! Gleich schlüpft es.',
   toEgg: 'Zum Ei!',

@@ -1,4 +1,5 @@
 import { mouthsOf } from '../content/mouths.ts'
+import { goodsPic } from './images.ts'
 
 // Drachenkräfte (Part 22): a dragon's breath, drawn in SVG over its square picture and played
 // once per `shot`. Gold and turquoise only (the Two Treasures Rule), every shape inked. Looks only.
@@ -25,20 +26,30 @@ export function Breath({ kind, dragon, shot }: Props) {
 }
 
 /** The breath on the picture's 0..100 canvas, for drawing inside another SVG (the hoard scene). */
-export function BreathShapes({ kind, dragon }: { kind: BreathKind; dragon: string }) {
+export function BreathShapes({ kind, dragon, tilt = 0, reach = 58 }: { kind: BreathKind; dragon: string; tilt?: number; reach?: number }) {
   return (
     <g class="breath">
       {mouthsOf(dragon).map((m, i) => (
         // The shapes point right from the mouth; scale(-1) turns them for a dragon facing left.
-        <g transform={`translate(${m.x * 100} ${m.y * 100}) scale(${m.dir * 1.35} 1.35)`} key={i}>
-          {SHAPES[kind]}
+        <g transform={`translate(${m.x * 100} ${m.y * 100}) scale(${m.dir} 1) rotate(${tilt})`} key={i}>
+          <Stream kind={kind} reach={reach} />
         </g>
       ))}
     </g>
   )
 }
 
-/** Shapes drawn pointing right (+x) from the mouth at 0,0, in canvas percent. */
+/** The painted stream (`goods/breath-<kind>`), its left edge at the mouth, growing out of it.
+ *  Drawn shapes stand in if the picture is missing. */
+function Stream({ kind, reach }: { kind: BreathKind; reach: number }) {
+  const p = goodsPic(`breath-${kind}`)
+  if (!p) return <g transform="scale(1.35)">{SHAPES[kind]}</g>
+  const w = reach
+  const h = (w * p.h) / p.w
+  return <image class="breath-paint" href={p.src} x="-2" y={-h / 2} width={w} height={h} />
+}
+
+/** Shapes drawn pointing right (+x) from the mouth at 0,0, in canvas percent (the fallback). */
 const SHAPES: Record<BreathKind, preact.JSX.Element> = {
   fire: (
     <g class="breath-fire">

@@ -286,11 +286,6 @@ export function HoardScene({ size = 0.6, on, tappable = false, fill = 0, guard, 
           <g ref={guardEl} class="guard-body">
             <Sized href={guardPic.src} cx={guardCx} ground={guardGround} size={guardSize} />
           </g>
-          {guard.power && shot > 0 && (
-            <g key={shot} transform={`translate(${guardCx - guardSize / 2} ${guardGround - guardSize}) scale(${guardSize / 100})`}>
-              <BreathShapes kind={guard.power} dragon={guard.kind} />
-            </g>
-          )}
         </g>
       )}
       {sleeper && d && (
@@ -320,6 +315,14 @@ export function HoardScene({ size = 0.6, on, tappable = false, fill = 0, guard, 
         <g ref={eggEl} class="hoard-egg">
           <g class={near === 3 ? 'egg-eager' : undefined}>
             {both ? <Sized href={egg.src} cx={310} ground={ground + 10} size={84} cracks={near} /> : <Sized href={egg.src} cx={200} ground={ground + 6} size={150} cracks={near} />}
+          </g>
+        </g>
+      )}
+      {/* The guard's breath, angled down over the gold, below the sleeper's head and its "z z". */}
+      {guard && guard.power && shot > 0 && (
+        <g transform={flip ? `translate(${2 * guardCx} 0) scale(-1 1)` : undefined}>
+          <g key={shot} transform={`translate(${guardCx - guardSize / 2} ${guardGround - guardSize}) scale(${guardSize / 100})`}>
+            <BreathShapes kind={guard.power} dragon={guard.kind} tilt={36} reach={46} />
           </g>
         </g>
       )}

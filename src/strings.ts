@@ -205,6 +205,8 @@ export const MARKET = {
   allDoneSay: 'Mehr hab ich nicht! Dein Drache trägt schon die beste Rüstung.',
   step: (n: number) => `Stufe ${n}`,
   armorFor: (name: string) => `Rüstung für ${name}`,
+  /** Under an armor step's name in the buy sheet. */
+  forDragon: (name: string) => `für ${name}`,
   reveal: (name: string) => `${name} sieht jetzt richtig stark aus!`,
   revealSay: 'Dein Drache sieht jetzt richtig stark aus!',
   preview: 'Noch mal ansehen',

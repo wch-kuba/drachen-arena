@@ -1009,6 +1009,56 @@
     "w": 640,
     "h": 215
   },
+  "goods/breath-bubbles": {
+    "src": "img/goods/breath-bubbles.webp",
+    "w": 640,
+    "h": 232
+  },
+  "goods/breath-fire": {
+    "src": "img/goods/breath-fire.webp",
+    "w": 640,
+    "h": 415
+  },
+  "goods/breath-ice": {
+    "src": "img/goods/breath-ice.webp",
+    "w": 640,
+    "h": 375
+  },
+  "goods/breath-lightning": {
+    "src": "img/goods/breath-lightning.webp",
+    "w": 640,
+    "h": 417
+  },
+  "goods/forging": {
+    "src": "img/goods/forging.webp",
+    "w": 400,
+    "h": 400
+  },
+  "goods/ledge": {
+    "src": "img/goods/ledge.webp",
+    "w": 1100,
+    "h": 296
+  },
+  "goods/power-bubbles": {
+    "src": "img/goods/power-bubbles.webp",
+    "w": 400,
+    "h": 400
+  },
+  "goods/power-fire": {
+    "src": "img/goods/power-fire.webp",
+    "w": 400,
+    "h": 400
+  },
+  "goods/power-ice": {
+    "src": "img/goods/power-ice.webp",
+    "w": 400,
+    "h": 400
+  },
+  "goods/power-lightning": {
+    "src": "img/goods/power-lightning.webp",
+    "w": 400,
+    "h": 400
+  },
   "lair/christmas-tree": {
     "src": "img/lair/christmas-tree.webp",
     "w": 400,

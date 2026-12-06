@@ -7056,3 +7056,187 @@ button.niche:active .niche-arch {
 .hoard-scene[data-wide] svg {
   overflow: visible;
 }
+
+/* ---------- Drachenmarkt: finish review fixes (2026-12-06) ---------- */
+
+/* The buy sheet opens below Oma Gischt (beside her pane on iPad landscape): she, her line and
+   the wallet stay lit, so her laugh or hand-over and the flying crystals are seen. */
+.market[data-keeper='top'] .buy-view {
+  top: var(--keep-b, 0px);
+  padding-top: 0.75rem;
+}
+
+.market[data-keeper='side'] .buy-view {
+  left: var(--keep-r, 0px);
+  padding-top: calc(1.25rem + var(--safe-top));
+}
+
+.market .buy-view .card-close {
+  top: 0.75rem;
+}
+
+/* Oma at about a third of the width on iPad portrait: her sheets share a wide frame (the anvil,
+   a held-out hand), so the figure is scaled inside her column, never the column itself. */
+@media (min-width: 700px) and (orientation: portrait) {
+  .market-keeper {
+    grid-template-columns: minmax(9rem, 40%) 1fr;
+  }
+
+  .oma .sprite {
+    width: 182%;
+    margin-inline: -41%;
+  }
+}
+
+.oma .sprite {
+  pointer-events: none;
+}
+
+/* The spelled-out sign wraps before the painted lantern and keeps a shadow behind it. */
+.shop-name {
+  max-width: 24rem;
+}
+
+.shop-long,
+.shop-title,
+.lair-group h2 {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.85), 0 0 8px rgb(0 0 0 / 0.5);
+}
+
+/* Sheet title: the thing on one line, the dragon it is for on its own line. */
+.buy-title {
+  display: grid;
+  justify-items: center;
+}
+
+.buy-title small {
+  font-size: 0.72em;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* The forging anvil fills the window like every other state. */
+.buy-window > img.cloth {
+  inset: 8% 6% 4%;
+  width: 88%;
+  height: 88%;
+}
+
+.armor-niche > img.cloth {
+  inset: 14% 6% 4%;
+  width: 88%;
+  height: 82%;
+}
+
+.armor-step[data-state='later'] .armor-niche > img.cloth {
+  filter: brightness(0.5) saturate(0.4);
+  opacity: 0.6;
+}
+
+/* Painted power pictures and the Kräfte tab. */
+img.power-icon {
+  object-fit: contain;
+}
+
+/* The preview stays inside the niche: the dragon steps away from the side its mouth faces. */
+.buy[data-shelf='powers'] .buy-window {
+  overflow: hidden;
+}
+
+.buy-window .breath-host {
+  height: 72%;
+}
+
+.buy-window .breath-host[data-faces='left'] {
+  left: 64%;
+}
+
+.buy-window .breath-host[data-faces='right'] {
+  left: 36%;
+}
+
+/* The painted breath grows out of the mouth and fades. */
+.breath-paint {
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+  animation: breath-out 1200ms var(--ease-out) both;
+}
+
+@keyframes breath-out {
+  0% {
+    transform: scale(0.08, 0.35);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1, 1);
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.12, 0.92);
+    opacity: 0;
+  }
+}
+
+/* Goods stand on a carved rock ledge (painted), their names on its dark front face. */
+:root {
+  --ledge: url('/img/goods/ledge.webp');
+}
+
+.ledge {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.armor-row {
+  padding: 0 0.35rem 0.6rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--ledge) 50% 100% / 100% 58% no-repeat;
+  box-shadow: none;
+}
+
+.good {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 0.55rem;
+}
+
+.good::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -0.45rem;
+  right: -0.45rem;
+  bottom: 0;
+  height: 52%;
+  background: var(--ledge) 50% 100% / 100% 100% no-repeat;
+}
+
+.armor-name,
+.good-name {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.7);
+}
+
+.shelf-empty {
+  padding-bottom: 1rem;
+  background: var(--ledge) 50% 100% / 100% 45% no-repeat;
+}
+
+/* The sheet's type follows the card's own width (the room can be much wider than the card). */
+.buy {
+  font-size: calc(min(100cqi, 25rem, 100cqh * 5 / 6) * 0.062);
+}
+
+@media (min-width: 700px) and (orientation: portrait) {
+  .oma .sprite {
+    width: 165%;
+    margin-inline: -32.5%;
+  }
+}

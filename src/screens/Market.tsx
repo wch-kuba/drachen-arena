@@ -7,7 +7,8 @@ import type { Dragon, LairSpot, Profile } from '../engine/types.ts'
 import { MARKET as M, T } from '../strings.ts'
 import { DragonPic, GemPic, IconBack } from '../ui/art.tsx'
 import { Breath, type BreathKind } from '../ui/Breath.tsx'
-import { armorPic, hasArmorArt, lairPic } from '../ui/images.ts'
+import { mouthsOf } from '../content/mouths.ts'
+import { armorPic, goodsPic, hasArmorArt, lairPic } from '../ui/images.ts'
 import { Speak } from '../ui/Speak.tsx'
 import { Sprite } from '../ui/Sprite.tsx'
 
@@ -37,6 +38,28 @@ export function Market({ profile, onChange, onBack, shelf: first = 'armor', hasA
   const [clip, setClip] = useState<Clip>('oma-idle')
   const [line, setLine] = useState<{ show: string; say: string }>({ show: M.hello(profile.childName), say: M.helloSay })
   const wallet = useRef<HTMLSpanElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const keeper = useRef<HTMLElement>(null)
+  // The buy sheet opens below Oma Gischt (beside her pane on iPad landscape), so she, her line
+  // and the wallet stay lit while the child buys: the crystals visibly leave the wallet.
+  useEffect(() => {
+    const box = root.current
+    const k = keeper.current
+    if (!box || !k) return
+    const fit = () => {
+      const b = box.getBoundingClientRect()
+      const r = k.getBoundingClientRect()
+      const side = r.width < b.width * 0.6
+      box.dataset.keeper = side ? 'side' : 'top'
+      box.style.setProperty('--keep-b', `${Math.round(r.bottom - b.top)}px`)
+      box.style.setProperty('--keep-r', `${Math.round(r.right - b.left)}px`)
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(box)
+    ro.observe(k)
+    return () => ro.disconnect()
+  }, [])
 
   const say = (show: string, sayIt = show, move?: Clip) => {
     setLine({ show, say: sayIt })
@@ -56,7 +79,7 @@ export function Market({ profile, onChange, onBack, shelf: first = 'armor', hasA
   }
 
   return (
-    <div class="market grotto">
+    <div class="market grotto" ref={root}>
       <header class="market-top">
         <button type="button" class="btn-round" aria-label={T.toGrotto} onClick={onBack}>
           <IconBack />
@@ -64,7 +87,7 @@ export function Market({ profile, onChange, onBack, shelf: first = 'armor', hasA
         <ShopSign />
       </header>
 
-      <section class="market-keeper" aria-label={M.keeper}>
+      <section class="market-keeper" aria-label={M.keeper} ref={keeper}>
         <div class="oma">
           <Sprite name={clip} loop={clip === 'oma-idle' || clip === 'oma-forge'} fallback="oma/oma" class="oma-sprite" onEnd={() => setClip('oma-idle')} />
         </div>
@@ -197,7 +220,7 @@ function ArmorShelf({ profile, grown, hasArt, onPick }: { profile: Profile; grow
                 return (
                   <li>
                     <button type="button" class="armor-step" data-state={state} onClick={() => onPick(d)} aria-label={`${M.step(n)}: ${M.armorNames[i]}`}>
-                      <span class="armor-niche">{state === 'forging' ? <Cloth /> : p && <img src={p.src} alt="" draggable={false} />}</span>
+                      <span class="armor-niche">{state === 'forging' || !p ? <Cloth /> : <img src={p.src} alt="" draggable={false} />}</span>
                       <span class="armor-step-tag">{state === 'next' ? <Price n={armorPrice(n)} /> : M.step(n)}</span>
                     </button>
                   </li>
@@ -211,8 +234,10 @@ function ArmorShelf({ profile, grown, hasArt, onPick }: { profile: Profile; grow
   )
 }
 
-/** A step whose picture is not made yet: covered with a cloth on the smith's bench. */
+/** A step whose picture is not made yet: the armor under a cloth on Oma Gischt's anvil. */
 function Cloth() {
+  const p = goodsPic('forging')
+  if (p) return <img class="cloth" src={p.src} alt="" draggable={false} />
   return (
     <svg class="cloth" viewBox="0 0 80 80" aria-hidden="true">
       <path d="M10 66 C 14 40, 24 18, 40 14 C 56 18, 66 40, 70 66 C 60 70, 52 64, 46 68 C 40 72, 34 64, 26 68 C 20 71, 14 68, 10 66 Z" />
@@ -272,8 +297,10 @@ function PowerShelf({ profile, onPick }: { profile: Profile; onPick: (id: Breath
   )
 }
 
-/** A power's shelf picture: its breath, frozen mid-stream. */
+/** A power's shelf picture: painted (`goods/power-<id>`); the drawn icon stands in if it is missing. */
 function PowerIcon({ id }: { id: BreathKind }) {
+  const p = goodsPic(`power-${id}`)
+  if (p) return <img class="power-icon" src={p.src} alt="" draggable={false} />
   return (
     <svg class="power-icon" data-kind={id} viewBox="0 0 64 64" aria-hidden="true">
       {id === 'fire' && (
@@ -324,6 +351,8 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
 
   // What it is, what it costs, and whether it can be had.
   let name: string
+  /** A second title line (the dragon an armor step is for). */
+  let sub: string | undefined
   /** What the speaker reads: the thing's name only (a clip exists for it; the dragon's name has none). */
   let sayName: string
   let price: number | undefined
@@ -334,7 +363,8 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
     const n = nextArmor(profile, d.kind)
     const check = checkArmor(profile, d.kind, hasArt)
     const step = done ? armorStep(profile, d.kind) : n ?? armorStep(profile, d.kind)
-    name = n || done ? `${M.armorNames[step - 1]} · ${d.name}` : M.armorFor(d.name)
+    name = n || done ? M.armorNames[step - 1] : M.armorFor(d.name)
+    sub = n || done ? M.forDragon(d.name) : undefined
     sayName = M.armorNames[Math.max(0, step - 1)]
     price = n ? armorPrice(n) : undefined
     state = done ? 'owned' : check === 'ok' ? 'buy' : check === 'too-few' ? 'missing' : check === 'no-art' ? 'forging' : 'allDone'
@@ -366,8 +396,9 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
     state = mine ? (profile.power === id ? 'inUse' : 'owned') : profile.crystals >= price ? 'buy' : 'missing'
     // The preview: the guard (or any grown dragon, or Perle) breathes it, free, as often as he likes.
     const who = profile.dragons.filter((d) => d.stage === 'grown').at(-1)?.kind ?? 'perle'
+    const facesLeft = mouthsOf(who)[0].dir === -1
     picture = (
-      <span class="breath-host">
+      <span class="breath-host" data-faces={facesLeft ? 'left' : 'right'}>
         <DragonPic kind={who} />
         <Breath kind={id} dragon={who} shot={shot} />
       </span>
@@ -456,7 +487,10 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
             {picture}
           </span>
           <span class="buy-name">
-            {name}
+            <span class="buy-title">
+              {name}
+              {sub && <small>{sub}</small>}
+            </span>
             <Speak text={sayName} />
           </span>
           <span class="buy-price">

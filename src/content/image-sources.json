@@ -1244,6 +1244,56 @@
     "prompt": "cd1c8d23fce2",
     "made": "2026-11-16"
   },
+  "img/goods/breath-bubbles.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "f31a903486d0",
+    "made": "2026-12-06"
+  },
+  "img/goods/breath-fire.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "821d1b6e79b5",
+    "made": "2026-12-06"
+  },
+  "img/goods/breath-ice.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "552e71e32302",
+    "made": "2026-12-06"
+  },
+  "img/goods/breath-lightning.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "3af9bed1bcbe",
+    "made": "2026-12-06"
+  },
+  "img/goods/forging.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "3a223e98ffda",
+    "made": "2026-12-06"
+  },
+  "img/goods/ledge.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "c2d2fdefdfe6",
+    "made": "2026-12-06"
+  },
+  "img/goods/power-bubbles.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "23ad7107946b",
+    "made": "2026-12-06"
+  },
+  "img/goods/power-fire.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "e7fe29f6ecc4",
+    "made": "2026-12-06"
+  },
+  "img/goods/power-ice.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "2783c9f73cf6",
+    "made": "2026-12-06"
+  },
+  "img/goods/power-lightning.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "d00bfa7f0696",
+    "made": "2026-12-06"
+  },
   "img/lair/christmas-tree.webp": {
     "model": "gpt-image-2.6-flare",
     "prompt": "14c5eb7d486a",

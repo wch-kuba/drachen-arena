@@ -46,6 +46,8 @@ export const landPic = (land: string) => pic(`land/${land}`)
  *  it can be missing: the market sells a step only once its picture exists. */
 export const armorPic = (kind: string, step: number) => pic(`armor/${kind}-step${step}`)
 export const hasArmorArt = (kind: string, step: number) => `armor/${kind}-step${step}` in ALL
+/** The market's painted goods (Part 22): power pictures, breath streams, the anvil, the rock ledge. */
+export const goodsPic = (key: string) => pic(`goods/${key}`)
 /** A thing for the hoard chamber (Part 22). */
 export const lairPic = (id: string) => pic(`lair/${id}`)
 

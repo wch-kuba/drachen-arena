@@ -380,3 +380,17 @@ export const MARKET_BACKDROP_PROMPT =
 
 /** Its entrance on the grotto path, after the Arena. */
 export const MARKET_CAVE = 'a cluttered little treasure shop lit by a warm lantern: shelves of glass jars and pearls, an old helmet, nets with shells, an anvil glowing at the back.'
+
+/** Drachenmarkt goods drawn as painted pictures instead of flat vectors (finish review, 2026-12-06). */
+export const GOODS_PROMPTS: Record<string, string> = {
+  ledge: 'A long, low, horizontal ledge of dark sea-teal grotto rock seen straight from the front, like a stone shelf carved out of the cave wall: a flat top surface to stand things on and a tall, rough, dark rocky front face, with a few small shells, barnacles and a strand of kelp, lit warmly from below. Only the ledge, nothing standing on it, very wide and low. Transparent background.',
+  'power-fire': 'A swirling ball of gold and amber dragon fire, flames curling upward, a bright warm core. One object, no dragon. Transparent background.',
+  'power-ice': 'A cluster of glowing turquoise ice crystals with pale frost around their base, sharp and sparkling. One object, no dragon. Transparent background.',
+  'power-lightning': 'A crackling gold lightning bolt with a few small side sparks, bright and sharp. One object, no dragon. Transparent background.',
+  'power-bubbles': 'A cluster of big round turquoise sea bubbles with white highlights, one large and several small. One object, no dragon. Transparent background.',
+  forging: "A black smith's anvil with a piece of dragon armor on it, covered by an old patched canvas cloth, a smith's hammer leaning against the anvil, a few warm sparks. Only the anvil, the cloth and the hammer. Transparent background.",
+  'breath-fire': 'A stream of dragon fire breath flowing from the left edge to the right: gold and amber flames, wider and wilder toward the right, a bright warm core near the left. Only the fire, no dragon, no mouth. Transparent background.',
+  'breath-ice': 'A blast of icy dragon breath flowing from the left edge to the right: turquoise and pale sea-glass ice shards and frost mist, spreading out toward the right. Only the ice breath, no dragon, no mouth. Transparent background.',
+  'breath-lightning': 'Crackling gold lightning bolts shooting from the left edge to the right, branching and spreading toward the right. Only the lightning, no dragon, no mouth. Transparent background.',
+  'breath-bubbles': 'A stream of turquoise sea bubbles flowing from the left edge to the right, small at the left and bigger toward the right, with white highlights. Only the bubbles, no dragon, no mouth. Transparent background.',
+}

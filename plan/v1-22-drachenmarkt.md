@@ -24,6 +24,8 @@ Crystals only added up: Home showed the total and the pile grew with it, while f
 - **Hoard chamber (lair):** things with fixed spots in the Home grotto. The child puts one owned item per spot and can swap. One picture each, works with every dragon. Includes a **Christmas tree** (user's ask).
 - **Drachenkräfte** (code only, no generated art): breath on tap (fire, ice, lightning, bubbles), glowing eyes, aura, a trail in the flight; the breath also shows in the Arena attack. Looks only, never a rule.
 - **Guardrails:** no mystery boxes or random loot, no limited or rotating offers, no hints or skips for sale, no eggs for crystals, no selling back. A fixed catalog, every price shown, everything reachable.
+- **EDEKA (user, 2026-12-06):** the market is Oma Gischt's EDEKA (a family joke; the user: "personal use app, it will never be published"). The sign is our own drawing in world colors, a big E in a gold plaque that only winks at the real one (their yellow and blue are the reserved legend colors anyway), spelled out as Eisen · Drachenrüstungen · Edelsteine · Kram · Allerlei. One string and one drawn sign: rename both before any release, see CLAUDE.md › commercialization.
+- **The child's name** comes from the profile (`childName`) in Oma Gischt's lines; never in code or in a voice clip (clips are made at build time).
 - **Not chosen:** accessories that combine (a crown laid over the picture looked pasted on; flare can't make clean layers; Gemini can, but it cost more than the user wanted). Kept in `art-raw/worn*` for reference.
 
 ## Prices (first proposal, tune after the child plays)
@@ -66,12 +68,50 @@ A round brings about 30–40 crystals.
 - [x] Picks, `npm run images -- build`, ASSETS.md, `images.test.ts` (armor art only for the dragons that have it).
 - [ ] Armor for the child's grown dragons (ask the parent which they are; ~$0.30 each).
 
-### Screens (via `/impeccable shape` first)
-- [ ] The market in the grotto: entry from Home, three shelves (Rüstung, Hort, Kräfte), wallet, prices, "can't afford yet" kept kind.
-- [ ] Armor on the dragon's card (buy the next step, wear / take off) and the awake armored dragon on Home (hop + roar on tap).
-- [ ] Lair spots on the Home stage (iPad portrait/landscape, iPhone), swapping owned items.
-- [ ] Powers: breath on tap on Home, in the Arena attack, the flight trail.
-- [ ] Voice clips for new lines and item names (`npm run audio`, ask before spending).
+### Design brief (`/impeccable shape`, confirmed by the user 2026-12-06)
+
+- **Who and why:** the child, inside the game (Experience). After rounds he turns crystals into something he can see: an armored dragon and a cozier hoard chamber. Success: he comes back to save for the next armor step.
+- **Market:** a cluttered treasure nook, the last chamber on the grotto path (after the Arena). Tapping the crystal counter on Home also opens it, and a grown dragon's card links to its armor. Inside the Drachenhort world, no new look.
+- **Oma Gischt** (user's choice of name and character: "old funny lady, weird") keeps the market and forges the armor herself.
+  - Look: wild white hair with seaweed, round sea-glass spectacles, a shawl of fishing net with shells, a smith's hammer.
+  - One generated picture plus a laughing pose; her lines sit in a speech plaque.
+  - **Her own voice** from the ElevenLabs library, picked by the parent.
+- **Layout:** Oma Gischt with her speech plaque on top, the wallet plaque, then 3 big shelf tabs (picture + word: Rüstung, Hort, Kräfte), one shelf at a time.
+  - **Rüstung:** one row per grown dragon: a small picture, its name, and 4 step slots (bought = gold, next = its price, later = outline).
+  - **Hort:** items grouped by spot.
+  - **Kräfte:** 4 breaths, each with a free preview before buying.
+- **Buying:** a tap raises a sheet: big picture, name with read-aloud, price against wallet, gold "Kaufen". Crystals fly from the counter to the thing. Owned: "Aufstellen" / "Benutzen".
+- **Armor reveal:** the focal moment, like growing: the plain dragon, gold light from below, the armored picture settles in, a roar.
+- **Kind states:**
+  - "Noch 40 Kristalle" with the gold button disabled.
+  - No grown dragon: "Erst muss ein Drache groß werden" over a dragon outline.
+  - Art not made yet: the step under a cloth, "Daran schmiede ich noch".
+  - All 4 steps bought: "Mehr hab ich nicht!".
+  - Never countdowns, "sale", flashing or pressure.
+- **Hort-Wächter (user's choice):** the child picks one grown dragon as the guard.
+  - It stands awake beside the hoard on its **bed** (left), armored if it has armor.
+  - The pile keeps the goal (the egg, or the young dragon being fed). While an egg fills, the guard replaces the sleeping newest dragon beside it.
+  - A tap on the guard: hop, roar and its breath power.
+  - Default guard: the newest grown dragon.
+- **Lair spots on Home:** the bed is the guard's place (left), the wall item on the rock upper left, the light on the floor right, the tall floor item (tree, throne, skull) back right. All scale with the hoard scene. iPad landscape needs a bigger stage than today.
+- **Card:** a grown dragon's front shows its armor. "Fliegen!" stays the gold button. "Rüstung anziehen / ablegen" and "Als Wächter wählen" are quiet text actions.
+- **Powers** in world colors:
+  - fire: gold flame;
+  - ice: turquoise crystals;
+  - lightning: gold-300 bolts;
+  - bubbles: the existing rings.
+
+  The breath starts at a mouth point set once per dragon's grown idle picture (16 values).
+- **Later step:** breath in the Arena attack and the flight trail. Arena and flight sprites stay without armor.
+
+### Screens (build from the brief, via `/impeccable`)
+- [x] Oma Gischt and the market chamber (user: "you can spend $4 for her, make it cool, can be more videos"; ~$1.70 spent): stills `oma/oma` (v1 of 3), `oma/oma-laugh`, `oma/oma-forge`; the inner wall `market/portrait`, `market/landscape`; the path entrance `cave/market`; 5 clips cut into sheets with one shared crop box (`npm run flap -- arena gen|build`): `oma-idle` (loop), `oma-laugh`, `oma-forge` (loop), `oma-give`, `oma-notyet`.
+- [ ] The market screen: chamber, Oma Gischt + speech plaque, wallet, 3 shelves, buy sheet, kind states, flying crystals. Route + chamber on the path + counter tap.
+- [ ] Armor on the dragon's card (front shows it; wear / take off; "Als Wächter wählen") and the armor reveal.
+- [ ] Hort-Wächter on Home (awake, armored, on its bed; hop + roar + breath on tap) and the lair spots (iPad portrait/landscape, iPhone).
+- [ ] Powers: breath on tap (mouth points per dragon), preview in the market.
+- [ ] Powers in the Arena attack and the flight trail.
+- [ ] Oma Gischt's voice (parent picks it in ElevenLabs), her lines and the item names as clips (`npm run audio`, ask before spending).
 
 ## Done when
 

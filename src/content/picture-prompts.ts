@@ -363,3 +363,20 @@ export const LAIR_PROMPTS: Record<string, string> = {
   'kraken-skull': 'the huge skull of a sea monster with a curved beak and empty eye holes, half buried in sand with a starfish on it. Impressive, not gory.',
   'christmas-tree': 'a Christmas tree for a sea grotto: a dark green fir decorated with turquoise glass balls, small gold starfish, shells and pearl garlands, a gold star on top, standing in an old iron-banded ship\'s bucket.',
 }
+
+/** Oma Gischt (Part 22): keeps the Drachenmarkt and forges the armor. User's ask: "old funny lady, weird", "make it cool". */
+export const OMA_PROMPT =
+  'Oma Gischt, the keeper of a treasure market in a sea grotto, who also forges armor for dragons: a tiny, very old, funny and slightly weird sea lady. Wild white hair standing up like sea foam, full of kelp strands, with a starfish hair clip and a tiny hermit crab living in it. Huge round spectacles of turquoise sea glass that make her eyes look enormous. A big crooked grin with one gold tooth, a long pointy nose, rosy cheeks. A shawl of old fishing net with little shells and a small brass bell, a patched coral-red dress, a thick leather smith\'s apron with soot marks, oversized rubber boots. She leans on a huge smith\'s hammer almost as tall as she is. Full figure, standing, three-quarter view facing right, lively and full of character. Painted with the same soft gouache texture and thick dark-teal outlines as the rest of the picture book.'
+
+/** Her other stills, edits of the picked reference (`oma/oma`). */
+export const OMA_POSES: Record<string, string> = {
+  'oma-laugh': 'She throws her head back and cackles with laughter, eyes squeezed shut behind the big spectacles, one hand on her belly, the hammer raised high in the other hand. Full figure.',
+  'oma-forge': 'She stands at a small black anvil and hammers a glowing turquoise armor plate, a few gold sparks flying, the tip of her tongue sticking out in concentration. Full figure, the anvil included, seen from the side, facing right.',
+}
+
+/** The inside of her market (opaque, behind the shelves): calm in the middle, where the shelves sit. */
+export const MARKET_BACKDROP_PROMPT =
+  'A background scene with no characters and no text: the inside of a cozy, cluttered treasure nook in a dark sea-teal grotto. Rough rock shelves carved into the side walls, crowded with glass jars of pearls, old helmets, coiled ropes, fishing nets with shells, bottles with ships inside, and in one lower corner a small glowing forge with an anvil. Warm lantern light. Darkest at the top under stalactites, warm gold light from below. The middle of the picture stays calm, plain rock, not busy, because the market\'s shelves are shown on top of it.'
+
+/** Its entrance on the grotto path, after the Arena. */
+export const MARKET_CAVE = 'a cluttered little treasure shop lit by a warm lantern: shelves of glass jars and pearls, an old helmet, nets with shells, an anvil glowing at the back.'

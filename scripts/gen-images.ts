@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DRAGONS } from '../src/content/dragons.ts'
-import { ARMOR_BASE, ARMOR_STEP_PROMPTS, LAIR_ITEM, LAIR_PROMPTS, BACKDROP_PROMPT, CAVE_PROMPT, DRAGON_LOOKS, BOSS_PROMPTS, FLIGHT_PROMPTS, FLY_FACES_LEFT, FLY_POSE, HOARD_PROMPT, HOARD_SIZES, LAND_PROMPTS, PICTURE_PROMPTS, PROP_PROMPTS } from '../src/content/picture-prompts.ts'
+import { OMA_PROMPT, OMA_POSES, MARKET_BACKDROP_PROMPT, MARKET_CAVE, ARMOR_BASE, ARMOR_STEP_PROMPTS, LAIR_ITEM, LAIR_PROMPTS, BACKDROP_PROMPT, CAVE_PROMPT, DRAGON_LOOKS, BOSS_PROMPTS, FLIGHT_PROMPTS, FLY_FACES_LEFT, FLY_POSE, HOARD_PROMPT, HOARD_SIZES, LAND_PROMPTS, PICTURE_PROMPTS, PROP_PROMPTS } from '../src/content/picture-prompts.ts'
 
 const ROOT = new URL('..', import.meta.url).pathname
 const RAW = join(ROOT, 'art-raw')
@@ -42,8 +42,8 @@ const STYLE = (() => {
 // ------------------------------------------------------------------------------------------------
 // Jobs
 
-type Group = 'word' | 'dragon' | 'pose' | 'egg' | 'land' | 'icon' | 'prop' | 'cave' | 'backdrop' | 'fly' | 'flight' | 'boss' | 'armor' | 'lair'
-const GROUPS: Group[] = ['word', 'dragon', 'pose', 'egg', 'land', 'icon', 'prop', 'cave', 'backdrop', 'fly', 'flight', 'boss', 'armor', 'lair']
+type Group = 'word' | 'dragon' | 'pose' | 'egg' | 'land' | 'icon' | 'prop' | 'cave' | 'backdrop' | 'fly' | 'flight' | 'boss' | 'armor' | 'lair' | 'oma' | 'market'
+const GROUPS: Group[] = ['word', 'dragon', 'pose', 'egg', 'land', 'icon', 'prop', 'cave', 'backdrop', 'fly', 'flight', 'boss', 'armor', 'lair', 'oma', 'market']
 
 type Model = 'gpt-image-2.6-flare' | 'gemini-3-pro-image'
 type Size = '1024x1024' | '1536x1024' | '1024x1536'
@@ -147,6 +147,14 @@ function jobs(): Job[] {
       add({ group: 'armor', key: `${d.id}-step${n}`, label: `armor step ${n}`, ref: `dragon/${d.id}`, model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: `${SAME} ${ARMOR_BASE} ${ARMOR_STEP_PROMPTS[n]}` })
   for (const [key, what] of Object.entries(LAIR_PROMPTS))
     add({ group: 'lair', key, label: key, model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: LAIR_ITEM(what) })
+  // Oma Gischt and her market (Part 22). Her clips are made from these stills by gen-flap.ts.
+  const OMA_STYLE = STYLE.replace('Cute, calm, never scary.', 'Funny and a little weird, warm, never scary.').replace(/Palette: [^.]*\([^)]*\)[^.]*\./, 'Palette: her own clothes in coral, sea-glass and leather tones; turquoise and gold only for gems, glass and metal.')
+  list.push({ group: 'oma', key: 'oma', label: 'Oma Gischt (reference)', model: 'gpt-image-2.6-flare', size: '1024x1536', quality: 'medium', transparent: true, variants: 3, prompt: `${OMA_STYLE}\n\n${OMA_PROMPT}` })
+  for (const [key, pose] of Object.entries(OMA_POSES))
+    list.push({ group: 'oma', key, label: key, ref: 'oma/oma', model: 'gpt-image-2.6-flare', size: '1024x1536', quality: 'medium', transparent: true, variants: 2, prompt: `${OMA_STYLE}\n\nThis is the same character as in the reference image: keep her face, hair, spectacles, clothes, colors and proportions exactly. ${pose}` })
+  for (const [key, size] of [['portrait', '1024x1536'], ['landscape', '1536x1024']] as const)
+    list.push({ group: 'market', key, label: `market inside, ${key}`, model: 'gpt-image-2.6-flare', size, quality: 'medium', transparent: false, variants: 2, prompt: `${STYLE.replace(/Single subject[^.]*\.|transparent background,?/g, '')}\n\n${MARKET_BACKDROP_PROMPT}` })
+  add({ group: 'cave', key: 'market', label: 'market entrance', model: 'gpt-image-2.6-flare', size: '1024x1024', quality: 'medium', transparent: true, variants: 2, note: CAVE_PROMPT(MARKET_CAVE) })
   for (const [key, what] of Object.entries(FLIGHT_PROMPTS))
     add({ group: 'flight', key, label: key, model: 'gpt-image-2.6-flare', size: key === 'pillar' || key === 'kelp' ? '1024x1536' : '1024x1024', quality: 'medium', transparent: true, variants: 2, note: what })
   for (const [key, size] of [['portrait', '1024x1536'], ['landscape', '1536x1024']] as const)
@@ -369,10 +377,10 @@ function build() {
     const png = join(tmp, `${j.group}-${j.key}.png`)
     // Transparent art: trim to the drawing, then sit it on a fixed canvas (bottom-aligned for
     // dragons, eggs and shells, so every stage and pose stands on the same ground line).
-    const box = { armor: 640, lair: 400, word: 400, dragon: 640, pose: 640, egg: 320, land: 0, icon: 0, prop: j.key.startsWith('hoard') ? 900 : 160, cave: 480, backdrop: 0, fly: 640, flight: 560, boss: 720 }[j.group]
+    const box = { armor: 640, lair: 400, oma: 720, market: 0, word: 400, dragon: 640, pose: 640, egg: 320, land: 0, icon: 0, prop: j.key.startsWith('hoard') ? 900 : 160, cave: 480, backdrop: 0, fly: 640, flight: 560, boss: 720 }[j.group]
     if (j.transparent) {
       const gravity = j.group === 'word' || j.key === 'gem' ? 'center' : 'south'
-      if (j.group === 'fly' || j.group === 'flight' || j.group === 'boss')
+      if (j.group === 'fly' || j.group === 'flight' || j.group === 'boss' || j.group === 'oma')
         // Flight art keeps its own shape (a wide dragon, a tall pillar): trimmed, longest side = box.
         // The generator picks its own direction; every flying dragon must face right.
         // A plain trim stops at the faint haze around the drawing, so the box comes from the solid part.

@@ -129,6 +129,31 @@
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-12-02"
   },
+  "img/arena/oma-forge.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-give.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-idle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-laugh.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-notyet.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
   "img/armor/perle-step1.webp": {
     "model": "gpt-image-2.6-flare",
     "prompt": "ddd676357450",
@@ -203,6 +228,11 @@
     "model": "gpt-image-1.5",
     "prompt": "d5b109d79274",
     "made": "2026-11-04"
+  },
+  "img/cave/market.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "127e97e442d6",
+    "made": "2026-12-06"
   },
   "img/cave/mehrzahl.webp": {
     "model": "gpt-image-1.5",
@@ -1308,6 +1338,31 @@
     "model": "gpt-image-1.5",
     "prompt": "4fac0aa2c0c1",
     "made": "2026-11-16"
+  },
+  "img/market/landscape.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "faeed86f4ce2",
+    "made": "2026-12-06"
+  },
+  "img/market/portrait.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "faeed86f4ce2",
+    "made": "2026-12-06"
+  },
+  "img/oma/oma-forge.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "815aa97b11a1",
+    "made": "2026-12-06"
+  },
+  "img/oma/oma-laugh.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "8aa9f5ee7140",
+    "made": "2026-12-06"
+  },
+  "img/oma/oma.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "59aa33b826c1",
+    "made": "2026-12-06"
   },
   "img/prop/gem.webp": {
     "model": "gpt-image-1.5",

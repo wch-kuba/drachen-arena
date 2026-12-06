@@ -74,6 +74,11 @@
     "w": 480,
     "h": 480
   },
+  "cave/market": {
+    "src": "img/cave/market.webp",
+    "w": 480,
+    "h": 480
+  },
   "cave/mehrzahl": {
     "src": "img/cave/mehrzahl.webp",
     "w": 480,
@@ -1098,6 +1103,31 @@
     "src": "img/land/umlaut.webp",
     "w": 1536,
     "h": 1024
+  },
+  "market/landscape": {
+    "src": "img/market/landscape.webp",
+    "w": 1536,
+    "h": 1024
+  },
+  "market/portrait": {
+    "src": "img/market/portrait.webp",
+    "w": 1024,
+    "h": 1536
+  },
+  "oma/oma": {
+    "src": "img/oma/oma.webp",
+    "w": 478,
+    "h": 720
+  },
+  "oma/oma-forge": {
+    "src": "img/oma/oma-forge.webp",
+    "w": 489,
+    "h": 720
+  },
+  "oma/oma-laugh": {
+    "src": "img/oma/oma-laugh.webp",
+    "w": 473,
+    "h": 720
   },
   "prop/gem": {
     "src": "img/prop/gem.webp",

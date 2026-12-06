@@ -232,5 +232,50 @@
     "rows": 2,
     "frames": 16,
     "ms": 1000
+  },
+  "oma-idle": {
+    "src": "img/arena/oma-idle.webp",
+    "w": 420,
+    "h": 383,
+    "cols": 8,
+    "rows": 3,
+    "frames": 24,
+    "ms": 2458
+  },
+  "oma-laugh": {
+    "src": "img/arena/oma-laugh.webp",
+    "w": 420,
+    "h": 383,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1600
+  },
+  "oma-forge": {
+    "src": "img/arena/oma-forge.webp",
+    "w": 420,
+    "h": 383,
+    "cols": 8,
+    "rows": 3,
+    "frames": 24,
+    "ms": 2917
+  },
+  "oma-give": {
+    "src": "img/arena/oma-give.webp",
+    "w": 420,
+    "h": 383,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1500
+  },
+  "oma-notyet": {
+    "src": "img/arena/oma-notyet.webp",
+    "w": 420,
+    "h": 383,
+    "cols": 8,
+    "rows": 2,
+    "frames": 16,
+    "ms": 1800
   }
 }

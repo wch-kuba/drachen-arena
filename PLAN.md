@@ -38,6 +38,8 @@ Product facts live in [PRODUCT.md](PRODUCT.md).
   The child's dragon fights a sea monster; every task is a misspelled spell to type right. Words from the school list.
 - [ ] **Part 19 – Fangzahn and the big fight** → [plan/v1-19-fangzahn.md](plan/v1-19-fangzahn.md)
   A second boss, open from the start (the egg fights before the first hatch): heard word + picture, typed on a free line, one more letter per wrong try. Both bosses get blow-ups, damage stages and a gloating laugh on a miss.
+- [ ] **Part 21 – Raten kostet Kristalle** → [plan/v1-21-quiz-penalty.md](plan/v1-21-quiz-penalty.md)
+  A wrong tap in a quiz costs 2 crystals, shown clearly; a quiz pays only on the first try. Stops guessing for crystals.
 
 ## v2 – Parent panel
 

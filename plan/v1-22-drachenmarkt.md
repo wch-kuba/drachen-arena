@@ -61,9 +61,9 @@ A round brings about 30–40 crystals.
 - [x] Tests: buying never touches `goalCrystals`, dragons or lands; can't buy without enough crystals, twice, or out of order; armor only for grown dragons with art; the existing rewards tests unchanged.
 
 ### Art (ask before spending)
-- [ ] `scripts/gen-images.ts`: drop `input_fidelity` (flare rejects it, so every ref-based job failed). Add groups `armor` (`<dragon>-step<n>`, from the dragon reference, flare) and `lair` (items).
-- [ ] Prompts in `picture-prompts.ts` (armor steps, lair items, the Christmas tree). Review batch of 2026-12-06 reused from `art-raw/` (Perle's 4 steps, 8 lair items).
-- [ ] Picks, `npm run images -- build`, ASSETS.md, `images.test.ts` (armor art only for the dragons that have it).
+- [x] `scripts/gen-images.ts`: drop `input_fidelity` (flare rejects it, so every ref-based job failed). Add groups `armor` (`<dragon>-step<n>`, from the dragon reference, flare) and `lair` (items).
+- [x] Prompts in `picture-prompts.ts` (armor steps, lair items, the Christmas tree). Review batch of 2026-12-06 reused from `art-raw/` (Perle's 4 steps, 8 lair items).
+- [x] Picks, `npm run images -- build`, ASSETS.md, `images.test.ts` (armor art only for the dragons that have it).
 - [ ] Armor for the child's grown dragons (ask the parent which they are; ~$0.30 each).
 
 ### Screens (via `/impeccable shape` first)

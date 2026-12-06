@@ -1,4 +1,24 @@
 {
+  "armor/perle-step1": {
+    "src": "img/armor/perle-step1.webp",
+    "w": 640,
+    "h": 640
+  },
+  "armor/perle-step2": {
+    "src": "img/armor/perle-step2.webp",
+    "w": 640,
+    "h": 640
+  },
+  "armor/perle-step3": {
+    "src": "img/armor/perle-step3.webp",
+    "w": 640,
+    "h": 640
+  },
+  "armor/perle-step4": {
+    "src": "img/armor/perle-step4.webp",
+    "w": 640,
+    "h": 640
+  },
   "backdrop/landscape": {
     "src": "img/backdrop/landscape.webp",
     "w": 1400,
@@ -983,6 +1003,51 @@
     "src": "img/fly/wrack.webp",
     "w": 640,
     "h": 215
+  },
+  "lair/christmas-tree": {
+    "src": "img/lair/christmas-tree.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/clam-bed": {
+    "src": "img/lair/clam-bed.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/coral-throne": {
+    "src": "img/lair/coral-throne.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/crystal-lantern": {
+    "src": "img/lair/crystal-lantern.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/fur-slab": {
+    "src": "img/lair/fur-slab.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/kraken-skull": {
+    "src": "img/lair/kraken-skull.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/lava-stone": {
+    "src": "img/lair/lava-stone.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/shields-swords": {
+    "src": "img/lair/shields-swords.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/velvet-cushion": {
+    "src": "img/lair/velvet-cushion.webp",
+    "w": 400,
+    "h": 400
   },
   "land/einzahl": {
     "src": "img/land/einzahl.webp",

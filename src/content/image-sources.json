@@ -129,6 +129,26 @@
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-12-02"
   },
+  "img/armor/perle-step1.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "ddd676357450",
+    "made": "2026-12-06"
+  },
+  "img/armor/perle-step2.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "9c73862fa56a",
+    "made": "2026-12-06"
+  },
+  "img/armor/perle-step3.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "733b529e6069",
+    "made": "2026-12-06"
+  },
+  "img/armor/perle-step4.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "5dc8c468fb38",
+    "made": "2026-12-06"
+  },
   "img/backdrop/landscape.webp": {
     "model": "gpt-image-1.5",
     "prompt": "e115a6363bf7",
@@ -1193,6 +1213,51 @@
     "model": "gpt-image-1.5",
     "prompt": "cd1c8d23fce2",
     "made": "2026-11-16"
+  },
+  "img/lair/christmas-tree.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "14c5eb7d486a",
+    "made": "2026-12-06"
+  },
+  "img/lair/clam-bed.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "1effbdc02d3f",
+    "made": "2026-12-06"
+  },
+  "img/lair/coral-throne.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "d529206a746a",
+    "made": "2026-12-06"
+  },
+  "img/lair/crystal-lantern.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "63d67b4c22b3",
+    "made": "2026-12-06"
+  },
+  "img/lair/fur-slab.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "c529e64d0429",
+    "made": "2026-12-06"
+  },
+  "img/lair/kraken-skull.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "c455b098d286",
+    "made": "2026-12-06"
+  },
+  "img/lair/lava-stone.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "d692be8d656d",
+    "made": "2026-12-06"
+  },
+  "img/lair/shields-swords.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "c747ad9f6fda",
+    "made": "2026-12-06"
+  },
+  "img/lair/velvet-cushion.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "d087fe98908b",
+    "made": "2026-12-06"
   },
   "img/land/einzahl.webp": {
     "model": "gpt-image-1.5",

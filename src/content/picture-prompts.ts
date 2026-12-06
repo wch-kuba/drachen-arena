@@ -331,3 +331,35 @@ export const ARENA_PICTURES: Record<string, string> = {
 }
 
 for (const [key, what] of Object.entries(ARENA_PICTURES)) PICTURE_PROMPTS[key] ??= what
+
+// ------------------------------------------------------------------------------------------------
+// Drachenmarkt (Part 22). Words as in the review batch of 2026-12-06 (art-raw/armor-steps-perle-prompts.json,
+// art-raw/market-prompts.json), which the user approved.
+
+/** Armor on a grown dragon: an edit of its reference, same pose and framing. */
+export const ARMOR_BASE =
+  'Now it wears armor forged to fit its body exactly. Keep the same pose, the same framing and the same size as in the reference. Painted with the same gouache texture and thick dark-teal outlines. Its signature features stay visible. Full body.'
+
+/** The 4 armor steps (sea theme); coverage rises step by step, step 1 still shows most of the dragon. */
+export const ARMOR_STEP_PROMPTS: Record<number, string> = {
+  1: 'Step 1 of 4, a light first armor: a few overlapping scallop shells and sea-glass plates tied on with leather straps, on its chest, its shoulders and the top of its head. Most of its own scales stay visible.',
+  2: 'Step 2 of 4, a sturdy armor: riveted bronze plates salvaged from a shipwreck, a chest plate, shoulder guards, guards on its legs and a bronze head plate, with old rivets and a few barnacles. Its wings stay free.',
+  3: 'Step 3 of 4, a magical armor: plates of glowing turquoise crystal set in dark steel on its chest, shoulders, legs, neck and tail; the crystals glow softly from inside. Its wings stay free.',
+  4: 'Step 4 of 4, the most magnificent armor: polished gold plates with turquoise and ruby gems on its chest, shoulders, neck, legs and tail, a helmet shaped like a crown with openings for its horns, and a short deep-red cape. Its wings stay free.',
+}
+
+/** One thing for the hoard chamber (content/market.ts LAIR), floating alone on transparency. */
+export const LAIR_ITEM = (what: string) =>
+  `Treasure item for a dragon's lair, one object only: ${what} No dragon, no character, no background shape, no frame: the object floats on a fully transparent background.`
+
+export const LAIR_PROMPTS: Record<string, string> = {
+  'clam-bed': "a giant open clam shell used as a dragon's bed, lined with a soft sea-green seaweed cushion, a pearl in the corner.",
+  'fur-slab': "a flat stone slab covered with thick dark furs and a folded woven blanket, a dragon's sleeping place.",
+  'velvet-cushion': "a huge captain's cushion of dark red velvet with gold tassels at the corners and gold embroidery, salvaged from a shipwreck, slightly worn.",
+  'lava-stone': 'a warming lava stone: a dark rock with glowing orange cracks, giving off a warm glow and a little heat shimmer.',
+  'crystal-lantern': 'a lantern made of a large glowing turquoise crystal in a dark iron frame, standing on the ground.',
+  'coral-throne': 'a throne grown from red and orange coral, with a high back of branching coral and a seat worn smooth.',
+  'shields-swords': 'two old round shields with dragon crests and two crossed swords behind them, a wall trophy.',
+  'kraken-skull': 'the huge skull of a sea monster with a curved beak and empty eye holes, half buried in sand with a starfish on it. Impressive, not gory.',
+  'christmas-tree': 'a Christmas tree for a sea grotto: a dark green fir decorated with turquoise glass balls, small gold starfish, shells and pearl garlands, a gold star on top, standing in an old iron-banded ship\'s bucket.',
+}

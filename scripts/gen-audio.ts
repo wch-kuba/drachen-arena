@@ -56,9 +56,15 @@ interface Job {
   tone?: string
 }
 
+/**
+ * What is sent to ElevenLabs for a text. eleven_v3 returns silence for a bare lowercase letter
+ * ("e", "i"); the capital reads the same vowel sound. The manifest key stays the original text.
+ */
+const say = (text: string) => ([...text].length === 1 ? text.toUpperCase() : text)
+
 const clipName = ({ voice, text, tone }: Job) =>
   createHash('sha1')
-    .update(['elevenlabs', MODEL, VOICES[voice], SPEED, ...(tone ? [tone] : []), text].join('\n'))
+    .update(['elevenlabs', MODEL, VOICES[voice], SPEED, ...(tone ? [tone] : []), say(text)].join('\n'))
     .digest('hex')
     .slice(0, 12) + '.mp3'
 
@@ -66,7 +72,7 @@ async function tts({ voice, text, tone }: Job): Promise<Buffer> {
   for (let attempt = 1; ; attempt++) {
     try {
       const audio = await client.textToSpeech.convert(VOICES[voice], {
-        text: tone ? `[${tone}] ${text}` : text,
+        text: tone ? `[${tone}] ${say(text)}` : say(text),
         modelId: MODEL,
         languageCode: 'de',
         outputFormat: 'pcm_24000',
@@ -94,6 +100,24 @@ function toMp3(pcm: Buffer, out: string) {
     '-ac', '1', '-ar', '24000', '-codec:a', 'libmp3lame', '-b:a', '48k', out,
   ])
   rmSync(src)
+}
+
+/** toMp3 pads every clip with 0.08 s of silence; less speech than this means nothing was said. */
+const PAD = 0.08
+const MIN_SPEECH = 0.15
+const SILENT_TRIES = 3
+const speechSeconds = (file: string) =>
+  Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString()) - PAD
+
+/** Makes one clip; retries a silent result (eleven_v3 varies) and returns false if it stays silent. */
+async function makeClip(job: Job): Promise<boolean> {
+  const out = join(OUT_DIR, clipName(job))
+  for (let i = 0; i < SILENT_TRIES; i++) {
+    toMp3(await tts(job), out)
+    if (speechSeconds(out) >= MIN_SPEECH) return true
+    rmSync(out)
+  }
+  return false
 }
 
 async function pool<T>(xs: T[], fn: (x: T) => Promise<void>) {
@@ -124,9 +148,11 @@ async function generate() {
   const before = await credits()
   let done = 0
   let failure: unknown
+  // A clip that stays silent is left out: the app then plays another voice's clip for that text.
+  const silent: Job[] = []
   try {
     await pool(todo, async (job) => {
-      toMp3(await tts(job), join(OUT_DIR, clipName(job)))
+      if (!(await makeClip(job))) silent.push(job)
       if (++done % 25 === 0 || done === todo.length) console.log(`  ${done}/${todo.length}`)
     })
   } catch (e) {
@@ -156,6 +182,11 @@ async function generate() {
   const after = await credits()
   const { characterLimit } = await client.user.subscription.get()
   console.log(`ElevenLabs credits: ${after - before} this run, ${after} of ${characterLimit} used this month.`)
+  if (silent.length) {
+    console.error(`${silent.length} clips stayed silent after ${SILENT_TRIES} tries and were left out:`)
+    silent.forEach((j) => console.error(`  ${j.voice}${j.tone ? ` (${j.tone})` : ''}: ${JSON.stringify(j.text)}`))
+    process.exitCode = 1
+  }
   if (failure) throw failure
 }
 

@@ -183,7 +183,11 @@ export function Market({ profile, onChange, onBack, view: first = 'shop', hasArt
           wallet={wallet}
           onChange={onChange}
           onSay={say}
-          onClose={() => setPick(undefined)}
+          onClose={() => {
+            setPick(undefined)
+            // Her forging loop has no end of its own: she puts the hammer down when the sheet closes.
+            setClip((c) => (c === 'oma-forge' ? 'oma-idle' : c))
+          }}
         />
       )}
     </div>

@@ -7023,3 +7023,20 @@ button.niche:active .niche-arch {
 .armor-step-tag {
   white-space: nowrap;
 }
+
+/* The card's quiet actions (Part 22: armor on or off, the guard) wrap in one row under its gold button. */
+.card-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 1.25rem;
+}
+
+.card-guard {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--gold-300);
+  font-weight: 700;
+}

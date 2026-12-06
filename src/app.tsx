@@ -5,7 +5,7 @@ import { SEED } from './content/seed.ts'
 import { ARENA } from './content/arena-words.ts'
 import { GameProvider, useGame } from './engine/game.tsx'
 import { arenaOpen, eggKind, goalFill, goalLeft, goalOf, isUnlocked, nextLand, pickDragon, STAGES, stepDue, UNLOCK_ORDER } from './engine/rewards.ts'
-import { earned } from './engine/market.ts'
+import { earned, setGuard, wearArmor } from './engine/market.ts'
 import { atmosphereHere } from './engine/sfx.ts'
 import { emptyProfile, saveProfile } from './engine/storage.ts'
 import type { Dragon, Profile } from './engine/types.ts'
@@ -54,6 +54,7 @@ const SCREENS = {
   'belohnung-ei-90': 'Belohnung, Ei fast voll',
   'grotte-ei-90': 'Grotte, Ei fast voll (Demo)',
   karte: 'Drachenkarte (Demo)',
+  'karte-ruestung': 'Drachenkarte mit Rüstung (Demo)',
   flug: 'Drachenflug zum Ei',
   'flug-wieder': 'Drachenflug von der Karte',
   arena: 'Arena',
@@ -230,7 +231,8 @@ function DevDragon() {
 }
 
 function CollectionScreen() {
-  const { profile } = useGame().data
+  const game = useGame()
+  const { profile } = game.data
   // A grown dragon's card can fly it again; landing brings its card back.
   const [flying, setFlying] = useState<Dragon>()
   const [card, setCard] = useState<string>()
@@ -245,6 +247,8 @@ function CollectionScreen() {
         setCard(d.id)
         setFlying(d)
       }}
+      onWear={(kind, on) => game.market((p) => wearArmor(p, kind, on))}
+      onGuard={(kind) => game.market((p) => setGuard(p, kind))}
     />
   )
 }
@@ -252,6 +256,12 @@ function CollectionScreen() {
 function MarketScreen() {
   const game = useGame()
   return <Market profile={game.data.profile} onChange={game.market} onBack={() => go('')} />
+}
+
+/** A grown dragon's card with armor (Part 22): wearing and the guard work, nothing is saved. */
+function CardDemo() {
+  const [p, setP] = useState<Profile>({ ...DEMO, armor: { perle: { step: 2 } } })
+  return <Collection profile={p} card="a" onBack={noop} onFly={noop} onWear={(k, on) => setP((x) => wearArmor(x, k, on))} onGuard={(k) => setP((x) => setGuard(x, k))} />
 }
 
 /** A market preview on a demo profile: buying works, nothing is saved. */
@@ -352,6 +362,8 @@ function render(s: Screen) {
       return demoReward({ egg: 'tang' }, 93)
     case 'grotte-ei-90':
       return demoHome({ ...DEMO_EGG, goalCrystals: 93 })
+    case 'karte-ruestung':
+      return <CardDemo />
     case 'karte':
       return <Collection profile={{ ...DEMO, dragons: DEMO.dragons.map((d) => (d.id === 'a' ? { ...d, word: 'Hüte' } : d)) }} card="a" onBack={noop} onFly={noop} />
     case 'flug':

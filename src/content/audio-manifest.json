@@ -1,6 +1,9 @@
 {
   "provider": "elevenlabs",
   "model": "eleven_v3",
+  "voiceModels": {
+    "carola": "eleven_multilingual_v2"
+  },
   "speed": 0.85,
   "narrator": "knurps",
   "narratorTones": [
@@ -12,26 +15,26 @@
     "kermy",
     "hopsi",
     "emmy",
-    "knurps"
+    "carola"
   ],
   "clips": {
     "a": [
       "audio/08000faccf0b.mp3",
       "audio/463931217c76.mp3",
       "audio/8b983bcefd16.mp3",
-      "audio/8cf9e68b4b92.mp3"
+      "audio/51132cb95775.mp3"
     ],
     "ä": [
       "audio/84240f46c11f.mp3",
       "audio/ea0459bdd726.mp3",
       "audio/37b52c5d2f7c.mp3",
-      "audio/84bc214ed88f.mp3"
+      "audio/4b742ccd5920.mp3"
     ],
     "ai": [
       "audio/df09cd5e7334.mp3",
       "audio/284d27a6c736.mp3",
       "audio/bb0ea53c1161.mp3",
-      "audio/0438ecf37415.mp3"
+      "audio/9fea317f177b.mp3"
     ],
     "Alles beim ersten Mal! Wie ein echter Drachenmeister!": [
       "audio/c4eaac812102.mp3",
@@ -42,7 +45,7 @@
       "audio/05ef5c25959b.mp3",
       "audio/18795052bc0b.mp3",
       "audio/3c9ef9a4ae5d.mp3",
-      "audio/eb50b0139c3a.mp3"
+      "audio/326698abbde6.mp3"
     ],
     "alt ist ein Adjektiv. Adjektive schreibt man klein.": [
       "audio/8b4595391cd4.mp3",
@@ -53,61 +56,61 @@
       "audio/b2689ef31664.mp3",
       "audio/c217f75d55e3.mp3",
       "audio/a5b1c9e2591f.mp3",
-      "audio/dd57bbb1a7dd.mp3"
+      "audio/118300f11705.mp3"
     ],
     "Am Abend leuchten die Sterne.": [
       "audio/a6fd75e125e9.mp3",
       "audio/ef13129cfca1.mp3",
       "audio/0242cc8fb5cf.mp3",
-      "audio/66c00f7ee8a7.mp3"
+      "audio/a831d73d2c68.mp3"
     ],
     "Am Abend putze ich mir die Zähne.": [
       "audio/0a42a4891651.mp3",
       "audio/3695839768a5.mp3",
       "audio/31e498ae9bb2.mp3",
-      "audio/9c8b191ab6f0.mp3"
+      "audio/b2f9e82c2e5a.mp3"
     ],
     "Am Christbaum hängt ein goldener Engel.": [
       "audio/e1613f897b2b.mp3",
       "audio/a88a4e9951e3.mp3",
       "audio/dafba4dee38f.mp3",
-      "audio/59c1cd82c57f.mp3"
+      "audio/f79b266987d9.mp3"
     ],
     "Am Himmel fliegt ein Flugzeug.": [
       "audio/a18361404ab8.mp3",
       "audio/6dc5e3b92799.mp3",
       "audio/6177ece9cfcb.mp3",
-      "audio/7786d2fd1bbe.mp3"
+      "audio/eee9eecc0fe1.mp3"
     ],
     "Am Himmel scheint die Sonne.": [
       "audio/7e5f772001b4.mp3",
       "audio/ff25c71d414f.mp3",
       "audio/b1d025628506.mp3",
-      "audio/0769dd6dd050.mp3"
+      "audio/6044a3167425.mp3"
     ],
     "Am Morgen wasche ich mir das Gesicht.": [
       "audio/0441c2b510d2.mp3",
       "audio/76852122f549.mp3",
       "audio/2f9128874f80.mp3",
-      "audio/30004fc92a80.mp3"
+      "audio/dd235773317b.mp3"
     ],
     "Am Samstag räume ich mein Zimmer auf.": [
       "audio/649a646e1e8c.mp3",
       "audio/770c52ab2a81.mp3",
       "audio/907e4823fa65.mp3",
-      "audio/6e30f3bd7042.mp3"
+      "audio/389c63bf9f72.mp3"
     ],
     "Am Zug winken wir zum Abschied.": [
       "audio/04c6aaf11402.mp3",
       "audio/beca45f67a6e.mp3",
       "audio/7e1e02831a62.mp3",
-      "audio/e6dccd6ca945.mp3"
+      "audio/a1b99812bb04.mp3"
     ],
     "Äpfel": [
       "audio/2a13a12c5139.mp3",
       "audio/f729afee84ed.mp3",
       "audio/eb862fd85903.mp3",
-      "audio/797d7c418d87.mp3"
+      "audio/4637c154b9af.mp3"
     ],
     "Äpfel mit ä, weil es von Apfel kommt.": [
       "audio/77aa7d3d878a.mp3",
@@ -118,55 +121,55 @@
       "audio/b0b526150faf.mp3",
       "audio/5b2950cb52ae.mp3",
       "audio/30c463447741.mp3",
-      "audio/55bee874fa98.mp3"
+      "audio/a3d69eba1500.mp3"
     ],
     "au": [
       "audio/35ffbbffd135.mp3",
       "audio/fd766a1fdbde.mp3",
       "audio/950e611e602d.mp3",
-      "audio/c288a338b1e9.mp3"
+      "audio/e81fbaad6201.mp3"
     ],
     "äu": [
       "audio/e4e4454e1004.mp3",
       "audio/1c5c8686cba9.mp3",
       "audio/d407784b41bf.mp3",
-      "audio/0410a12ddb6c.mp3"
+      "audio/37facd99a76e.mp3"
     ],
     "Auf dem Brot ist Butter.": [
       "audio/335d3ff98786.mp3",
       "audio/ec6b05f3017e.mp3",
       "audio/26fa11eb28ec.mp3",
-      "audio/13f8c94a1867.mp3"
+      "audio/ec44ac85b12e.mp3"
     ],
     "Auge": [
       "audio/728520b27a24.mp3",
       "audio/a218c7761bf9.mp3",
       "audio/3ec5bfb04155.mp3",
-      "audio/f9e441d2dd2a.mp3"
+      "audio/2362b864c9e7.mp3"
     ],
     "Auto": [
       "audio/ad1e8d234050.mp3",
       "audio/3a0a1859355b.mp3",
       "audio/805ee93451ed.mp3",
-      "audio/ecc6ded73001.mp3"
+      "audio/d116c4b5ce00.mp3"
     ],
     "Autos": [
       "audio/45517c219505.mp3",
       "audio/5a03c07e5d84.mp3",
       "audio/e69aaba9203c.mp3",
-      "audio/0985926b2fd7.mp3"
+      "audio/246b88fc4b5d.mp3"
     ],
     "Bahn": [
       "audio/21e0ec20a1fd.mp3",
       "audio/605374cdd647.mp3",
       "audio/136df1bf714e.mp3",
-      "audio/4dda4f47dc42.mp3"
+      "audio/25a9fac7f21f.mp3"
     ],
     "Ball": [
       "audio/33b7c9f82303.mp3",
       "audio/7ecd34ed46f6.mp3",
       "audio/3b61e5d32888.mp3",
-      "audio/6932074c0986.mp3"
+      "audio/31c7741591a2.mp3"
     ],
     "Ball ist ein Nomen. Nomen schreibt man groß.": [
       "audio/00a35af4833c.mp3",
@@ -177,43 +180,43 @@
       "audio/6261ab4a092c.mp3",
       "audio/efde0e7d8638.mp3",
       "audio/4ff29536d7f9.mp3",
-      "audio/8d2025f3699f.mp3"
+      "audio/e503633dd987.mp3"
     ],
     "Bank": [
       "audio/75139f808e1c.mp3",
       "audio/642acd5d1890.mp3",
       "audio/e648e075573f.mp3",
-      "audio/835b3e7636aa.mp3"
+      "audio/e95dabf654bd.mp3"
     ],
     "Bär": [
       "audio/1684bd057bba.mp3",
       "audio/22ede63f7dc6.mp3",
       "audio/17ff0e0e284e.mp3",
-      "audio/8ff62ee4f2de.mp3"
+      "audio/7ded86542ba8.mp3"
     ],
     "Bären": [
       "audio/8859e791e1b0.mp3",
       "audio/f16b9cc727a6.mp3",
       "audio/79fcc75d2350.mp3",
-      "audio/f30408726a81.mp3"
+      "audio/fa542893a884.mp3"
     ],
     "Bauch": [
       "audio/2cb40d8a0838.mp3",
       "audio/3765a882a826.mp3",
       "audio/64f0f543c1a8.mp3",
-      "audio/41ada7b9f186.mp3"
+      "audio/3be84542bbbc.mp3"
     ],
     "Bäuche": [
       "audio/fd29eb1b0b93.mp3",
       "audio/80b0dd6ddc9a.mp3",
       "audio/fffc2ebb80e2.mp3",
-      "audio/d464bb001b93.mp3"
+      "audio/9b9c53d45294.mp3"
     ],
     "bauen": [
       "audio/1c4065c971b6.mp3",
       "audio/a67d7e6262be.mp3",
       "audio/d6d6e1e04ee5.mp3",
-      "audio/ff9b75911f89.mp3"
+      "audio/211a1addd95a.mp3"
     ],
     "bauen ist ein Verb. Verben schreibt man klein.": [
       "audio/4381114ead23.mp3",
@@ -224,7 +227,7 @@
       "audio/a49a1ed0aacc.mp3",
       "audio/0c7055224f60.mp3",
       "audio/9f51f0b1c2c1.mp3",
-      "audio/f1d3cd6b5376.mp3"
+      "audio/bcd28f319659.mp3"
     ],
     "Baum ist ein Nomen. Nomen schreibt man groß.": [
       "audio/4bce8b9f5ff2.mp3",
@@ -235,7 +238,7 @@
       "audio/27737216663b.mp3",
       "audio/2749a5641519.mp3",
       "audio/f6675d064205.mp3",
-      "audio/168e6da592fd.mp3"
+      "audio/866d75183226.mp3"
     ],
     "Bäume mit äu, weil es von Baum kommt.": [
       "audio/f8dfbc97a41f.mp3",
@@ -246,19 +249,19 @@
       "audio/f63943890d81.mp3",
       "audio/0fa89efab2d0.mp3",
       "audio/c31a13bc938c.mp3",
-      "audio/b04a04c4b44d.mp3"
+      "audio/044c9000e9e7.mp3"
     ],
     "Bei Wind steigt mein Drachen hoch in die Luft.": [
       "audio/52ddc9d79f94.mp3",
       "audio/3818611ad7d1.mp3",
       "audio/1b1ab0a8637f.mp3",
-      "audio/2f9258057012.mp3"
+      "audio/6abd95839b35.mp3"
     ],
     "Bein": [
       "audio/f595269e39c2.mp3",
       "audio/7d188b82db77.mp3",
       "audio/902cf530274f.mp3",
-      "audio/f1e0cb45f35e.mp3"
+      "audio/956c97efaf42.mp3"
     ],
     "Bekommt das a zwei Punkte?": [
       "audio/f056f0bd408e.mp3",
@@ -279,37 +282,37 @@
       "audio/1a676e39369d.mp3",
       "audio/ce3d3e3db4d1.mp3",
       "audio/013ac2f362b6.mp3",
-      "audio/719e4b3375bf.mp3"
+      "audio/83203aee7e77.mp3"
     ],
     "Betten": [
       "audio/05e911d6755a.mp3",
       "audio/d1ed59d0f501.mp3",
       "audio/2bbe53427bbe.mp3",
-      "audio/c7df0bd0c3a0.mp3"
+      "audio/171cd6d8a78e.mp3"
     ],
     "Biene": [
       "audio/46a8094611af.mp3",
       "audio/21a907e6dcfb.mp3",
       "audio/ed7b89c2f51a.mp3",
-      "audio/f226038805f0.mp3"
+      "audio/01f7809cef21.mp3"
     ],
     "Birne": [
       "audio/ec86d5b01525.mp3",
       "audio/2f938468664d.mp3",
       "audio/1eebf8e3468c.mp3",
-      "audio/fb36513b1fda.mp3"
+      "audio/27cb4cf56284.mp3"
     ],
     "bitten": [
       "audio/d5bdf2c81431.mp3",
       "audio/92183875d3ec.mp3",
       "audio/4988fa99f31e.mp3",
-      "audio/c732af4c4dfc.mp3"
+      "audio/6c5e6c8d53ca.mp3"
     ],
     "Blätter": [
       "audio/7784ecef8567.mp3",
       "audio/c43a7cfee61f.mp3",
       "audio/4b84709f2b77.mp3",
-      "audio/4329412c5d49.mp3"
+      "audio/90382809c1a2.mp3"
     ],
     "Blätter mit ä, weil es von Blatt kommt.": [
       "audio/5d76ece24003.mp3",
@@ -320,7 +323,7 @@
       "audio/fcc9d1bf5c4c.mp3",
       "audio/4520434eb27f.mp3",
       "audio/f6e249fa7131.mp3",
-      "audio/ad0dceb52059.mp3"
+      "audio/3759b0314432.mp3"
     ],
     "Brich den Zauber! Schreib das Wort richtig.": [
       "audio/c27e5cd38d76.mp3",
@@ -331,31 +334,31 @@
       "audio/6374cac9e89e.mp3",
       "audio/368e7b88c5d9.mp3",
       "audio/c52d0750f065.mp3",
-      "audio/94666f40c770.mp3"
+      "audio/1ad1e9ea9e00.mp3"
     ],
     "Briefe": [
       "audio/be902915cdc6.mp3",
       "audio/7b5bb43784ac.mp3",
       "audio/d8607a2fca52.mp3",
-      "audio/745df183f52a.mp3"
+      "audio/143883776e83.mp3"
     ],
     "Brille": [
       "audio/8ba89bb599d5.mp3",
       "audio/69ddd1c28902.mp3",
       "audio/fd1a0c39d389.mp3",
-      "audio/e3dc6004d5a4.mp3"
+      "audio/0c8711a9a2e5.mp3"
     ],
     "bringen": [
       "audio/e677f2f50f6c.mp3",
       "audio/c0acd14f96b9.mp3",
       "audio/c8f19edf8623.mp3",
-      "audio/0b610ff219af.mp3"
+      "audio/9c34c5a90f78.mp3"
     ],
     "Brot": [
       "audio/798e224af0bf.mp3",
       "audio/73f7f1a17c97.mp3",
       "audio/572a950db1e0.mp3",
-      "audio/a5eedcd3f9bc.mp3"
+      "audio/01ab0174581f.mp3"
     ],
     "Brot ist ein Nomen. Nomen schreibt man groß.": [
       "audio/0adc09f71572.mp3",
@@ -366,19 +369,19 @@
       "audio/a74bfad7e3fa.mp3",
       "audio/fb9813c2587c.mp3",
       "audio/09b93c6fbbdb.mp3",
-      "audio/ab9e189ce38d.mp3"
+      "audio/89c2614c0938.mp3"
     ],
     "Brücke": [
       "audio/82b8d4e1a7c4.mp3",
       "audio/54df6fbc1169.mp3",
       "audio/40016754b089.mp3",
-      "audio/8ee49c1749e8.mp3"
+      "audio/139e6637078c.mp3"
     ],
     "Buch": [
       "audio/d350356521da.mp3",
       "audio/0427b30c6bb5.mp3",
       "audio/484aa9bf320f.mp3",
-      "audio/d3443fa49cfb.mp3"
+      "audio/38d163688612.mp3"
     ],
     "Buch ist ein Nomen. Nomen schreibt man groß.": [
       "audio/3c16fa307e1f.mp3",
@@ -389,55 +392,55 @@
       "audio/7f44e4d25936.mp3",
       "audio/1d6508371250.mp3",
       "audio/8bd534995f2b.mp3",
-      "audio/16430632c96d.mp3"
+      "audio/85e6f3dfffab.mp3"
     ],
     "Bürste": [
       "audio/bdc493b6b0ff.mp3",
       "audio/e07d6ae014fb.mp3",
       "audio/8ba01f3b625b.mp3",
-      "audio/73c08e361f17.mp3"
+      "audio/d24e26f4829b.mp3"
     ],
     "Butter": [
       "audio/227838945ccc.mp3",
       "audio/fd3308c2351d.mp3",
       "audio/12c34018720e.mp3",
-      "audio/e9abbc0f3afa.mp3"
+      "audio/cd9551cf00a2.mp3"
     ],
     "Chaos": [
       "audio/e9ec6936d220.mp3",
       "audio/2f75d2e1ddb2.mp3",
       "audio/45f99c75714f.mp3",
-      "audio/7ad5488ac075.mp3"
+      "audio/880a05394d3d.mp3"
     ],
     "Chlor": [
       "audio/e3eec53df40f.mp3",
       "audio/225c283eb5aa.mp3",
       "audio/03459429c558.mp3",
-      "audio/267af1e27eae.mp3"
+      "audio/9927ff6b35c4.mp3"
     ],
     "Chor": [
       "audio/303de1cd3cc8.mp3",
       "audio/c17f18c307b6.mp3",
       "audio/51491835daa1.mp3",
-      "audio/959f2def6f67.mp3"
+      "audio/784bf0d73cde.mp3"
     ],
     "Christbaum": [
       "audio/ef4f368b63a8.mp3",
       "audio/30fcde61d99a.mp3",
       "audio/066c82a8b70c.mp3",
-      "audio/31ad142c50bc.mp3"
+      "audio/61eff8d200cf.mp3"
     ],
     "Christina": [
       "audio/0a15fefd5f68.mp3",
       "audio/46b0f23ffea4.mp3",
       "audio/189fd3ea9be2.mp3",
-      "audio/01abd3421af3.mp3"
+      "audio/b7c2e805968f.mp3"
     ],
     "Dächer": [
       "audio/8c3eb7789de9.mp3",
       "audio/655d19831229.mp3",
       "audio/4a0ef0ddfaf7.mp3",
-      "audio/d62161c147be.mp3"
+      "audio/1c67bbc7d375.mp3"
     ],
     "Dächer mit ä, weil es von Dach kommt.": [
       "audio/1a48cf07c7e1.mp3",
@@ -448,139 +451,139 @@
       "audio/6de6a963a39f.mp3",
       "audio/3bb497f500b6.mp3",
       "audio/b2ffe1fcc146.mp3",
-      "audio/9ab3d983122f.mp3"
+      "audio/ba26da68111c.mp3"
     ],
     "das Auto": [
       "audio/1516a6913455.mp3",
       "audio/bb5bf584dcfe.mp3",
       "audio/46fca60f6b93.mp3",
-      "audio/bb3343bb65dd.mp3"
+      "audio/c8c027dfe0b7.mp3"
     ],
     "das Bett": [
       "audio/e69b9676e414.mp3",
       "audio/b5169b5ff772.mp3",
       "audio/f74b71db665b.mp3",
-      "audio/a8ceda1379d4.mp3"
+      "audio/a1d510c617ba.mp3"
     ],
     "das Blatt": [
       "audio/143053d8d75b.mp3",
       "audio/e66358a388b2.mp3",
       "audio/fa315a4a7aac.mp3",
-      "audio/03c7be9b5e4d.mp3"
+      "audio/a63fb9391edc.mp3"
     ],
     "Das Brot liegt auf dem Teller.": [
       "audio/af0326df38a3.mp3",
       "audio/8f851456603f.mp3",
       "audio/1ffef5ea705f.mp3",
-      "audio/6df1ed163b3b.mp3"
+      "audio/a259684e33c6.mp3"
     ],
     "Das Brötchen kostet einen Euro.": [
       "audio/3791f90e8166.mp3",
       "audio/aaae3fb4d61d.mp3",
       "audio/95e1b1d63b33.mp3",
-      "audio/61e210389e75.mp3"
+      "audio/03dcbd67d32e.mp3"
     ],
     "das Buch": [
       "audio/2afb95fac3c8.mp3",
       "audio/57f72ccecc8b.mp3",
       "audio/3c86176f7a4a.mp3",
-      "audio/3cf6aa1a0169.mp3"
+      "audio/5b43d85c3106.mp3"
     ],
     "das Dach": [
       "audio/2603e93573fd.mp3",
       "audio/6d76dae1d61c.mp3",
       "audio/86fd8217f9ec.mp3",
-      "audio/b26ef2b47abf.mp3"
+      "audio/8583e6379294.mp3"
     ],
     "Das Dach ist aus roten Ziegeln.": [
       "audio/1651eb447d68.mp3",
       "audio/ad60d406f7f7.mp3",
       "audio/f3e1732fbcd4.mp3",
-      "audio/1689d2864b39.mp3"
+      "audio/730dabe8411b.mp3"
     ],
     "das Ei": [
       "audio/147eec9ae080.mp3",
       "audio/d3ec9f9eebc1.mp3",
       "audio/e91c8f905555.mp3",
-      "audio/b78696c6e4c9.mp3"
+      "audio/bf099f8d9ea8.mp3"
     ],
     "Das Eis ist süß.": [
       "audio/116084dfb919.mp3",
       "audio/bd885dc47981.mp3",
       "audio/df6b2600c48f.mp3",
-      "audio/1bff159b1927.mp3"
+      "audio/72b60250b7e5.mp3"
     ],
     "das Glas": [
       "audio/4de938e8a74f.mp3",
       "audio/e0288d5a13ef.mp3",
       "audio/3d7e206a9d85.mp3",
-      "audio/c5eaa8da2175.mp3"
+      "audio/b6f0dc33aa65.mp3"
     ],
     "das Haus": [
       "audio/b7774cb10430.mp3",
       "audio/d37cf39391e4.mp3",
       "audio/3022a3cf9485.mp3",
-      "audio/02a75d6e7892.mp3"
+      "audio/0af15d238284.mp3"
     ],
     "das Kind": [
       "audio/d5a162ba4e84.mp3",
       "audio/9b214e85a043.mp3",
       "audio/f9999758f80a.mp3",
-      "audio/764077398141.mp3"
+      "audio/d509f30108cc.mp3"
     ],
     "Das Kind hat Fieber und liegt im Bett.": [
       "audio/ed02322394c9.mp3",
       "audio/c04921b66d0d.mp3",
       "audio/762ffd4c2bb8.mp3",
-      "audio/056166671435.mp3"
+      "audio/13fb4bf62011.mp3"
     ],
     "Das Mädchen sitzt auf der Schaukel.": [
       "audio/6eb3a7b41a4d.mp3",
       "audio/553dff1e8705.mp3",
       "audio/ab315f671432.mp3",
-      "audio/5fab9e6524b0.mp3"
+      "audio/3ff20506a7b0.mp3"
     ],
     "Das Mädchen trägt ein rotes Kleid.": [
       "audio/66172748b098.mp3",
       "audio/04b141a3d17b.mp3",
       "audio/71c8e55e9ed6.mp3",
-      "audio/f9df9f6787b1.mp3"
+      "audio/aed740e48da4.mp3"
     ],
     "Das Messer hat eine scharfe Klinge.": [
       "audio/26b55fbac96a.mp3",
       "audio/4314690c2e05.mp3",
       "audio/a0b0b2fdad9b.mp3",
-      "audio/cc0ed4eea74b.mp3"
+      "audio/43825eb2c201.mp3"
     ],
     "das Pferd": [
       "audio/17c946f705f2.mp3",
       "audio/459b793145c8.mp3",
       "audio/d26f77824aae.mp3",
-      "audio/9ca3e7de4e8b.mp3"
+      "audio/7b90100a9f43.mp3"
     ],
     "das Rad": [
       "audio/4d5656aba495.mp3",
       "audio/0084a85b3dbb.mp3",
       "audio/ea935d4d0015.mp3",
-      "audio/c15f7a623ed2.mp3"
+      "audio/a9729e5d8d7f.mp3"
     ],
     "das Schaf": [
       "audio/49a7a4ce0ed2.mp3",
       "audio/1390e77cb342.mp3",
       "audio/568e492d4d79.mp3",
-      "audio/cd738b69d586.mp3"
+      "audio/ed9e9a9eb658.mp3"
     ],
     "Daumen": [
       "audio/3b5bcf295cb8.mp3",
       "audio/47909792ec41.mp3",
       "audio/deb8276e1c53.mp3",
-      "audio/b0b3c9991922.mp3"
+      "audio/f81f217f1c9f.mp3"
     ],
     "Decke": [
       "audio/76a105f6d766.mp3",
       "audio/8322d40630fb.mp3",
       "audio/c8df4090019d.mp3",
-      "audio/f20bf3d0d575.mp3"
+      "audio/8008165c9dac.mp3"
     ],
     "Dein Drache hat ein Ei gefunden!": [
       "audio/346f0b58021b.mp3",
@@ -606,511 +609,511 @@
       "audio/24eef264d8b0.mp3",
       "audio/85223f6bbe2d.mp3",
       "audio/abe66b4e9b63.mp3",
-      "audio/b48d5c2db2cd.mp3"
+      "audio/bc4f61cc441c.mp3"
     ],
     "der Ball": [
       "audio/2e0361717ce0.mp3",
       "audio/d6bd34b83260.mp3",
       "audio/6c52f7e7a84d.mp3",
-      "audio/683de7cc5ded.mp3"
+      "audio/90e954b70597.mp3"
     ],
     "der Bär": [
       "audio/7dbc449a1cd1.mp3",
       "audio/7901cf9a2e00.mp3",
       "audio/3ff31e022a18.mp3",
-      "audio/aa87a276b140.mp3"
+      "audio/46539a1f4952.mp3"
     ],
     "Der Bär fängt einen Fisch im Fluss.": [
       "audio/4aa027c29348.mp3",
       "audio/4c7a047d8c95.mp3",
       "audio/5c89a0761976.mp3",
-      "audio/741a53907f2a.mp3"
+      "audio/17e73c20650a.mp3"
     ],
     "Der Bär läuft heute weit.": [
       "audio/d59ded0ebeb2.mp3",
       "audio/631c4e0b929a.mp3",
       "audio/23eda4971df1.mp3",
-      "audio/0fd232290701.mp3"
+      "audio/7616c9770ad0.mp3"
     ],
     "Der Bär schläft im Winter in seiner Höhle.": [
       "audio/fdcacb91e408.mp3",
       "audio/7db413a8c52f.mp3",
       "audio/090a7afbac69.mp3",
-      "audio/f7fb99405956.mp3"
+      "audio/f67c4a13e909.mp3"
     ],
     "der Bauch": [
       "audio/e2d019952c84.mp3",
       "audio/81112a5682d6.mp3",
       "audio/094405132740.mp3",
-      "audio/0f9f4a22baa3.mp3"
+      "audio/751e02443d67.mp3"
     ],
     "der Baum": [
       "audio/dc0756a34c2e.mp3",
       "audio/294cac4fec67.mp3",
       "audio/0c43033b1df8.mp3",
-      "audio/b4a49420fe34.mp3"
+      "audio/b8dfe64a527f.mp3"
     ],
     "Der Drache speit Feuer.": [
       "audio/c85823172039.mp3",
       "audio/408bf9fb346d.mp3",
       "audio/35e6138e72ec.mp3",
-      "audio/66ec83b9b33a.mp3"
+      "audio/50ecb7ee45a3.mp3"
     ],
     "der Fisch": [
       "audio/546c5faaf143.mp3",
       "audio/2604ba1681db.mp3",
       "audio/5384e47a116b.mp3",
-      "audio/d1c525079d3a.mp3"
+      "audio/73fa60e9d08e.mp3"
     ],
     "der Frosch": [
       "audio/8ecec27ebfcd.mp3",
       "audio/47cb6a75df0e.mp3",
       "audio/753ef6518e1b.mp3",
-      "audio/03b705c3e78b.mp3"
+      "audio/a3582b9625eb.mp3"
     ],
     "der Fuchs": [
       "audio/60a7a16377d4.mp3",
       "audio/0175023b2aec.mp3",
       "audio/dff1feea7061.mp3",
-      "audio/42138ca0792b.mp3"
+      "audio/2f645492a9c8.mp3"
     ],
     "Der Fuchs läuft in den Wald.": [
       "audio/696be11fc6c0.mp3",
       "audio/668fd2eb30e1.mp3",
       "audio/5532fcd5f091.mp3",
-      "audio/ab42ddc3042b.mp3"
+      "audio/59281ca76222.mp3"
     ],
     "der Fuß": [
       "audio/3d71445bc97e.mp3",
       "audio/3eff59ed8505.mp3",
       "audio/d94f0f96d60e.mp3",
-      "audio/529cc6073f4a.mp3"
+      "audio/de7b2cf4a00d.mp3"
     ],
     "der Hund": [
       "audio/2ae639bed62e.mp3",
       "audio/af62a5ddc44f.mp3",
       "audio/72933eef199e.mp3",
-      "audio/428cee56be29.mp3"
+      "audio/7e81b0f931b5.mp3"
     ],
     "Der Hund liegt auf seiner Decke.": [
       "audio/f1960c6bdf03.mp3",
       "audio/26c690b45c62.mp3",
       "audio/c8d3b47931ec.mp3",
-      "audio/43655c509c9d.mp3"
+      "audio/3e78679ba1a7.mp3"
     ],
     "Der Hund springt über den Zaun.": [
       "audio/a2d745150cd7.mp3",
       "audio/3405f85e785c.mp3",
       "audio/93be75bbe7db.mp3",
-      "audio/e82b1d5dd6eb.mp3"
+      "audio/b693cda41055.mp3"
     ],
     "der Hut": [
       "audio/8c65fe1dda90.mp3",
       "audio/ae4a4b1c5335.mp3",
       "audio/5c3a7fbb06d4.mp3",
-      "audio/dd6ad301482a.mp3"
+      "audio/be55b2cb1928.mp3"
     ],
     "Der Igel schläft im Laub.": [
       "audio/de7cbb4b982f.mp3",
       "audio/f016fe590a19.mp3",
       "audio/e9e609aeedff.mp3",
-      "audio/a65e390fe7c3.mp3"
+      "audio/8ce96dec3555.mp3"
     ],
     "Der Junge hat sich das Bein gebrochen.": [
       "audio/c380a99757f1.mp3",
       "audio/110104f5af6d.mp3",
       "audio/7e9322ccdfde.mp3",
-      "audio/899a20df3a4a.mp3"
+      "audio/b01999563b53.mp3"
     ],
     "Der Junge lässt einen Drachen steigen.": [
       "audio/852a50c7d08b.mp3",
       "audio/20d0018d7918.mp3",
       "audio/dccf2210ae83.mp3",
-      "audio/75b231be895e.mp3"
+      "audio/dc4f6e05837e.mp3"
     ],
     "Der Kaiser hat eine Krone.": [
       "audio/0e79074e8e83.mp3",
       "audio/3770f01f1c51.mp3",
       "audio/b900ec59223f.mp3",
-      "audio/58c69e22223e.mp3"
+      "audio/17fbd69b4031.mp3"
     ],
     "der Kopf": [
       "audio/acc923e43220.mp3",
       "audio/c6e49f1bb5cf.mp3",
       "audio/687820d7b037.mp3",
-      "audio/8d82302c61e5.mp3"
+      "audio/dd7f739a9ec4.mp3"
     ],
     "der Korb": [
       "audio/502624fdf156.mp3",
       "audio/f6c41bf83aee.mp3",
       "audio/efa44c153f6b.mp3",
-      "audio/51149560a234.mp3"
+      "audio/acf4e0a522c7.mp3"
     ],
     "Der Löwe hat eine Mähne.": [
       "audio/3a0c5001232a.mp3",
       "audio/c95e2c5a9d8b.mp3",
       "audio/822dc6d6e432.mp3",
-      "audio/32c3b3276f00.mp3"
+      "audio/ed9a3de45248.mp3"
     ],
     "der Mann": [
       "audio/5eafb4ce7b6d.mp3",
       "audio/1759ed2fc1ae.mp3",
       "audio/49304a2f8900.mp3",
-      "audio/90ecf8d36159.mp3"
+      "audio/fdb6c4badfaa.mp3"
     ],
     "Der Mann steigt auf die Leiter.": [
       "audio/3199818829a4.mp3",
       "audio/eb1f026ab704.mp3",
       "audio/f4993ee8d929.mp3",
-      "audio/7106e68b51ba.mp3"
+      "audio/aea245eaa303.mp3"
     ],
     "Der Opa liest auf der Bank die Zeitung.": [
       "audio/e86def6c974f.mp3",
       "audio/e786d68795bd.mp3",
       "audio/2b4482bb5311.mp3",
-      "audio/202872f782dd.mp3"
+      "audio/2ce979c6823e.mp3"
     ],
     "der Schuh": [
       "audio/84b9b406ee26.mp3",
       "audio/8919cfb22296.mp3",
       "audio/a9d081eb1ebb.mp3",
-      "audio/e4e7569b6dde.mp3"
+      "audio/3b951b44009e.mp3"
     ],
     "der Stuhl": [
       "audio/90154544fc34.mp3",
       "audio/3f5c15c4733b.mp3",
       "audio/628e3d9c9a3a.mp3",
-      "audio/0fdac2ece8c9.mp3"
+      "audio/5d878e1efd03.mp3"
     ],
     "der Tisch": [
       "audio/7ca28e3dacb6.mp3",
       "audio/bbf28507c19c.mp3",
       "audio/c43b6a5c1d1e.mp3",
-      "audio/85fe5913a71a.mp3"
+      "audio/2e15dd70241c.mp3"
     ],
     "der Topf": [
       "audio/ab39424541b8.mp3",
       "audio/fcfc59c6055d.mp3",
       "audio/740c8ac4ab0d.mp3",
-      "audio/486ded81bc4f.mp3"
+      "audio/ebcea968324a.mp3"
     ],
     "der Turm": [
       "audio/6342339ab768.mp3",
       "audio/1315b04e02dd.mp3",
       "audio/55e0e2262613.mp3",
-      "audio/3824b488037c.mp3"
+      "audio/521c52599904.mp3"
     ],
     "Der Vater trägt einen schweren Koffer.": [
       "audio/79fb61bad938.mp3",
       "audio/ab994a30a981.mp3",
       "audio/3e603af1a3d2.mp3",
-      "audio/b66d474f5cbf.mp3"
+      "audio/9a5d1dd280ef.mp3"
     ],
     "der Vogel": [
       "audio/206b7bd21d1f.mp3",
       "audio/cfcd80d400c5.mp3",
       "audio/d33680200169.mp3",
-      "audio/625735c2c08d.mp3"
+      "audio/2a30dfe66140.mp3"
     ],
     "der Wolf": [
       "audio/401a4c530c7c.mp3",
       "audio/d0ecd150f6c2.mp3",
       "audio/79ebd05f2742.mp3",
-      "audio/f6b7f472cd87.mp3"
+      "audio/461243587e91.mp3"
     ],
     "der Zahn": [
       "audio/ecc0dd521f70.mp3",
       "audio/62c6f68d9028.mp3",
       "audio/93fd662a64c1.mp3",
-      "audio/a2ed8ec7aa70.mp3"
+      "audio/ccbc9b0729ef.mp3"
     ],
     "der Zaun": [
       "audio/09bbc6e1ca30.mp3",
       "audio/b2a98a35b85c.mp3",
       "audio/e7b63b53d51d.mp3",
-      "audio/0d84cdb8796e.mp3"
+      "audio/0ad3d66555ab.mp3"
     ],
     "der Zug": [
       "audio/395160cb9ca4.mp3",
       "audio/f98be33fb1b8.mp3",
       "audio/705019319f83.mp3",
-      "audio/9370cf2e25e2.mp3"
+      "audio/7ca6466e17ea.mp3"
     ],
     "Der Zug fährt auf der Schiene.": [
       "audio/f02d2a0ca97e.mp3",
       "audio/fb316bf3e49c.mp3",
       "audio/c3049e727786.mp3",
-      "audio/fed586a7f24a.mp3"
+      "audio/cee236bc11a5.mp3"
     ],
     "die Äpfel": [
       "audio/634b9f5523bd.mp3",
       "audio/0c226b54216c.mp3",
       "audio/98b05c2441a7.mp3",
-      "audio/0bf3193401c7.mp3"
+      "audio/ec5f8c211ca2.mp3"
     ],
     "Die Autos fahren auf der Straße.": [
       "audio/abf56cd37e57.mp3",
       "audio/aabf4355c1cf.mp3",
       "audio/c0d0ae42b3da.mp3",
-      "audio/65ef988e09ca.mp3"
+      "audio/9a8018f6a3ce.mp3"
     ],
     "die Bäume": [
       "audio/a3e8dbf1bb7c.mp3",
       "audio/c11560d08163.mp3",
       "audio/cf65afbd0deb.mp3",
-      "audio/1d67d4cebb97.mp3"
+      "audio/f3ebcaaeb9c4.mp3"
     ],
     "Die Bäume sind grün.": [
       "audio/a993bc29c466.mp3",
       "audio/7a0cb9d1f891.mp3",
       "audio/5481fa2eb70a.mp3",
-      "audio/e66fd1878d3c.mp3"
+      "audio/97b39d19dde6.mp3"
     ],
     "die Blätter": [
       "audio/d3f05f423af1.mp3",
       "audio/1610df173135.mp3",
       "audio/f96418d14831.mp3",
-      "audio/02dc5fe3b5f3.mp3"
+      "audio/c06aa8357e26.mp3"
     ],
     "die Blume": [
       "audio/6cff95c301c8.mp3",
       "audio/c24f8ecf368a.mp3",
       "audio/94581313fa28.mp3",
-      "audio/a03cd389fcba.mp3"
+      "audio/d868521d2831.mp3"
     ],
     "die Blumen": [
       "audio/505b65ca202d.mp3",
       "audio/149a28b767e0.mp3",
       "audio/a648721e0ee8.mp3",
-      "audio/cd876e6271b7.mp3"
+      "audio/657ca52cc847.mp3"
     ],
     "die Dächer": [
       "audio/d40e948a5695.mp3",
       "audio/1085a0cc9e39.mp3",
       "audio/419e6340d754.mp3",
-      "audio/2ecb7667cd60.mp3"
+      "audio/f250e5790aa6.mp3"
     ],
     "Die Eule schläft am Tag.": [
       "audio/ebb63fbed849.mp3",
       "audio/797e4198a0ba.mp3",
       "audio/dcbd1efe3c27.mp3",
-      "audio/375b18439374.mp3"
+      "audio/b7068496e752.mp3"
     ],
     "Die Eule sitzt auf einem Baum.": [
       "audio/b98e1c7cfa33.mp3",
       "audio/29bb21a2c77d.mp3",
       "audio/b17bdfbae474.mp3",
-      "audio/931e81d82f1c.mp3"
+      "audio/7d6fd7b9d267.mp3"
     ],
     "Die Eule sitzt in der Nacht im Baum.": [
       "audio/bf9dd786b651.mp3",
       "audio/665e29abca4c.mp3",
       "audio/82660730924f.mp3",
-      "audio/12094661d574.mp3"
+      "audio/3855404095bb.mp3"
     ],
     "Die Fahne hängt an einer langen Stange.": [
       "audio/931887180c8f.mp3",
       "audio/769731e34f9c.mp3",
       "audio/6f64ee5a293a.mp3",
-      "audio/63e3c904aea9.mp3"
+      "audio/b87420558d46.mp3"
     ],
     "die Fische": [
       "audio/08916cf6ea42.mp3",
       "audio/62f2a5c9346c.mp3",
       "audio/4da3d32ae18e.mp3",
-      "audio/4bd0a35ddd79.mp3"
+      "audio/fda6915cf122.mp3"
     ],
     "die Füße": [
       "audio/2ec73579a122.mp3",
       "audio/5df22e65cf7d.mp3",
       "audio/35907e55cbd6.mp3",
-      "audio/bcd95c040f12.mp3"
+      "audio/cf8e8e503f21.mp3"
     ],
     "die Gans": [
       "audio/a19831879b62.mp3",
       "audio/0188d214117b.mp3",
       "audio/fe912b327a16.mp3",
-      "audio/0e1a625c5cd4.mp3"
+      "audio/1346aec41c82.mp3"
     ],
     "die Gläser": [
       "audio/fc2fc68ef58d.mp3",
       "audio/cab4e1afd1c3.mp3",
       "audio/6519af4bbb56.mp3",
-      "audio/8f28b3cd3152.mp3"
+      "audio/f3db2f93e459.mp3"
     ],
     "Die Glocken läuten in der Kirche.": [
       "audio/299a1c853b40.mp3",
       "audio/77352c6fd15c.mp3",
       "audio/e5eab6d10bea.mp3",
-      "audio/01ee9e29bfb2.mp3"
+      "audio/194a11fe928d.mp3"
     ],
     "die Hand": [
       "audio/a9efa0161040.mp3",
       "audio/bb0baa66f83f.mp3",
       "audio/7f3824c626ea.mp3",
-      "audio/6edeadbe3a8c.mp3"
+      "audio/582a7e7973a8.mp3"
     ],
     "die Hände": [
       "audio/21502e99c7cc.mp3",
       "audio/87d6ab4fd484.mp3",
       "audio/66fcc2c2a146.mp3",
-      "audio/22bb51f1b2f1.mp3"
+      "audio/17eb0733e56b.mp3"
     ],
     "die Häuser": [
       "audio/e61d5b376bd5.mp3",
       "audio/51e9258266d2.mp3",
       "audio/26f207fdd0ca.mp3",
-      "audio/044d26da2f62.mp3"
+      "audio/d3b1d8af5e67.mp3"
     ],
     "die Hose": [
       "audio/128d8cbdb43f.mp3",
       "audio/bffa6d6b09fc.mp3",
       "audio/8ac65aad0c7a.mp3",
-      "audio/120dfd1f9671.mp3"
+      "audio/67ab498430eb.mp3"
     ],
     "die Hunde": [
       "audio/9174e8274684.mp3",
       "audio/24f4561093c5.mp3",
       "audio/ec6b0a01c22a.mp3",
-      "audio/c33dcd85b0eb.mp3"
+      "audio/b12d793a3faf.mp3"
     ],
     "die Hüte": [
       "audio/1b8e501a4bea.mp3",
       "audio/ff4a158269ee.mp3",
       "audio/947db1dbc0da.mp3",
-      "audio/978a2d65a57f.mp3"
+      "audio/bbf3abd439d9.mp3"
     ],
     "die Katze": [
       "audio/915090189c32.mp3",
       "audio/7c26a048de0d.mp3",
       "audio/2a1a38b231f9.mp3",
-      "audio/8703690fc07c.mp3"
+      "audio/5a4cca0a776f.mp3"
     ],
     "Die Katze fängt eine Maus.": [
       "audio/66110926fd4e.mp3",
       "audio/00f526e4fc85.mp3",
       "audio/cc651a15db53.mp3",
-      "audio/e962c4877376.mp3"
+      "audio/5eff10a1144a.mp3"
     ],
     "Die Katze schläft auf dem Kissen.": [
       "audio/d79e7d6e4ef0.mp3",
       "audio/ae9aea618f21.mp3",
       "audio/ebdf82234ae6.mp3",
-      "audio/2e34415dfab6.mp3"
+      "audio/4e886aec7978.mp3"
     ],
     "die Katzen": [
       "audio/62f56dc355bc.mp3",
       "audio/af1f3ae4e49f.mp3",
       "audio/51dce70e4cd0.mp3",
-      "audio/c43baae6527c.mp3"
+      "audio/9f08c148371b.mp3"
     ],
     "die Kinder": [
       "audio/e82d1807b872.mp3",
       "audio/9819593b40db.mp3",
       "audio/5167f5feabc6.mp3",
-      "audio/91397cc5c23f.mp3"
+      "audio/273ab06945f4.mp3"
     ],
     "Die Kinder singen im Chor.": [
       "audio/af78c3c06b43.mp3",
       "audio/438eb4ce2fca.mp3",
       "audio/3e2dcbf5c313.mp3",
-      "audio/35ca586ecaf2.mp3"
+      "audio/4a7e222783f5.mp3"
     ],
     "die Körbe": [
       "audio/df53ecf6e810.mp3",
       "audio/23efccbc6d4b.mp3",
       "audio/72595beae23a.mp3",
-      "audio/f6463bf526fc.mp3"
+      "audio/9bb8bfd901e9.mp3"
     ],
     "die Kuh": [
       "audio/4901e686c991.mp3",
       "audio/610db68ec3be.mp3",
       "audio/5b1cccfbcd51.mp3",
-      "audio/0c044a8aa907.mp3"
+      "audio/15ffa2658d76.mp3"
     ],
     "Die Kühe stehen auf der Wiese.": [
       "audio/72db4362ba57.mp3",
       "audio/dad1c285899f.mp3",
       "audio/adfbf9c950ed.mp3",
-      "audio/67f9cbdc2bc9.mp3"
+      "audio/b48ce1c7130b.mp3"
     ],
     "die Laus": [
       "audio/bdf563caf38e.mp3",
       "audio/f0a7406da244.mp3",
       "audio/ea6d3bb509de.mp3",
-      "audio/ce919b5d0676.mp3"
+      "audio/48d94ac45878.mp3"
     ],
     "die Läuse": [
       "audio/692e69c61677.mp3",
       "audio/2d2dd58c6583.mp3",
       "audio/d1ed66f82535.mp3",
-      "audio/3ec563569077.mp3"
+      "audio/58462f834763.mp3"
     ],
     "Die Lehrerin schreibt an die Tafel.": [
       "audio/df75c28e0aaa.mp3",
       "audio/74565a363382.mp3",
       "audio/9e49c9b59d24.mp3",
-      "audio/2a6dfd353683.mp3"
+      "audio/6ad3bfc42505.mp3"
     ],
     "die Maus": [
       "audio/1d66a9f7b606.mp3",
       "audio/71c816f23d3b.mp3",
       "audio/17f185088fb3.mp3",
-      "audio/51e8d6488506.mp3"
+      "audio/8811b1e9e7c8.mp3"
     ],
     "Die Maus isst Käse.": [
       "audio/e9dc1ce0f26f.mp3",
       "audio/9889f4cfe6a3.mp3",
       "audio/9c93765fcab9.mp3",
-      "audio/3e07c4244a8d.mp3"
+      "audio/cac64d690db4.mp3"
     ],
     "Die Maus sitzt in einem Eimer.": [
       "audio/51bb7b4635c6.mp3",
       "audio/c287d8e7cc15.mp3",
       "audio/6d86db040b2b.mp3",
-      "audio/62f2acb39341.mp3"
+      "audio/2a1c99f1f067.mp3"
     ],
     "die Mäuse": [
       "audio/a11922c80c6e.mp3",
       "audio/ef9b009bf4a4.mp3",
       "audio/504a9ec4d287.mp3",
-      "audio/dc5308e4a924.mp3"
+      "audio/367a55620679.mp3"
     ],
     "Die Möwe fliegt über das Meer.": [
       "audio/8d00f699d6e5.mp3",
       "audio/6b5089c94399.mp3",
       "audio/d22ebb5c8d7d.mp3",
-      "audio/83a084e72d71.mp3"
+      "audio/acdb84d1a604.mp3"
     ],
     "Die Mutter schneidet eine Zwiebel.": [
       "audio/615e47f47678.mp3",
       "audio/3fdd2d6ca1dd.mp3",
       "audio/4dbfb4b4edb2.mp3",
-      "audio/5d698a4665fa.mp3"
+      "audio/2f5f387549e7.mp3"
     ],
     "die Nuss": [
       "audio/31bfcf6b18e8.mp3",
       "audio/d738bb3a3f04.mp3",
       "audio/2a17c16e954b.mp3",
-      "audio/5a8c33fe9236.mp3"
+      "audio/81dc295e12f5.mp3"
     ],
     "Die Oma stellt Teller auf den Tisch.": [
       "audio/d1738ecb73c8.mp3",
       "audio/c7a9b8779474.mp3",
       "audio/7fa398d0ad6f.mp3",
-      "audio/af3c79b9f0ee.mp3"
+      "audio/d0b4d50e02d1.mp3"
     ],
     "Die Polizei fängt die Diebe.": [
       "audio/2a6f5943cf89.mp3",
       "audio/d1636c960e3a.mp3",
       "audio/3edd136e1c70.mp3",
-      "audio/b8ba2ff9cc10.mp3"
+      "audio/f3d2d1e66107.mp3"
     ],
     "die Räder": [
       "audio/ec9188cd1fa1.mp3",
       "audio/60115d7547db.mp3",
       "audio/3ecf8825f40b.mp3",
-      "audio/8e5caead585c.mp3"
+      "audio/9a131b680064.mp3"
     ],
     "Die Ringe zeigen dir die Farbe.": [
       "audio/f75e90e5d18a.mp3",
@@ -1121,25 +1124,25 @@
       "audio/a776a81f2d2d.mp3",
       "audio/ecbd1f6884eb.mp3",
       "audio/32d0a8eb3ab1.mp3",
-      "audio/eec262543644.mp3"
+      "audio/e9dd2369e198.mp3"
     ],
     "Die Schnecke sitzt auf der Treppe.": [
       "audio/39c8a45a6706.mp3",
       "audio/97d8ee2f1d90.mp3",
       "audio/8bb30d335fdc.mp3",
-      "audio/cd75d2a1024f.mp3"
+      "audio/c5f6ba9a2caa.mp3"
     ],
     "Die Spinne baut ein Netz.": [
       "audio/39be3686ef2b.mp3",
       "audio/1944a5dc78f5.mp3",
       "audio/8bf3682bcd88.mp3",
-      "audio/f7c4a475def4.mp3"
+      "audio/ce7fac6e323f.mp3"
     ],
     "Die Taube sitzt auf dem Zaun.": [
       "audio/45192bc163d9.mp3",
       "audio/8afc695413cc.mp3",
       "audio/7bef3c707663.mp3",
-      "audio/bcad9fb8fd16.mp3"
+      "audio/b570d98776fa.mp3"
     ],
     "Die Tintenkrake ist wieder geflohen!": [
       "audio/e85d1add0b38.mp3",
@@ -1155,79 +1158,79 @@
       "audio/3cd9327b19d6.mp3",
       "audio/cc9c96a42c53.mp3",
       "audio/f0043cef129b.mp3",
-      "audio/665f92d75e35.mp3"
+      "audio/3a67bd36d3e7.mp3"
     ],
     "die Töpfe": [
       "audio/cf8ecc938054.mp3",
       "audio/c4d3325579f5.mp3",
       "audio/923cb9827111.mp3",
-      "audio/1d41bb3c9a9f.mp3"
+      "audio/52ddcfd9c679.mp3"
     ],
     "die Tür": [
       "audio/c9497d488ab8.mp3",
       "audio/765d9bb96900.mp3",
       "audio/ba36bd67af04.mp3",
-      "audio/0a1ccb96e8e1.mp3"
+      "audio/6ad2adc4a303.mp3"
     ],
     "die Uhr": [
       "audio/6d375d05a8a0.mp3",
       "audio/d565e270e4da.mp3",
       "audio/28d91198a613.mp3",
-      "audio/af8dd12f7e4b.mp3"
+      "audio/042b97a27ad7.mp3"
     ],
     "die Vögel": [
       "audio/9b25fc1dc41a.mp3",
       "audio/fb891189d07d.mp3",
       "audio/fa2687179b63.mp3",
-      "audio/0a26c20f43f8.mp3"
+      "audio/a6cc24e4d744.mp3"
     ],
     "Die Vögel singen ein Lied.": [
       "audio/ff4027b6cc47.mp3",
       "audio/c5ec1560fae0.mp3",
       "audio/91cee3f36f4e.mp3",
-      "audio/8f82f0730548.mp3"
+      "audio/be7ff57c6175.mp3"
     ],
     "die Wand": [
       "audio/2605a2abeb00.mp3",
       "audio/e283fa9c2206.mp3",
       "audio/050827a2ba02.mp3",
-      "audio/66182540bb6d.mp3"
+      "audio/5d4d5397fcf2.mp3"
     ],
     "die Wände": [
       "audio/4f30322c3de3.mp3",
       "audio/bd2d87319ae7.mp3",
       "audio/d885d9dc29e3.mp3",
-      "audio/5f057e1c674d.mp3"
+      "audio/511620f2ad8d.mp3"
     ],
     "die Wurst": [
       "audio/e5963eac8449.mp3",
       "audio/7a998827f69f.mp3",
       "audio/3ee69f542e97.mp3",
-      "audio/2c8475eb4dfc.mp3"
+      "audio/da5b118c9722.mp3"
     ],
     "die Zähne": [
       "audio/c88113c30ac9.mp3",
       "audio/87e591a713a2.mp3",
       "audio/b0ede5690a52.mp3",
-      "audio/7dbb64b882d5.mp3"
+      "audio/e60d6e4bd4b9.mp3"
     ],
     "die Züge": [
       "audio/58cd0cf4b714.mp3",
       "audio/abc64b8b6fc1.mp3",
       "audio/75e35b78c691.mp3",
-      "audio/a39b9c657960.mp3"
+      "audio/44823fa01d92.mp3"
     ],
     "Diebe": [
       "audio/2861ac43dfd1.mp3",
       "audio/426ba9cd10fa.mp3",
       "audio/01bc82831af9.mp3",
-      "audio/8d0b9e1dd0cf.mp3"
+      "audio/a7535034f9ce.mp3"
     ],
     "Dienstag": [
       "audio/63c8616e0df5.mp3",
       "audio/0037740a7eba.mp3",
       "audio/f4930d55baae.mp3",
-      "audio/4af8ba7d7809.mp3"
+      "audio/e22bedd99f94.mp3"
     ],
     "Dieses Wort ist richtig. Such weiter!": [
       "audio/628e409aa7c2.mp3",
@@ -1238,7 +1241,7 @@
       "audio/26460ae58ee8.mp3",
       "audio/dfe56c669c64.mp3",
       "audio/0784811caaac.mp3",
-      "audio/167cd0c867c2.mp3"
+      "audio/f0a60dbc6971.mp3"
     ],
     "Dreht das Wasser zu einem wilden Strudel.": [
       "audio/8c29c17123ce.mp3",
@@ -1254,31 +1257,31 @@
       "audio/b39941836733.mp3",
       "audio/ada9b7896dfe.mp3",
       "audio/b1c9c82503ad.mp3",
-      "audio/6e4c957808d9.mp3"
+      "audio/776b4a3b22b5.mp3"
     ],
     "ei": [
       "audio/c4062946fb66.mp3",
       "audio/1046fc21fda8.mp3",
       "audio/c7633b86cfbf.mp3",
-      "audio/134cc2b51162.mp3"
+      "audio/de69336cfe6f.mp3"
     ],
     "Eier": [
       "audio/23751709a6b7.mp3",
       "audio/d07283ad9014.mp3",
       "audio/f2930012941a.mp3",
-      "audio/643643ef4681.mp3"
+      "audio/e43c0cbed6ce.mp3"
     ],
     "Eimer": [
       "audio/cdddc9efa052.mp3",
       "audio/7c37ffae65fb.mp3",
       "audio/2ba4a618aa3e.mp3",
-      "audio/572e63d959d8.mp3"
+      "audio/d67ee43e2070.mp3"
     ],
     "Ein Hai schwimmt im Meer.": [
       "audio/cc5bde0bc8fb.mp3",
       "audio/ec8ce659f904.mp3",
       "audio/50491c6f65d6.mp3",
-      "audio/07aa6d5b88a2.mp3"
+      "audio/dc744d60cf2f.mp3"
     ],
     "Ein Wort ist falsch. Tipp darauf.": [
       "audio/8b30d0c49b2f.mp3",
@@ -1289,25 +1292,25 @@
       "audio/b095ae5e14b9.mp3",
       "audio/01af01c791d9.mp3",
       "audio/9e17f80de499.mp3",
-      "audio/9eee29459ea2.mp3"
+      "audio/7a680f62032c.mp3"
     ],
     "Eis": [
       "audio/ee24c3c82293.mp3",
       "audio/45edc4af67df.mp3",
       "audio/2a0a7d43ace6.mp3",
-      "audio/3c042bdbe0ec.mp3"
+      "audio/deab47a11cef.mp3"
     ],
     "Engel": [
       "audio/e34e4dfc0f9b.mp3",
       "audio/75c36ee030e1.mp3",
       "audio/660fbfa41fd7.mp3",
-      "audio/25e20aedf9c3.mp3"
+      "audio/d4636d27aca4.mp3"
     ],
     "Enkel": [
       "audio/b0eefde2ce10.mp3",
       "audio/5b212600fdb6.mp3",
       "audio/a4214de93162.mp3",
-      "audio/d47f113edd22.mp3"
+      "audio/402a8570fe64.mp3"
     ],
     "Er hat die Buchstaben verschluckt. Hör gut zu und schreib die Wörter!": [
       "audio/44d679c25e1a.mp3",
@@ -1398,19 +1401,19 @@
       "audio/1e8b4b3a9b7b.mp3",
       "audio/d001025855fd.mp3",
       "audio/3d13ed0e45a5.mp3",
-      "audio/43fbe3ed56b8.mp3"
+      "audio/ba0aa64f4e61.mp3"
     ],
     "eu": [
       "audio/b77fb0e9cd89.mp3",
       "audio/d61e49f60910.mp3",
       "audio/4bef57ce32af.mp3",
-      "audio/d89bac2c61f1.mp3"
+      "audio/824b4adfbfcf.mp3"
     ],
     "Eule": [
       "audio/543c0dd28566.mp3",
       "audio/c1d079d232ae.mp3",
       "audio/be326baaa41d.mp3",
-      "audio/aab4e9e71c0f.mp3"
+      "audio/1efe61b875da.mp3"
     ],
     "Eule ist ein Nomen. Nomen schreibt man groß.": [
       "audio/40bd8e0adb08.mp3",
@@ -1421,7 +1424,7 @@
       "audio/b90a60e8d0fc.mp3",
       "audio/7721c6dad873.mp3",
       "audio/46de19d7cb68.mp3",
-      "audio/cb396c07d265.mp3"
+      "audio/3046e23b002b.mp3"
     ],
     "Fangzahn ist wieder geflohen!": [
       "audio/0252f575f216.mp3",
@@ -1457,13 +1460,13 @@
       "audio/2bf11585ce81.mp3",
       "audio/ff48448cf384.mp3",
       "audio/3be7ae127951.mp3",
-      "audio/4a24ba2d7e55.mp3"
+      "audio/159b460c1df7.mp3"
     ],
     "Fieber": [
       "audio/74442c38651d.mp3",
       "audio/7d915df09956.mp3",
       "audio/d4153fe0c1d4.mp3",
-      "audio/d05f7821dbfb.mp3"
+      "audio/de3d5c21656c.mp3"
     ],
     "Findet jede Perle im Meer.": [
       "audio/c379a3c40183.mp3",
@@ -1474,13 +1477,13 @@
       "audio/5cbd88eb3f0e.mp3",
       "audio/e827e91f9182.mp3",
       "audio/eb014c3886e6.mp3",
-      "audio/1f43cfacdec7.mp3"
+      "audio/ddb019d2a7d8.mp3"
     ],
     "Fisch": [
       "audio/af5ddadc2676.mp3",
       "audio/3854d982ce0a.mp3",
       "audio/45f56c49240c.mp3",
-      "audio/50c6ce965ae0.mp3"
+      "audio/a8ab89f48ce9.mp3"
     ],
     "Fisch ist ein Nomen. Nomen schreibt man groß.": [
       "audio/eef70e8bd078.mp3",
@@ -1491,19 +1494,19 @@
       "audio/dfe6201e4dd4.mp3",
       "audio/2aa09c49cea4.mp3",
       "audio/3c7ebbefd48c.mp3",
-      "audio/2fe70a863aee.mp3"
+      "audio/3aa1493ad2bd.mp3"
     ],
     "Fliege": [
       "audio/2246ed758919.mp3",
       "audio/c6a9108f3ba2.mp3",
       "audio/049345db6e21.mp3",
-      "audio/33011fcf5b75.mp3"
+      "audio/bf540f5e08f7.mp3"
     ],
     "Fliegenpilz": [
       "audio/e99f2f230918.mp3",
       "audio/0b0bfa10a46d.mp3",
       "audio/e8d887063cb0.mp3",
-      "audio/3540bd376f3d.mp3"
+      "audio/f901da48c5c6.mp3"
     ],
     "Fliegt leise wie Schaum über das Wasser.": [
       "audio/6434f714d7a4.mp3",
@@ -1514,13 +1517,13 @@
       "audio/ce66e3cc8b5d.mp3",
       "audio/62f8db2b72e5.mp3",
       "audio/95f5de6d45b1.mp3",
-      "audio/7f1bd88661a3.mp3"
+      "audio/8fb01d359b9e.mp3"
     ],
     "Flügel": [
       "audio/bf2caec0e571.mp3",
       "audio/aff258f7cc74.mp3",
       "audio/dc36e35361cf.mp3",
-      "audio/1e5cdbf72449.mp3"
+      "audio/0452f2acba2b.mp3"
     ],
     "Flügelschlange": [
       "audio/def53f7cbb98.mp3",
@@ -1531,49 +1534,49 @@
       "audio/ab58d27d5f7b.mp3",
       "audio/7d283b17f8a4.mp3",
       "audio/180fe4428944.mp3",
-      "audio/14f9e08b0341.mp3"
+      "audio/50a62eb8dcd8.mp3"
     ],
     "Freund": [
       "audio/6fe8c5e6e292.mp3",
       "audio/9a379688f26d.mp3",
       "audio/610d71132025.mp3",
-      "audio/5ba03e3cb40f.mp3"
+      "audio/45cd930846ab.mp3"
     ],
     "Frösche": [
       "audio/fe65f3ab1ec2.mp3",
       "audio/ff400f9cc302.mp3",
       "audio/b21e365c874f.mp3",
-      "audio/925dcb20802c.mp3"
+      "audio/fa5bdb8cfe08.mp3"
     ],
     "Füchse": [
       "audio/04df7e9856b9.mp3",
       "audio/74f57a3c7d47.mp3",
       "audio/76999ccb9888.mp3",
-      "audio/733fc8319d21.mp3"
+      "audio/33430afb0701.mp3"
     ],
     "Für die Reise packe ich meinen Koffer.": [
       "audio/88668ae82678.mp3",
       "audio/e5a0aa27d526.mp3",
       "audio/8b3373f9db1b.mp3",
-      "audio/ea8eb7bf79aa.mp3"
+      "audio/51dc1ba4e6c9.mp3"
     ],
     "Fuß": [
       "audio/f3f1d1711e7a.mp3",
       "audio/0694164d2990.mp3",
       "audio/2b49f75ba1e6.mp3",
-      "audio/daff95ee85e8.mp3"
+      "audio/73b2440cf9d1.mp3"
     ],
     "Fußball macht mir viel Spaß.": [
       "audio/dffd9e66a243.mp3",
       "audio/3fcea7578f2b.mp3",
       "audio/33d9752a7860.mp3",
-      "audio/0506051b80a9.mp3"
+      "audio/11364da49426.mp3"
     ],
     "Füße": [
       "audio/46c8524e5c84.mp3",
       "audio/346d2727b6ff.mp3",
       "audio/67f2038f94b6.mp3",
-      "audio/a8c0e65bd20e.mp3"
+      "audio/b7f3ec7ecacc.mp3"
     ],
     "Füße mit ü, weil es von Fuß kommt.": [
       "audio/35a64b50089a.mp3",
@@ -1584,19 +1587,19 @@
       "audio/66a1a78af440.mp3",
       "audio/37bac09293ed.mp3",
       "audio/fe2e6780639b.mp3",
-      "audio/33cfda186c3f.mp3"
+      "audio/c5f79fed4c26.mp3"
     ],
     "Geige": [
       "audio/23d6db132ca4.mp3",
       "audio/5fb10f881f6b.mp3",
       "audio/c9640a8f1656.mp3",
-      "audio/b3e59d8bf8ea.mp3"
+      "audio/d35ddd48d266.mp3"
     ],
     "Gemüse": [
       "audio/2c1b868c4383.mp3",
       "audio/e67993d9239d.mp3",
       "audio/3e4f9d461652.mp3",
-      "audio/209a3218b639.mp3"
+      "audio/98113c8bab30.mp3"
     ],
     "Genau so!": [
       "audio/c02305af28b9.mp3",
@@ -1607,7 +1610,7 @@
       "audio/eb1a52d5bd92.mp3",
       "audio/88eb55783c92.mp3",
       "audio/4b8429f4189a.mp3",
-      "audio/8b36d6147410.mp3"
+      "audio/ca09a8e6b4d4.mp3"
     ],
     "Gewonnen! Die Tintenkrake flieht in die Tiefe!": [
       "audio/6678d5e87b4a.mp3",
@@ -1623,13 +1626,13 @@
       "audio/71ba4c297dc7.mp3",
       "audio/29a3e6dcba16.mp3",
       "audio/b3d7c7cd0648.mp3",
-      "audio/ef0c9a06040e.mp3"
+      "audio/fc108a88fb92.mp3"
     ],
     "Gläser": [
       "audio/586dfe049a23.mp3",
       "audio/6d0677f69cd5.mp3",
       "audio/ea08874678f8.mp3",
-      "audio/9373ec72d8ee.mp3"
+      "audio/8a33f9d7b9d9.mp3"
     ],
     "Gläser mit ä, weil es von Glas kommt.": [
       "audio/97839c979b3d.mp3",
@@ -1640,7 +1643,7 @@
       "audio/8539bdafd621.mp3",
       "audio/8d93f5002f7b.mp3",
       "audio/cdafb0801f90.mp3",
-      "audio/c0c4dd194aa0.mp3"
+      "audio/5ecc85b83ea8.mp3"
     ],
     "Gleich hast du es!": [
       "audio/c3d8b3778bde.mp3",
@@ -1661,7 +1664,7 @@
       "audio/92b9b6d218f8.mp3",
       "audio/a787d9a8fed5.mp3",
       "audio/c8ffc1bf741c.mp3",
-      "audio/c546932f9aa0.mp3"
+      "audio/627c91603e60.mp3"
     ],
     "Gut geflogen!": [
       "audio/2d9a328220af.mp3",
@@ -1672,13 +1675,13 @@
       "audio/09969731c3f8.mp3",
       "audio/c2e61741bd02.mp3",
       "audio/393040e72b5f.mp3",
-      "audio/65ac0c55dd82.mp3"
+      "audio/301e8958d56f.mp3"
     ],
     "Hai": [
       "audio/1c6368a185a5.mp3",
       "audio/468c13f110d1.mp3",
       "audio/81984a892ace.mp3",
-      "audio/ba191ae89435.mp3"
+      "audio/f96ab2507778.mp3"
     ],
     "Hammerdrache": [
       "audio/8dfecc21067e.mp3",
@@ -1689,7 +1692,7 @@
       "audio/3671a048b4cd.mp3",
       "audio/ed1446a13e2f.mp3",
       "audio/0d24ae52ff86.mp3",
-      "audio/9b598766fc94.mp3"
+      "audio/4972d84fac02.mp3"
     ],
     "Hand ist ein Nomen. Nomen schreibt man groß.": [
       "audio/b71942b7f906.mp3",
@@ -1700,7 +1703,7 @@
       "audio/ca86afaa3cdf.mp3",
       "audio/b257e0321f87.mp3",
       "audio/aaffc1fea080.mp3",
-      "audio/7bdb9ebc9306.mp3"
+      "audio/335efb540cf6.mp3"
     ],
     "Hände mit ä, weil es von Hand kommt.": [
       "audio/0667c1bb9316.mp3",
@@ -1711,7 +1714,7 @@
       "audio/542b5a6417b7.mp3",
       "audio/ff99696354af.mp3",
       "audio/24f78806bf21.mp3",
-      "audio/d958c3711422.mp3"
+      "audio/283bcd8be974.mp3"
     ],
     "Haus ist ein Nomen. Nomen schreibt man groß.": [
       "audio/115856999d9e.mp3",
@@ -1722,7 +1725,7 @@
       "audio/dd42559540aa.mp3",
       "audio/0cd9795215eb.mp3",
       "audio/2bf7726c3ec2.mp3",
-      "audio/0b9919e63149.mp3"
+      "audio/d34fcc14eb5c.mp3"
     ],
     "Häuser mit äu, weil es von Haus kommt.": [
       "audio/93cfbacaa794.mp3",
@@ -1733,19 +1736,19 @@
       "audio/ba0b030f2dfe.mp3",
       "audio/29b82c19e8cd.mp3",
       "audio/155cbbf1a906.mp3",
-      "audio/418b3ccb919c.mp3"
+      "audio/6ecb83d77228.mp3"
     ],
     "Heute ist schönes Wetter.": [
       "audio/6b25c48699c0.mp3",
       "audio/d1970158a0c6.mp3",
       "audio/a4735aac7a9d.mp3",
-      "audio/c837a915bb1c.mp3"
+      "audio/cf6d241ad604.mp3"
     ],
     "Himmel": [
       "audio/ecf04578d5a8.mp3",
       "audio/1e4adf9da633.mp3",
       "audio/57c05e58b3e9.mp3",
-      "audio/a36a61a59bc0.mp3"
+      "audio/536dc067d705.mp3"
     ],
     "Hör gut zu. Kurz oder lang?": [
       "audio/d8b8bbbd664a.mp3",
@@ -1771,25 +1774,25 @@
       "audio/f6f5f753d063.mp3",
       "audio/470c9e7f09be.mp3",
       "audio/178d3ad528ad.mp3",
-      "audio/5386b9738934.mp3"
+      "audio/8b98e4daa42e.mp3"
     ],
     "Hosen": [
       "audio/2ea36bb876c6.mp3",
       "audio/17fa1ce474b3.mp3",
       "audio/2cfd2085d33e.mp3",
-      "audio/8dd1d6b6d7f1.mp3"
+      "audio/4dcfbb94df24.mp3"
     ],
     "Huhn": [
       "audio/ae3b31efa404.mp3",
       "audio/1e7433374e8c.mp3",
       "audio/841ee4859e39.mp3",
-      "audio/b851096ad45d.mp3"
+      "audio/5fdd4a98963a.mp3"
     ],
     "Hund": [
       "audio/9689a8c0d89e.mp3",
       "audio/79029237d1d9.mp3",
       "audio/78070a27116b.mp3",
-      "audio/147cc6ce58f7.mp3"
+      "audio/73dbb92d493d.mp3"
     ],
     "Hund ist ein Nomen. Nomen schreibt man groß.": [
       "audio/c505785890fc.mp3",
@@ -1800,13 +1803,13 @@
       "audio/0747d2285df5.mp3",
       "audio/c615c2e0c95f.mp3",
       "audio/ef0ba9bfe664.mp3",
-      "audio/925f5680d927.mp3"
+      "audio/ce8dd5de99ed.mp3"
     ],
     "Hüte": [
       "audio/6f0bf671e086.mp3",
       "audio/48770336984a.mp3",
       "audio/46a1ed2788cb.mp3",
-      "audio/d41431ddbcfb.mp3"
+      "audio/58f2396e2a61.mp3"
     ],
     "Hüte mit ü, weil es von Hut kommt.": [
       "audio/4ff1c9f69c4c.mp3",
@@ -1817,109 +1820,109 @@
       "audio/592c7107d8aa.mp3",
       "audio/1f41e21a6092.mp3",
       "audio/723059459dc6.mp3",
-      "audio/0b850631c84a.mp3"
+      "audio/50df0d73e2fa.mp3"
     ],
     "i": [
       "audio/7bc8ae44631d.mp3",
       "audio/2ba23b421a49.mp3",
       "audio/0a30927a60c4.mp3",
-      "audio/8e2542039de1.mp3"
+      "audio/c3f608109b15.mp3"
     ],
     "Ich drücke die Klinke und gehe ins Zimmer.": [
       "audio/aed2b7700323.mp3",
       "audio/8cbdf01ca8cf.mp3",
       "audio/deb3f054a6c1.mp3",
-      "audio/d41aebb5cf3e.mp3"
+      "audio/a16299773144.mp3"
     ],
     "Ich esse die Suppe mit dem Löffel.": [
       "audio/c36e3bcf5c38.mp3",
       "audio/8e65e13869ed.mp3",
       "audio/710a3df15362.mp3",
-      "audio/21eaec001504.mp3"
+      "audio/4c067e982354.mp3"
     ],
     "Ich gehe die Treppe hinauf.": [
       "audio/0a20f5e8e128.mp3",
       "audio/63f248613103.mp3",
       "audio/9b4bf45fbc96.mp3",
-      "audio/b0988212cd59.mp3"
+      "audio/c8e6c8609da8.mp3"
     ],
     "Ich lege die Gabel neben den Teller.": [
       "audio/66b904182b63.mp3",
       "audio/4357a5957ffa.mp3",
       "audio/46cbbbdee511.mp3",
-      "audio/ac0e60e0dfb9.mp3"
+      "audio/ecc68edbb98f.mp3"
     ],
     "Ich male auf ein Blatt Papier.": [
       "audio/2d5e863a8ff7.mp3",
       "audio/2030cd437c14.mp3",
       "audio/f391ada3ff0c.mp3",
-      "audio/ca0c6e529018.mp3"
+      "audio/a12864f86a0a.mp3"
     ],
     "Ich male mit einem bunten Stift.": [
       "audio/f1c82497afa8.mp3",
       "audio/394246274a19.mp3",
       "audio/690f390df1ad.mp3",
-      "audio/1d15a8694be9.mp3"
+      "audio/f7e6c052fe12.mp3"
     ],
     "Ich möchte dich um Hilfe bitten.": [
       "audio/0469cec3f420.mp3",
       "audio/820cdf5c764b.mp3",
       "audio/b33b1677ff89.mp3",
-      "audio/7825fcaebf12.mp3"
+      "audio/1aa89b0710f1.mp3"
     ],
     "Ich öffne die Tür mit dem Schlüssel.": [
       "audio/010ccbeac1a6.mp3",
       "audio/66438733cd0b.mp3",
       "audio/f8ac440bc8ad.mp3",
-      "audio/70f5fd3a9c41.mp3"
+      "audio/6c7b5ef9db7f.mp3"
     ],
     "Ich schlafe auf einem weichen Kissen.": [
       "audio/64b414f6c277.mp3",
       "audio/cf9c36147367.mp3",
       "audio/76284bc1644c.mp3",
-      "audio/c6fc292312f9.mp3"
+      "audio/f51668b9d775.mp3"
     ],
     "Ich schreibe Oma zwei Briefe.": [
       "audio/6f2a94e5de1c.mp3",
       "audio/ea445b84b289.mp3",
       "audio/7df2db79c822.mp3",
-      "audio/5b61b1f57844.mp3"
+      "audio/3702ee77b9d4.mp3"
     ],
     "Ich sehe mit meinem linken Auge.": [
       "audio/33727c81c87c.mp3",
       "audio/59fa038269d7.mp3",
       "audio/22f14e648442.mp3",
-      "audio/6e9eef12f429.mp3"
+      "audio/a35dca4ba0f1.mp3"
     ],
     "Ich sitze auf der Schaukel und fliege hoch.": [
       "audio/3485bcf08093.mp3",
       "audio/cdf919003b0a.mp3",
       "audio/e619a426447d.mp3",
-      "audio/a56238b9eac4.mp3"
+      "audio/08d1381bdcf9.mp3"
     ],
     "Ich trinke ein Glas Wasser.": [
       "audio/454bd00f7d79.mp3",
       "audio/0c3fb6a35867.mp3",
       "audio/2f6d009653e5.mp3",
-      "audio/b60f830c9269.mp3"
+      "audio/e8e14703d21a.mp3"
     ],
     "Ich trinke eine Tasse heiße Milch.": [
       "audio/63e956610b91.mp3",
       "audio/f45245f03547.mp3",
       "audio/05e2661b6287.mp3",
-      "audio/bae4d8efd064.mp3"
+      "audio/cbbff8577346.mp3"
     ],
     "Ich wasche mir die Hände mit Seife.": [
       "audio/bce9ff01172c.mp3",
       "audio/c4e43937a7c4.mp3",
       "audio/330f3bf4a695.mp3",
-      "audio/bd5881caeeff.mp3"
+      "audio/b24c35351ffa.mp3"
     ],
     "Igel": [
       "audio/cfbcaf61c2ff.mp3",
       "audio/424952455cd1.mp3",
       "audio/76d4cc491d9c.mp3",
-      "audio/1bea902d3de0.mp3"
+      "audio/3a4f711f0ba7.mp3"
     ],
     "Igel ist ein Nomen. Nomen schreibt man groß.": [
       "audio/2f3b520981f4.mp3",
@@ -1930,121 +1933,121 @@
       "audio/53684fc235fd.mp3",
       "audio/0d1b6692f627.mp3",
       "audio/ec326219659b.mp3",
-      "audio/5458e2654889.mp3"
+      "audio/de50e8559923.mp3"
     ],
     "Im Eimer ist Wasser zum Putzen.": [
       "audio/f4f568fe4834.mp3",
       "audio/4da1721e4279.mp3",
       "audio/92fb0e60beb7.mp3",
-      "audio/2308914b7361.mp3"
+      "audio/0280ceefa20f.mp3"
     ],
     "Im Garten blüht ein Baum.": [
       "audio/24ad2997edfa.mp3",
       "audio/577d15c42916.mp3",
       "audio/4f2b375e7b56.mp3",
-      "audio/65521697eb2b.mp3"
+      "audio/be88feeb8de4.mp3"
     ],
     "Im Garten wächst eine grüne Hecke.": [
       "audio/a4097530917b.mp3",
       "audio/3eb9b7e16d5b.mp3",
       "audio/c524c94c3f94.mp3",
-      "audio/2b8b51127db2.mp3"
+      "audio/3788e6f7f76d.mp3"
     ],
     "Im Herbst fallen die Blätter vom Baum.": [
       "audio/9363ecef337e.mp3",
       "audio/d7722aed4ef8.mp3",
       "audio/6e7c4b057b71.mp3",
-      "audio/742fb91032d4.mp3"
+      "audio/07ab716a1709.mp3"
     ],
     "Im Kamin brennt ein warmes Feuer.": [
       "audio/411866180c62.mp3",
       "audio/98e5e86487d5.mp3",
       "audio/3aea8e4af354.mp3",
-      "audio/808531082cb4.mp3"
+      "audio/747b9c8eede7.mp3"
     ],
     "Im Netz sitzt eine dicke Spinne.": [
       "audio/e41e74f11489.mp3",
       "audio/16b41d382ca7.mp3",
       "audio/f0cbf910ff22.mp3",
-      "audio/54ea8c73f9fd.mp3"
+      "audio/4f961f8e545d.mp3"
     ],
     "Im Ofen brennt ein Feuer.": [
       "audio/2f808d1656be.mp3",
       "audio/e8cc8f6aa634.mp3",
       "audio/4872da88b50a.mp3",
-      "audio/5df48bd0ee54.mp3"
+      "audio/6a3c13f904da.mp3"
     ],
     "Im Schuh steckt mein Fuß.": [
       "audio/67735ad8dcd4.mp3",
       "audio/36cfa8404c23.mp3",
       "audio/c812f60a68f5.mp3",
-      "audio/aa4f5cf88878.mp3"
+      "audio/e14cc7c065ec.mp3"
     ],
     "Im Sommer gehen wir ins Freibad.": [
       "audio/a5361838f4bf.mp3",
       "audio/7338db9131e5.mp3",
       "audio/599426054bf5.mp3",
-      "audio/fc5dc64a2e8b.mp3"
+      "audio/f9b0684d3a4a.mp3"
     ],
     "Im Winter ist der See aus Eis.": [
       "audio/27c8bc14fa7e.mp3",
       "audio/f33ec480571e.mp3",
       "audio/8e7cf06907f7.mp3",
-      "audio/f061a9cb7926.mp3"
+      "audio/4bc04c3b80f5.mp3"
     ],
     "Im Winter trage ich eine warme Jacke.": [
       "audio/1c0e4ecb5937.mp3",
       "audio/57ed4aef79b4.mp3",
       "audio/bcf586266fb9.mp3",
-      "audio/98544bd232dd.mp3"
+      "audio/f112f3da71b5.mp3"
     ],
     "In der Schule singen wir im Chor.": [
       "audio/455306b1a6bc.mp3",
       "audio/7217ee0260e8.mp3",
       "audio/71c88adc6a83.mp3",
-      "audio/7ccc9f035bfb.mp3"
+      "audio/e43a714f399d.mp3"
     ],
     "In unsere Klasse gehen 24 Kinder.": [
       "audio/6478aa43bd28.mp3",
       "audio/d4aafdb72bc3.mp3",
       "audio/24ffef876de0.mp3",
-      "audio/303a1f71661a.mp3"
+      "audio/be9d70ac5310.mp3"
     ],
     "Insel": [
       "audio/1f1c081efbab.mp3",
       "audio/dd92253e2e00.mp3",
       "audio/486b2c326b7e.mp3",
-      "audio/647adcd210be.mp3"
+      "audio/910f912cc7d8.mp3"
     ],
     "Jacke": [
       "audio/f35a86c3350f.mp3",
       "audio/a6e848d934aa.mp3",
       "audio/d736055187b0.mp3",
-      "audio/160c881159bc.mp3"
+      "audio/068947b645f2.mp3"
     ],
     "Käfer": [
       "audio/6b8247121712.mp3",
       "audio/d3f0b9ea5130.mp3",
       "audio/18b7411ca1db.mp3",
-      "audio/6495e43325d3.mp3"
+      "audio/67d639214534.mp3"
     ],
     "Kahn": [
       "audio/f76c880d022e.mp3",
       "audio/ef2def25098e.mp3",
       "audio/9f3411181b7f.mp3",
-      "audio/37b17ee00af2.mp3"
+      "audio/107f9c7c08c5.mp3"
     ],
     "Kaiser": [
       "audio/e2e984538ee6.mp3",
       "audio/a10bc9e66085.mp3",
       "audio/4067d03afa04.mp3",
-      "audio/c42a40deafe4.mp3"
+      "audio/e5d10a63ee15.mp3"
     ],
     "kalt": [
       "audio/0b6be166b49f.mp3",
       "audio/67fe02e47b76.mp3",
       "audio/b0d25e3336f3.mp3",
-      "audio/a0cb729ea769.mp3"
+      "audio/fec27a806666.mp3"
     ],
     "kalt ist ein Adjektiv. Adjektive schreibt man klein.": [
       "audio/20639ee2a96e.mp3",
@@ -2055,67 +2058,67 @@
       "audio/bf9fd138b370.mp3",
       "audio/c403a7e433e3.mp3",
       "audio/2e10070a7c40.mp3",
-      "audio/fabad3d22426.mp3"
+      "audio/9ab8f80aa966.mp3"
     ],
     "kann": [
       "audio/40c775082c17.mp3",
       "audio/16d10da58ba6.mp3",
       "audio/66d621c38305.mp3",
-      "audio/66b2d768ad10.mp3"
+      "audio/12d3e0dc950c.mp3"
     ],
     "Käse": [
       "audio/568d4112fac4.mp3",
       "audio/3ade44479944.mp3",
       "audio/a0468e5914ee.mp3",
-      "audio/1cb08da5c1a3.mp3"
+      "audio/e5630060da60.mp3"
     ],
     "Katze": [
       "audio/62a9b7175306.mp3",
       "audio/f3b871015b23.mp3",
       "audio/52969b091b86.mp3",
-      "audio/d961f2a5bbe9.mp3"
+      "audio/936b6decfbfa.mp3"
     ],
     "Katzen": [
       "audio/ba4f8b472785.mp3",
       "audio/3b2ab034dc2e.mp3",
       "audio/1928bd12cfea.mp3",
-      "audio/4e24c6afa4d3.mp3"
+      "audio/26e9e2beb0b9.mp3"
     ],
     "Kind": [
       "audio/bb0e0a2838ef.mp3",
       "audio/c7d696683425.mp3",
       "audio/8c209b29576a.mp3",
-      "audio/b613018ecd32.mp3"
+      "audio/1de61e4d0e1a.mp3"
     ],
     "Kinder": [
       "audio/88c4a722bd6f.mp3",
       "audio/461cca009508.mp3",
       "audio/138ca7e37f2c.mp3",
-      "audio/0953d9ceca42.mp3"
+      "audio/e84c2ddf5af2.mp3"
     ],
     "Kirche": [
       "audio/7614f813cd81.mp3",
       "audio/5f89cec63904.mp3",
       "audio/2717f30e6be4.mp3",
-      "audio/44ee1c32cf4c.mp3"
+      "audio/56a48b6a4977.mp3"
     ],
     "Kirsche": [
       "audio/4d991c5f7d7a.mp3",
       "audio/269ad57bbec2.mp3",
       "audio/911852845b5f.mp3",
-      "audio/d3d589e702d0.mp3"
+      "audio/0fe2885146fe.mp3"
     ],
     "Kissen": [
       "audio/b9f64c8a2f87.mp3",
       "audio/e49517250b68.mp3",
       "audio/d4e2492e76e5.mp3",
-      "audio/9f2d98e9537d.mp3"
+      "audio/2abb21bd9684.mp3"
     ],
     "Klasse": [
       "audio/6f32827fe3fd.mp3",
       "audio/6a2c69be0fb6.mp3",
       "audio/3f5345c80eda.mp3",
-      "audio/bd682d134eca.mp3"
+      "audio/94fb5a6eed43.mp3"
     ],
     "Klasse!": [
       "audio/be17c686210b.mp3",
@@ -2126,55 +2129,55 @@
       "audio/10cda2dafb55.mp3",
       "audio/8a097fa79cdb.mp3",
       "audio/a75d485a296d.mp3",
-      "audio/d813f98a5fc3.mp3"
+      "audio/33f339061225.mp3"
     ],
     "Kleid": [
       "audio/fefb2f725c57.mp3",
       "audio/71391807d99e.mp3",
       "audio/eaa0e2c36d47.mp3",
-      "audio/6f74cdcaceb5.mp3"
+      "audio/31a34176cd1f.mp3"
     ],
     "Klinge": [
       "audio/f3ed552fa188.mp3",
       "audio/e991bdeedc8b.mp3",
       "audio/8390f505f35f.mp3",
-      "audio/ea8f5daf2ecf.mp3"
+      "audio/9cd20a92ae39.mp3"
     ],
     "Klinke": [
       "audio/8f83133a7e00.mp3",
       "audio/77bdff1c9e1a.mp3",
       "audio/2a2b8fa7639d.mp3",
-      "audio/425c68755413.mp3"
+      "audio/a75ecd62ab2c.mp3"
     ],
     "Knie": [
       "audio/45b28f1e17ce.mp3",
       "audio/6e0f501f40fb.mp3",
       "audio/0af21ff322f5.mp3",
-      "audio/e3461debdaf7.mp3"
+      "audio/9bdc09972240.mp3"
     ],
     "Koffer": [
       "audio/c668b0386ead.mp3",
       "audio/75bd34c2cb79.mp3",
       "audio/62d58a3ababb.mp3",
-      "audio/7a26287c7113.mp3"
+      "audio/50a654eecf38.mp3"
     ],
     "König": [
       "audio/2f9113f743d1.mp3",
       "audio/f03e32e16089.mp3",
       "audio/e1053b349b91.mp3",
-      "audio/2605f87aa69f.mp3"
+      "audio/4ed8272f9d82.mp3"
     ],
     "Köpfe": [
       "audio/10b4f9c33abb.mp3",
       "audio/d9045f3c4b04.mp3",
       "audio/434f1c6dbc0c.mp3",
-      "audio/6cc170b3d0de.mp3"
+      "audio/c4939c1889fe.mp3"
     ],
     "Körbe": [
       "audio/5ffb9f4c0017.mp3",
       "audio/eab33408a4c1.mp3",
       "audio/b5f2a3bfa7cf.mp3",
-      "audio/c701c8f44822.mp3"
+      "audio/21ed7e4e0cec.mp3"
     ],
     "Körbe mit ö, weil es von Korb kommt.": [
       "audio/d43ec300c4b5.mp3",
@@ -2200,25 +2203,25 @@
       "audio/7f0cbb54b712.mp3",
       "audio/f76d1a27f719.mp3",
       "audio/7e42ffdff8cd.mp3",
-      "audio/3747921a7b38.mp3"
+      "audio/44acf5766366.mp3"
     ],
     "Kühe": [
       "audio/d6b2274c570d.mp3",
       "audio/47684cc7f53b.mp3",
       "audio/34a38010b0ff.mp3",
-      "audio/1ef139544014.mp3"
+      "audio/599cd311ce2c.mp3"
     ],
     "Kürbis": [
       "audio/2f26b73669eb.mp3",
       "audio/31a6f8dafc7c.mp3",
       "audio/e0a80fe8587a.mp3",
-      "audio/90343311aa21.mp3"
+      "audio/4483a20d1973.mp3"
     ],
     "lachen": [
       "audio/d3de7a3aa768.mp3",
       "audio/b7449733f10c.mp3",
       "audio/0f1eec878275.mp3",
-      "audio/e9e6495c91f9.mp3"
+      "audio/97766cc0fe83.mp3"
     ],
     "lachen ist ein Verb. Verben schreibt man klein.": [
       "audio/88697830d225.mp3",
@@ -2234,7 +2237,7 @@
       "audio/48edc1b5e2ee.mp3",
       "audio/ee95788d7f67.mp3",
       "audio/409428a103f1.mp3",
-      "audio/f29256101688.mp3"
+      "audio/89a1b167e669.mp3"
     ],
     "Läuse mit äu, weil es von Laus kommt.": [
       "audio/677b40b04403.mp3",
@@ -2245,7 +2248,7 @@
       "audio/791405c96ba2.mp3",
       "audio/4d69d23d29d6.mp3",
       "audio/426eb722a7c1.mp3",
-      "audio/776fbc71015a.mp3"
+      "audio/d291018cbb7e.mp3"
     ],
     "leise ist ein Adjektiv. Adjektive schreibt man klein.": [
       "audio/e6e5b45ed065.mp3",
@@ -2256,19 +2259,19 @@
       "audio/d0b9f366e351.mp3",
       "audio/eb662af12396.mp3",
       "audio/8c937294ebf0.mp3",
-      "audio/0571677b815d.mp3"
+      "audio/100eecbcac99.mp3"
     ],
     "lieben": [
       "audio/84b0965062fb.mp3",
       "audio/be1618046f15.mp3",
       "audio/92b340089f6b.mp3",
-      "audio/e4042a32dbc0.mp3"
+      "audio/1732927c3686.mp3"
     ],
     "liegen": [
       "audio/e7fc87e34c9f.mp3",
       "audio/beb37fee5e0f.mp3",
       "audio/eac4fa90fb42.mp3",
-      "audio/78d23a3999f5.mp3"
+      "audio/54fe4dc4e169.mp3"
     ],
     "Lies den Satz. Welches Wort passt?": [
       "audio/af8d51f68a6c.mp3",
@@ -2279,25 +2282,25 @@
       "audio/40776db52499.mp3",
       "audio/931a4004af4c.mp3",
       "audio/ffb3bd774d2a.mp3",
-      "audio/3610048a2cae.mp3"
+      "audio/621e29051428.mp3"
     ],
     "Löwe": [
       "audio/3964b38d7e38.mp3",
       "audio/17ae5e5e5c87.mp3",
       "audio/0a00fe7430dd.mp3",
-      "audio/81d33f2aa605.mp3"
+      "audio/3b33b7cba67f.mp3"
     ],
     "Mädchen": [
       "audio/7429466d9dbf.mp3",
       "audio/2b14fbe908b8.mp3",
       "audio/54ffe2d0066d.mp3",
-      "audio/d602b45c6a03.mp3"
+      "audio/ea75e392d8fd.mp3"
     ],
     "malen": [
       "audio/890f1b51d673.mp3",
       "audio/1c526a46212e.mp3",
       "audio/99e27a94e31f.mp3",
-      "audio/75adf277c652.mp3"
+      "audio/e0bc34c2b162.mp3"
     ],
     "malen ist ein Verb. Verben schreibt man klein.": [
       "audio/63037d252dc7.mp3",
@@ -2308,13 +2311,13 @@
       "audio/55133c8025be.mp3",
       "audio/23b29c366587.mp3",
       "audio/703afcc3514e.mp3",
-      "audio/8cade8de39a1.mp3"
+      "audio/9034b29d6850.mp3"
     ],
     "Männer": [
       "audio/525e4028da37.mp3",
       "audio/93a9ba14e34f.mp3",
       "audio/cd75c689416c.mp3",
-      "audio/84efa8038e47.mp3"
+      "audio/dda46bd06ed0.mp3"
     ],
     "Mantadrache": [
       "audio/f8b49770c8ae.mp3",
@@ -2325,13 +2328,13 @@
       "audio/7292def558da.mp3",
       "audio/e76c545e4be4.mp3",
       "audio/8112d5868d2e.mp3",
-      "audio/1c52abb6296b.mp3"
+      "audio/0be9d830ccc5.mp3"
     ],
     "Mäuse": [
       "audio/97cdbc05ae83.mp3",
       "audio/5268c192bddb.mp3",
       "audio/1960e379f2f3.mp3",
-      "audio/091a32e36072.mp3"
+      "audio/c718ccbc3020.mp3"
     ],
     "Mäuse mit äu, weil es von Maus kommt.": [
       "audio/875df9d78fba.mp3",
@@ -2342,73 +2345,73 @@
       "audio/b54a48781a3e.mp3",
       "audio/fc1b8daa5ac6.mp3",
       "audio/cd8a1a1f4c09.mp3",
-      "audio/c56bb25f814f.mp3"
+      "audio/e3a7062174b1.mp3"
     ],
     "Mein Hund bellt laut.": [
       "audio/484d3f957fa3.mp3",
       "audio/f128ff029b67.mp3",
       "audio/f8377ee010e5.mp3",
-      "audio/469dc2ea5838.mp3"
+      "audio/7c445fd9dde1.mp3"
     ],
     "Meine Mutter trinkt gern Milch.": [
       "audio/cc4e2f182a4b.mp3",
       "audio/25623d1231bf.mp3",
       "audio/1517e0149af5.mp3",
-      "audio/c24782772c0d.mp3"
+      "audio/0399013ecf0f.mp3"
     ],
     "Meine Pullis liegen im Schrank.": [
       "audio/7a52eba9f6e8.mp3",
       "audio/3fae24161833.mp3",
       "audio/6bfe96cd3abc.mp3",
-      "audio/ded62b44cd75.mp3"
+      "audio/3865dcfb6321.mp3"
     ],
     "Messer": [
       "audio/190ee4241676.mp3",
       "audio/71c3e2c08363.mp3",
       "audio/1bf9f3cb5bc6.mp3",
-      "audio/f43474a67170.mp3"
+      "audio/a6006b487da9.mp3"
     ],
     "Miete": [
       "audio/aca7d5ab89b4.mp3",
       "audio/285c665a2167.mp3",
       "audio/7d688c4a1284.mp3",
-      "audio/8cea5029dc4a.mp3"
+      "audio/b231a56c5148.mp3"
     ],
     "Milch": [
       "audio/ee7d909a21f2.mp3",
       "audio/1ce499f39fac.mp3",
       "audio/15cdcd75cf72.mp3",
-      "audio/e2ce2a43df4e.mp3"
+      "audio/9d5d722209af.mp3"
     ],
     "Mit dem Messer schneide ich das Brot.": [
       "audio/10c77315f874.mp3",
       "audio/a3a94de666be.mp3",
       "audio/4dfd32dc9204.mp3",
-      "audio/7b089f43e0c2.mp3"
+      "audio/fa11607d7cc1.mp3"
     ],
     "Mit der Zange ziehe ich den Nagel heraus.": [
       "audio/14cb84aad3c9.mp3",
       "audio/c95bed27a8d4.mp3",
       "audio/c123e37b64d9.mp3",
-      "audio/af79420872a7.mp3"
+      "audio/2be2874210c5.mp3"
     ],
     "Mitte": [
       "audio/efcdcbd690f3.mp3",
       "audio/de1582c1c82a.mp3",
       "audio/95f4b9a52a5c.mp3",
-      "audio/63d5edd7655f.mp3"
+      "audio/7f01a578864b.mp3"
     ],
     "Möhre": [
       "audio/b8870f270d37.mp3",
       "audio/ec6f04c120af.mp3",
       "audio/4165b23b3a26.mp3",
-      "audio/1d42ba4acfee.mp3"
+      "audio/847e2e14782c.mp3"
     ],
     "Mond": [
       "audio/665e8a1a731d.mp3",
       "audio/62abaa05e493.mp3",
       "audio/8242903fefd2.mp3",
-      "audio/21b05077bd65.mp3"
+      "audio/df43acaf5ac9.mp3"
     ],
     "Mond ist ein Nomen. Nomen schreibt man groß.": [
       "audio/e30a1fc4c445.mp3",
@@ -2419,61 +2422,61 @@
       "audio/ae44c8cd4bdc.mp3",
       "audio/23e68a5dca47.mp3",
       "audio/cf9421bd17f5.mp3",
-      "audio/b15ada694980.mp3"
+      "audio/2c1bc7000176.mp3"
     ],
     "Mücke": [
       "audio/ed46fadc3747.mp3",
       "audio/8f943c19a284.mp3",
       "audio/2254704326bf.mp3",
-      "audio/a2ff458d17d8.mp3"
+      "audio/c300ac407851.mp3"
     ],
     "Mund": [
       "audio/16e4d46b3ca1.mp3",
       "audio/dd3b5d586532.mp3",
       "audio/9f572bad5071.mp3",
-      "audio/75febb8f81b2.mp3"
+      "audio/7fdd7ce8e785.mp3"
     ],
     "Mutter": [
       "audio/a5b485d845a1.mp3",
       "audio/b8d7b5ea823f.mp3",
       "audio/0d7e624c2a5d.mp3",
-      "audio/fecdeb91d6ed.mp3"
+      "audio/de061a9a6ebf.mp3"
     ],
     "Mütze": [
       "audio/540176c85455.mp3",
       "audio/d8178e923d74.mp3",
       "audio/d67a556235ed.mp3",
-      "audio/49c5968cf07f.mp3"
+      "audio/a88ed6d2145d.mp3"
     ],
     "Nach dem Essen ist mein Bauch voll.": [
       "audio/c43013216ed7.mp3",
       "audio/d5269a6e44bb.mp3",
       "audio/13190012d474.mp3",
-      "audio/149a5904f4b6.mp3"
+      "audio/18b74af92955.mp3"
     ],
     "Nach März kommt der April.": [
       "audio/ac5c25973616.mp3",
       "audio/415b91917db5.mp3",
       "audio/ce5b3a7c9b84.mp3",
-      "audio/0cf0ceee6bbd.mp3"
+      "audio/fac30301db59.mp3"
     ],
     "Nach Montag kommt der Dienstag.": [
       "audio/d6b265e439e8.mp3",
       "audio/f1666a3834f4.mp3",
       "audio/877324cf6fdf.mp3",
-      "audio/05edbd614d72.mp3"
+      "audio/5012a4e8dda3.mp3"
     ],
     "Nase": [
       "audio/810752d127de.mp3",
       "audio/f174c00ca529.mp3",
       "audio/4f9cd02cd010.mp3",
-      "audio/4fb72fa80070.mp3"
+      "audio/b995fc12de48.mp3"
     ],
     "nass": [
       "audio/1c89aad1f987.mp3",
       "audio/856d203483dd.mp3",
       "audio/2d15ec4c0a8b.mp3",
-      "audio/10f7fa867d6e.mp3"
+      "audio/3eb2cc260be8.mp3"
     ],
     "nass ist ein Adjektiv. Adjektive schreibt man klein.": [
       "audio/098c3f56bdb8.mp3",
@@ -2484,7 +2487,7 @@
       "audio/da1cb871ad4b.mp3",
       "audio/914080a8cbed.mp3",
       "audio/9525c53be8bc.mp3",
-      "audio/5f6f00949df3.mp3"
+      "audio/623fb16a1c1f.mp3"
     ],
     "Nest ist ein Nomen. Nomen schreibt man groß.": [
       "audio/8e6a6837b214.mp3",
@@ -2520,61 +2523,61 @@
       "audio/a7a7c5beab47.mp3",
       "audio/4f19c2ea44b5.mp3",
       "audio/a480c14ffc2c.mp3",
-      "audio/e01a15ae0998.mp3"
+      "audio/3cf97ef59827.mp3"
     ],
     "o": [
       "audio/9ef5d42fffac.mp3",
       "audio/30f662079679.mp3",
       "audio/3d1c4b91af12.mp3",
-      "audio/703f32266dec.mp3"
+      "audio/97c4d58acbb2.mp3"
     ],
     "ö": [
       "audio/ac9fd462921d.mp3",
       "audio/306cdfa4f8f1.mp3",
       "audio/8cdd6515dfae.mp3",
-      "audio/0b30f1c98975.mp3"
+      "audio/50d57d6e7191.mp3"
     ],
     "Ofen": [
       "audio/017acee6ddee.mp3",
       "audio/5d577db7d84e.mp3",
       "audio/0f70711f2c92.mp3",
-      "audio/10cc7f838f03.mp3"
+      "audio/402b7f84aafd.mp3"
     ],
     "offen": [
       "audio/baa63f4c0c08.mp3",
       "audio/e21ee78a5093.mp3",
       "audio/75f9e59d0684.mp3",
-      "audio/a0eb21256f39.mp3"
+      "audio/90502d4129d3.mp3"
     ],
     "Oma backt einen Kuchen.": [
       "audio/b665a149dce2.mp3",
       "audio/a086580ad670.mp3",
       "audio/06dbcda24e31.mp3",
-      "audio/f211805f5aef.mp3"
+      "audio/8995d15617c8.mp3"
     ],
     "Oma gibt mir einen Kuss auf die Wange.": [
       "audio/832f2c968ac1.mp3",
       "audio/4782534698d3.mp3",
       "audio/94ab07c2ba2b.mp3",
-      "audio/b4f735926b1e.mp3"
+      "audio/7c306ba4c686.mp3"
     ],
     "Opa hat keine Haare. Er hat eine Glatze.": [
       "audio/9ebcfec8dcf6.mp3",
       "audio/44830fd115fe.mp3",
       "audio/2706c8d881a6.mp3",
-      "audio/6e9b09ee5938.mp3"
+      "audio/552bc623226f.mp3"
     ],
     "Opa sitzt im Park auf einer Bank.": [
       "audio/0f965fde2bbe.mp3",
       "audio/fd7354e2f949.mp3",
       "audio/46fbc2de5f96.mp3",
-      "audio/f4bd74dba361.mp3"
+      "audio/42b8037ce98c.mp3"
     ],
     "Opa spielt mit seinem kleinen Enkel.": [
       "audio/6b730da49833.mp3",
       "audio/526624ce7c46.mp3",
       "audio/70bf8843b18d.mp3",
-      "audio/58f2cc623d30.mp3"
+      "audio/4a93aad94fab.mp3"
     ],
     "Panzerdrache": [
       "audio/875707d0bb4b.mp3",
@@ -2585,13 +2588,13 @@
       "audio/bde44759a1d9.mp3",
       "audio/8a8b6a330f2b.mp3",
       "audio/a82a75579d70.mp3",
-      "audio/996157887ca7.mp3"
+      "audio/da99ef4b071e.mp3"
     ],
     "Papier": [
       "audio/6a2154aadf0f.mp3",
       "audio/4b31cdb2c9a2.mp3",
       "audio/8d95a07c76c6.mp3",
-      "audio/705f1c24b11d.mp3"
+      "audio/2a1bc31905ee.mp3"
     ],
     "Perlendrache": [
       "audio/6b2aa20a849d.mp3",
@@ -2602,19 +2605,19 @@
       "audio/56f5755e6e47.mp3",
       "audio/6f1cfae778c3.mp3",
       "audio/57acfe10849a.mp3",
-      "audio/31e6b27d25d0.mp3"
+      "audio/39c24c0cf6b2.mp3"
     ],
     "Pilz": [
       "audio/1e53fe1a6886.mp3",
       "audio/20d311e5276e.mp3",
       "audio/e820bb2cc0b9.mp3",
-      "audio/9a03d9ba0678.mp3"
+      "audio/52634d0bb5fa.mp3"
     ],
     "Pinsel": [
       "audio/91cd492d601a.mp3",
       "audio/7b2c8bbee52f.mp3",
       "audio/5e705290a192.mp3",
-      "audio/00750939711c.mp3"
+      "audio/8556356d6796.mp3"
     ],
     "Pottwaldrache": [
       "audio/4a0d17421459.mp3",
@@ -2630,13 +2633,13 @@
       "audio/301d02f7c57b.mp3",
       "audio/8a6be9379ce6.mp3",
       "audio/2780a1a733ed.mp3",
-      "audio/434a52a1590d.mp3"
+      "audio/825e040086f9.mp3"
     ],
     "Räder": [
       "audio/075ce17654de.mp3",
       "audio/1a2f5f1e32ca.mp3",
       "audio/c0e422a4b3bb.mp3",
-      "audio/fcc42f121b42.mp3"
+      "audio/15157ae0021a.mp3"
     ],
     "Räder mit ä, weil es von Rad kommt.": [
       "audio/c6d0346106d1.mp3",
@@ -2647,19 +2650,19 @@
       "audio/9afea80e9b4b.mp3",
       "audio/ea3819e7da88.mp3",
       "audio/4b820998213d.mp3",
-      "audio/18bad8309520.mp3"
+      "audio/6d1d5ed45b4d.mp3"
     ],
     "Reise": [
       "audio/2efd66514b22.mp3",
       "audio/4e6db85727de.mp3",
       "audio/fd532db76e7b.mp3",
-      "audio/22b85fac284b.mp3"
+      "audio/e325a63db8a9.mp3"
     ],
     "rennen": [
       "audio/a03370f4da38.mp3",
       "audio/0b2560dada0a.mp3",
       "audio/c2a9cc1c8767.mp3",
-      "audio/ff4e4b274b45.mp3"
+      "audio/47f0b3f63b4d.mp3"
     ],
     "rennen ist ein Verb. Verben schreibt man klein.": [
       "audio/86c555cbebdc.mp3",
@@ -2675,31 +2678,31 @@
       "audio/e92fd1595061.mp3",
       "audio/64617871c5a5.mp3",
       "audio/e50cddb19be7.mp3",
-      "audio/6c2e8f3b7141.mp3"
+      "audio/65f80c9da1bf.mp3"
     ],
     "Riesenrad": [
       "audio/5c06d6147780.mp3",
       "audio/f60b602da8d4.mp3",
       "audio/057ab305f8b2.mp3",
-      "audio/e8abdc53ca43.mp3"
+      "audio/027f5e16e551.mp3"
     ],
     "Ritter": [
       "audio/21d47c1ab225.mp3",
       "audio/97f254c36b1b.mp3",
       "audio/379437dd782e.mp3",
-      "audio/5fffc3281580.mp3"
+      "audio/7d94ecbf7965.mp3"
     ],
     "Rose": [
       "audio/76e35aca75ea.mp3",
       "audio/f15a9862c263.mp3",
       "audio/db9303bc7ff6.mp3",
-      "audio/a629331164a5.mp3"
+      "audio/b08df2413b1f.mp3"
     ],
     "rot": [
       "audio/068908dcfa87.mp3",
       "audio/caf3661e9161.mp3",
       "audio/77017e84056b.mp3",
-      "audio/e4f713ae1f31.mp3"
+      "audio/c63aea90c772.mp3"
     ],
     "rot ist ein Adjektiv. Adjektive schreibt man klein.": [
       "audio/deb41d6b05a4.mp3",
@@ -2710,7 +2713,7 @@
       "audio/4d39cef495c1.mp3",
       "audio/12c780ab49d5.mp3",
       "audio/1d5618ceb6bc.mp3",
-      "audio/b0e61a70ad37.mp3"
+      "audio/83bb622b10ac.mp3"
     ],
     "rufen ist ein Verb. Verben schreibt man klein.": [
       "audio/bbb1e9cb18ac.mp3",
@@ -2726,25 +2729,25 @@
       "audio/b37444a8f526.mp3",
       "audio/e570ee9b32e1.mp3",
       "audio/068b49e1691f.mp3",
-      "audio/2f53be3d428d.mp3"
+      "audio/1ded25e6eb8b.mp3"
     ],
     "Schafe": [
       "audio/858786ba89da.mp3",
       "audio/2f042547c61a.mp3",
       "audio/6be920b055bf.mp3",
-      "audio/ea45821a7a66.mp3"
+      "audio/1f9b97934ac0.mp3"
     ],
     "Schal": [
       "audio/020eb5533701.mp3",
       "audio/f0b870296058.mp3",
       "audio/fd7c39329193.mp3",
-      "audio/99a29f4c69e5.mp3"
+      "audio/4f72cac8c866.mp3"
     ],
     "Schall": [
       "audio/d08db4d73ae1.mp3",
       "audio/5cf379f9373a.mp3",
       "audio/67bbc2c3be9a.mp3",
-      "audio/20a822ffa598.mp3"
+      "audio/d051283b9c85.mp3"
     ],
     "Schatzdrache": [
       "audio/712a491903da.mp3",
@@ -2760,19 +2763,19 @@
       "audio/8a4c25291ac5.mp3",
       "audio/98ad7d1d7595.mp3",
       "audio/821fc4d7cb24.mp3",
-      "audio/5353f4b95ed8.mp3"
+      "audio/9dd18747aaf1.mp3"
     ],
     "Schiene": [
       "audio/82ba3fd2fd28.mp3",
       "audio/b6498669dc5f.mp3",
       "audio/d77a7cd9e0ed.mp3",
-      "audio/a4e7f17dc425.mp3"
+      "audio/2da02c82e032.mp3"
     ],
     "Schiff": [
       "audio/2cdc2c38bb2a.mp3",
       "audio/a7a892066cd5.mp3",
       "audio/64fe0e1311b7.mp3",
-      "audio/13a61fce78c3.mp3"
+      "audio/effbe23a20bf.mp3"
     ],
     "Schildkrötendrache": [
       "audio/ed1767c49c2a.mp3",
@@ -2783,19 +2786,19 @@
       "audio/b0e17bec4fde.mp3",
       "audio/8693178161d3.mp3",
       "audio/62b5a4981a24.mp3",
-      "audio/284283328adb.mp3"
+      "audio/8120f1fb6f5f.mp3"
     ],
     "Schnecke": [
       "audio/b13d796981a9.mp3",
       "audio/c606e0462a94.mp3",
       "audio/49ff580e47af.mp3",
-      "audio/37644c95ef46.mp3"
+      "audio/a49a903a1750.mp3"
     ],
     "schnell": [
       "audio/d6481d39ec5d.mp3",
       "audio/c3dfb22181f2.mp3",
       "audio/1a99036f9a85.mp3",
-      "audio/d882ae0ffdab.mp3"
+      "audio/8975a5a0168f.mp3"
     ],
     "schnell ist ein Adjektiv. Adjektive schreibt man klein.": [
       "audio/241e516264a3.mp3",
@@ -2806,7 +2809,7 @@
       "audio/b9f60bbc4c3d.mp3",
       "audio/eb39f453b1f3.mp3",
       "audio/cf97800904c8.mp3",
-      "audio/97da95443045.mp3"
+      "audio/8d320695c85b.mp3"
     ],
     "Schreib das Wort.": [
       "audio/7d5180cab0b7.mp3",
@@ -2827,19 +2830,19 @@
       "audio/bdd5eb9aaf0c.mp3",
       "audio/7dcf8b8bf9fb.mp3",
       "audio/c102f48c9292.mp3",
-      "audio/3de9b7a49719.mp3"
+      "audio/f929758c4003.mp3"
     ],
     "Schüssel": [
       "audio/5a152ebc52ce.mp3",
       "audio/a1c3daf9ee97.mp3",
       "audio/3328f77b0670.mp3",
-      "audio/ffd9f19f9baa.mp3"
+      "audio/5f6faf31b050.mp3"
     ],
     "schwimmen": [
       "audio/3a0e9ee45b3c.mp3",
       "audio/1664dcf5053e.mp3",
       "audio/029551836f87.mp3",
-      "audio/ca9a56639dd4.mp3"
+      "audio/2eef4a7d080a.mp3"
     ],
     "schwimmen ist ein Verb. Verben schreibt man klein.": [
       "audio/f16a5c809de0.mp3",
@@ -2860,7 +2863,7 @@
       "audio/460cd46c133a.mp3",
       "audio/3f8b6c468d12.mp3",
       "audio/262ca03093eb.mp3",
-      "audio/78279171a88b.mp3"
+      "audio/9a71bf4fe421.mp3"
     ],
     "Sein Brüllen hört man in der ganzen Bucht.": [
       "audio/4444fa83fb7c.mp3",
@@ -2906,13 +2909,13 @@
       "audio/afd2ffe20463.mp3",
       "audio/5ed1495b782f.mp3",
       "audio/ec992f4cfd9b.mp3",
-      "audio/46761ab57289.mp3"
+      "audio/6deeb593f3e5.mp3"
     ],
     "singen": [
       "audio/aa991209d557.mp3",
       "audio/e2ac3b5db946.mp3",
       "audio/295efa60fded.mp3",
-      "audio/aae72188e83d.mp3"
+      "audio/31fa9eb4c341.mp3"
     ],
     "singen ist ein Verb. Verben schreibt man klein.": [
       "audio/887069f8807e.mp3",
@@ -2948,37 +2951,37 @@
       "audio/7d1709736665.mp3",
       "audio/c4bcb98f294a.mp3",
       "audio/5403f2784bd9.mp3",
-      "audio/19f64dc769bc.mp3"
+      "audio/b1b32806294a.mp3"
     ],
     "Sonne": [
       "audio/064209d3d64e.mp3",
       "audio/08d841060862.mp3",
       "audio/95ef8a87057c.mp3",
-      "audio/17e1ba0fe914.mp3"
+      "audio/779729ecd463.mp3"
     ],
     "Spaß": [
       "audio/3a50611e1c8e.mp3",
       "audio/5b59426768e1.mp3",
       "audio/ae35b8a9486f.mp3",
-      "audio/83588599a5b6.mp3"
+      "audio/848743716490.mp3"
     ],
     "Spiegel": [
       "audio/c1f79dc4d7ca.mp3",
       "audio/93bfd864f7c4.mp3",
       "audio/034dd819220a.mp3",
-      "audio/dcb70df088a9.mp3"
+      "audio/31fa16170490.mp3"
     ],
     "Spinne": [
       "audio/21f417b89477.mp3",
       "audio/385fb99adf24.mp3",
       "audio/d32b4a6830ef.mp3",
-      "audio/c248ea051fcd.mp3"
+      "audio/c7019369109f.mp3"
     ],
     "springen": [
       "audio/d6374c1eeb45.mp3",
       "audio/9161b0c5f77d.mp3",
       "audio/739581ff77ec.mp3",
-      "audio/e0c015959627.mp3"
+      "audio/9ddbd89c3ef5.mp3"
     ],
     "springen ist ein Verb. Verben schreibt man klein.": [
       "audio/b4f6f65771c1.mp3",
@@ -2989,7 +2992,7 @@
       "audio/5119563c557a.mp3",
       "audio/454d66638a02.mp3",
       "audio/252e4f79549b.mp3",
-      "audio/3d01de29ffbd.mp3"
+      "audio/4903c06c437b.mp3"
     ],
     "Stark gemacht!": [
       "audio/991e336c12c6.mp3",
@@ -3000,43 +3003,43 @@
       "audio/62e5f3b515bb.mp3",
       "audio/7698b43b621e.mp3",
       "audio/5317f66dd1a8.mp3",
-      "audio/92caf6929f1f.mp3"
+      "audio/42678c2cc00f.mp3"
     ],
     "Stiel": [
       "audio/e9221ec09b14.mp3",
       "audio/41bbaea7fbd5.mp3",
       "audio/65b2f15c07a5.mp3",
-      "audio/89744bc75777.mp3"
+      "audio/f4d3051fc44f.mp3"
     ],
     "Stier": [
       "audio/01e1bc18156f.mp3",
       "audio/c133e3fbb226.mp3",
       "audio/4f2e741d1cca.mp3",
-      "audio/b44cd3d3057d.mp3"
+      "audio/6871a4650823.mp3"
     ],
     "Stift": [
       "audio/b6efa9ebdfcb.mp3",
       "audio/20d0f4cf6b92.mp3",
       "audio/642b413a6379.mp3",
-      "audio/b7975afbf82d.mp3"
+      "audio/90d51d12f25d.mp3"
     ],
     "still": [
       "audio/0c0aaad57683.mp3",
       "audio/37c76cdb0df1.mp3",
       "audio/b198009d815f.mp3",
-      "audio/882e94444c16.mp3"
+      "audio/92eec3801c77.mp3"
     ],
     "Straße": [
       "audio/72b2ed87c674.mp3",
       "audio/fc11ce99a203.mp3",
       "audio/99a0a95ef27b.mp3",
-      "audio/bf1002163aba.mp3"
+      "audio/f7cef6ad50bb.mp3"
     ],
     "Stühle": [
       "audio/2f0ec066d646.mp3",
       "audio/8ce56cdf2440.mp3",
       "audio/b7fd44bff85d.mp3",
-      "audio/da2320d40cd0.mp3"
+      "audio/cdaa3ac70614.mp3"
     ],
     "Super!": [
       "audio/5e68240fafcd.mp3",
@@ -3047,19 +3050,19 @@
       "audio/e1f682456600.mp3",
       "audio/15243f411d9b.mp3",
       "audio/1197905843fd.mp3",
-      "audio/0bab84e2286b.mp3"
+      "audio/87cb05c0a18b.mp3"
     ],
     "Suppe": [
       "audio/f7b9a2085447.mp3",
       "audio/ca090d305476.mp3",
       "audio/aacccceaf780.mp3",
-      "audio/cf81ba1978d3.mp3"
+      "audio/3d16e5aa75ac.mp3"
     ],
     "süß": [
       "audio/746be3c38623.mp3",
       "audio/e846f101ac2e.mp3",
       "audio/b3c3a274ed7c.mp3",
-      "audio/f97159039fc6.mp3"
+      "audio/5b07b56faae4.mp3"
     ],
     "süß ist ein Adjektiv. Adjektive schreibt man klein.": [
       "audio/d6375403cbcb.mp3",
@@ -3070,19 +3073,19 @@
       "audio/da0ee7b3b326.mp3",
       "audio/5014e92f965f.mp3",
       "audio/42608a7158a5.mp3",
-      "audio/5534b34d00f7.mp3"
+      "audio/ba4e6aa52e1c.mp3"
     ],
     "Teller": [
       "audio/dfb20e270234.mp3",
       "audio/1747ca572dff.mp3",
       "audio/e9e3ca29275c.mp3",
-      "audio/ed354f21dfc4.mp3"
+      "audio/2e439ce75eb6.mp3"
     ],
     "Teufel": [
       "audio/d33eb90eab93.mp3",
       "audio/4bbc8289a75c.mp3",
       "audio/9211f475ffc2.mp3",
-      "audio/0a61073d8c5e.mp3"
+      "audio/18b94ecd4520.mp3"
     ],
     "Tiefseedrache": [
       "audio/c49d31f29d0d.mp3",
@@ -3093,7 +3096,7 @@
       "audio/ed76ad903e21.mp3",
       "audio/4870406f0aa7.mp3",
       "audio/34d55d1eeda8.mp3",
-      "audio/4b978816b58c.mp3"
+      "audio/305439c6944b.mp3"
     ],
     "Tipp auf das Ei!": [
       "audio/e6de3d6521aa.mp3",
@@ -3369,7 +3372,7 @@
       "audio/4e0d57d237e8.mp3",
       "audio/053c8549c92d.mp3",
       "audio/c34deb14a304.mp3",
-      "audio/4ef4b8310134.mp3"
+      "audio/7fe68fe6f09f.mp3"
     ],
     "Tisch ist ein Nomen. Nomen schreibt man groß.": [
       "audio/62d5274ccded.mp3",
@@ -3380,13 +3383,13 @@
       "audio/81501197b8a2.mp3",
       "audio/1aa03301f0cf.mp3",
       "audio/e63f5df5751b.mp3",
-      "audio/639651b29e52.mp3"
+      "audio/f4d20e3896d8.mp3"
     ],
     "Tochter": [
       "audio/7cee48c3341c.mp3",
       "audio/25b51fef31b9.mp3",
       "audio/aae49f0680b6.mp3",
-      "audio/da887133f2e7.mp3"
+      "audio/4d42ca112a90.mp3"
     ],
     "Toll gemacht!": [
       "audio/13d39c89ee1c.mp3",
@@ -3397,7 +3400,7 @@
       "audio/067fac6531ce.mp3",
       "audio/42cb1a8ba5e7.mp3",
       "audio/d710b9a23a27.mp3",
-      "audio/c7b5529f7dfc.mp3"
+      "audio/d1b1a195ce1e.mp3"
     ],
     "Töpfe mit ö, weil es von Topf kommt.": [
       "audio/776623100b10.mp3",
@@ -3408,43 +3411,43 @@
       "audio/da1308d91761.mp3",
       "audio/6a168d16821a.mp3",
       "audio/349a41d49e63.mp3",
-      "audio/7b1f1f220656.mp3"
+      "audio/71888b27b3ba.mp3"
     ],
     "Türen": [
       "audio/ccb70d910a7f.mp3",
       "audio/bf520d904070.mp3",
       "audio/8354858248d6.mp3",
-      "audio/891efde0cad7.mp3"
+      "audio/90f9524f2e6f.mp3"
     ],
     "Türme": [
       "audio/5c6f57a5a769.mp3",
       "audio/1a87cfa612b8.mp3",
       "audio/f35c77bb640b.mp3",
-      "audio/356282b7cfd7.mp3"
+      "audio/9752dec1158e.mp3"
     ],
     "u": [
       "audio/4f81f1a9b12e.mp3",
       "audio/bff6a641990c.mp3",
       "audio/905fca8fe1cf.mp3",
-      "audio/92f13529247c.mp3"
+      "audio/dec444e46e76.mp3"
     ],
     "ü": [
       "audio/396a3b2bbada.mp3",
       "audio/a3316527d107.mp3",
       "audio/319a66924377.mp3",
-      "audio/eb33698b67ca.mp3"
+      "audio/adfd774c0e60.mp3"
     ],
     "Uhren": [
       "audio/18529fe3303d.mp3",
       "audio/4a337a42c55f.mp3",
       "audio/3227f9ec273b.mp3",
-      "audio/37281c6bb681.mp3"
+      "audio/7b2c07cd7f52.mp3"
     ],
     "Um den Garten steht ein hoher Zaun.": [
       "audio/d3302ad81860.mp3",
       "audio/90af9daad5f3.mp3",
       "audio/88a18bb3f026.mp3",
-      "audio/741199733969.mp3"
+      "audio/7445f972a145.mp3"
     ],
     "Versteckt sich im Seetang, bis ihn keiner sieht.": [
       "audio/41425b6cf239.mp3",
@@ -3460,13 +3463,13 @@
       "audio/d36c3a3175c9.mp3",
       "audio/54cd19fac639.mp3",
       "audio/4800f312c796.mp3",
-      "audio/a916cfbcb49b.mp3"
+      "audio/534fc9272a03.mp3"
     ],
     "vier": [
       "audio/025ef12bd151.mp3",
       "audio/b29d15b6611d.mp3",
       "audio/5fed3f4405f4.mp3",
-      "audio/768395110585.mp3"
+      "audio/f348ce58e03c.mp3"
     ],
     "Vier Flügel tragen ihn und all sein Gold.": [
       "audio/164e3515553b.mp3",
@@ -3477,7 +3480,7 @@
       "audio/61257f9d3de7.mp3",
       "audio/d221ca76cc16.mp3",
       "audio/9e618067d813.mp3",
-      "audio/b099c5899284.mp3"
+      "audio/779a30789cdc.mp3"
     ],
     "Vögel mit ö, weil es von Vogel kommt.": [
       "audio/bef5fcee7235.mp3",
@@ -3488,7 +3491,7 @@
       "audio/3365cdc5ebf9.mp3",
       "audio/d6b7a9740ce1.mp3",
       "audio/e1af7dfba076.mp3",
-      "audio/610bcf1681ae.mp3"
+      "audio/f26b559aa3f8.mp3"
     ],
     "Wal ist ein Nomen. Nomen schreibt man groß.": [
       "audio/5f8c0c23a7cb.mp3",
@@ -3499,7 +3502,7 @@
       "audio/04521a70ac93.mp3",
       "audio/ca39de74c84b.mp3",
       "audio/70b6ce800b03.mp3",
-      "audio/cf22d0db8af9.mp3"
+      "audio/0eeafadfcbd8.mp3"
     ],
     "Wände mit ä, weil es von Wand kommt.": [
       "audio/84166989163b.mp3",
@@ -3510,13 +3513,13 @@
       "audio/08972dfdee63.mp3",
       "audio/97c30dc72ffe.mp3",
       "audio/79b2de02b51f.mp3",
-      "audio/c34f23c9653b.mp3"
+      "audio/4ce5df8a8b79.mp3"
     ],
     "warm": [
       "audio/e0dd13ac260b.mp3",
       "audio/bc6f8da550bb.mp3",
       "audio/0218680bf08e.mp3",
-      "audio/37a832427391.mp3"
+      "audio/4ffda4443ad9.mp3"
     ],
     "warm ist ein Adjektiv. Adjektive schreibt man klein.": [
       "audio/c1b2538e457e.mp3",
@@ -3532,7 +3535,7 @@
       "audio/5658cbac4b5f.mp3",
       "audio/6ee8b34b18c4.mp3",
       "audio/3dc03357aae9.mp3",
-      "audio/1790596f1254.mp3"
+      "audio/c0ee123b5a31.mp3"
     ],
     "Welche Buchstaben fehlen?": [
       "audio/ddf52dfd5111.mp3",
@@ -3548,7 +3551,7 @@
       "audio/1b5f73c16c94.mp3",
       "audio/43c4d32d768d.mp3",
       "audio/5d4b1d1cf360.mp3",
-      "audio/fff60673958d.mp3"
+      "audio/06b85ae23303.mp3"
     ],
     "Wie heißt du?": [
       "audio/5a71d5f75a59.mp3",
@@ -3564,13 +3567,13 @@
       "audio/cf0ee0576cad.mp3",
       "audio/b78f5c7116af.mp3",
       "audio/fc6d01783ac5.mp3",
-      "audio/abe211a7d1fe.mp3"
+      "audio/9858c4f63981.mp3"
     ],
     "wild": [
       "audio/fa6814bb68d0.mp3",
       "audio/02916d2033b8.mp3",
       "audio/30f178bc169b.mp3",
-      "audio/de050659fac7.mp3"
+      "audio/4ca818b1a013.mp3"
     ],
     "wild ist ein Adjektiv. Adjektive schreibt man klein.": [
       "audio/75f8aafbe703.mp3",
@@ -3581,49 +3584,49 @@
       "audio/809fb4f293de.mp3",
       "audio/e2829b038f18.mp3",
       "audio/fdca20cc83c5.mp3",
-      "audio/e74578215022.mp3"
+      "audio/4ddd8dda03e1.mp3"
     ],
     "Wir bringen Oma Blumen.": [
       "audio/dbcd1145262a.mp3",
       "audio/181769580927.mp3",
       "audio/fd696b06d2a5.mp3",
-      "audio/d57e09b20e3b.mp3"
+      "audio/d67449d4d5d8.mp3"
     ],
     "Wir fahren mit dem Auto zu Oma.": [
       "audio/70dac45b9d64.mp3",
       "audio/ae127e4369f0.mp3",
       "audio/9e639df88923.mp3",
-      "audio/3c2fd826f197.mp3"
+      "audio/cba50e465aa1.mp3"
     ],
     "Wir fahren mit dem Floß über den Fluss.": [
       "audio/947b787361b9.mp3",
       "audio/8c6f11bfccf8.mp3",
       "audio/42ad2b18768f.mp3",
-      "audio/660a204a8431.mp3"
+      "audio/e914d61d8bb7.mp3"
     ],
     "Wir lieben unsere Katze sehr.": [
       "audio/391a81e9eb35.mp3",
       "audio/607fbaf8aa37.mp3",
       "audio/0221f8c9f277.mp3",
-      "audio/5b54b95788eb.mp3"
+      "audio/7d84b38e5ade.mp3"
     ],
     "Wir machen mit dem Zug eine lange Reise.": [
       "audio/a9181a035645.mp3",
       "audio/631efb8a8793.mp3",
       "audio/2fa21bb9e9ed.mp3",
-      "audio/f9eee9dec5eb.mp3"
+      "audio/d4e602028ebe.mp3"
     ],
     "Wir sitzen am Tisch und essen zu Mittag.": [
       "audio/c64992390f72.mp3",
       "audio/dbf753026b62.mp3",
       "audio/d5d8f3ec644a.mp3",
-      "audio/ccfc324ac379.mp3"
+      "audio/99e1c991cda0.mp3"
     ],
     "Wir spielen mit dem Ball.": [
       "audio/e9fca5303d51.mp3",
       "audio/7d2539a20ac2.mp3",
       "audio/cca9af0b80fb.mp3",
-      "audio/b72dbd9cde7e.mp3"
+      "audio/defe44560fad.mp3"
     ],
     "Wird aus au ein äu?": [
       "audio/85bf577c9a4d.mp3",
@@ -3634,25 +3637,25 @@
       "audio/0b709f73a893.mp3",
       "audio/425ee55c3f3a.mp3",
       "audio/c3298037a44d.mp3",
-      "audio/883a43777962.mp3"
+      "audio/a1dd5d5f7909.mp3"
     ],
     "Würste": [
       "audio/698a6da8930f.mp3",
       "audio/a98086994c8b.mp3",
       "audio/824255ed3a11.mp3",
-      "audio/7984d877198d.mp3"
+      "audio/8b29363f1707.mp3"
     ],
     "Zahn": [
       "audio/b484b2058011.mp3",
       "audio/62cd5820892d.mp3",
       "audio/0ff7237a9f77.mp3",
-      "audio/30818fb0ad59.mp3"
+      "audio/5784d6ebdf2c.mp3"
     ],
     "Zähne": [
       "audio/a1b74c46077f.mp3",
       "audio/f706f15fe7a3.mp3",
       "audio/3a848aaf1593.mp3",
-      "audio/76ba88e333d2.mp3"
+      "audio/de00110f0b2e.mp3"
     ],
     "Zähne mit ä, weil es von Zahn kommt.": [
       "audio/51a46b409f46.mp3",
@@ -3663,7 +3666,7 @@
       "audio/7997edf92160.mp3",
       "audio/488d733f6dfe.mp3",
       "audio/dd8f32b909b8.mp3",
-      "audio/162a38e72f48.mp3"
+      "audio/4a61c390ce78.mp3"
     ],
     "Zauber gebrochen!": [
       "audio/f735becbf163.mp3",
@@ -3674,25 +3677,25 @@
       "audio/9d7bc47a4c1c.mp3",
       "audio/bc21cbdf6e2a.mp3",
       "audio/12c54f7302d3.mp3",
-      "audio/33bbb86fa13d.mp3"
+      "audio/ddd4eb9a7eac.mp3"
     ],
     "Zäune": [
       "audio/98536af938bc.mp3",
       "audio/10e7a1e94401.mp3",
       "audio/753b67ff3801.mp3",
-      "audio/db2732052910.mp3"
+      "audio/c0695a4b3068.mp3"
     ],
     "Ziege": [
       "audio/3299ea70f7ed.mp3",
       "audio/61c16bdcab65.mp3",
       "audio/a9387f54b6fe.mp3",
-      "audio/693ae5d0a626.mp3"
+      "audio/95d3f01a7d47.mp3"
     ],
     "Ziegel": [
       "audio/3cd53d5738b3.mp3",
       "audio/1809fea8fba8.mp3",
       "audio/8081dca81ecf.mp3",
-      "audio/ab8a327ca809.mp3"
+      "audio/af91eadbc7b3.mp3"
     ],
     "Zieh mit dem Finger. Dein Drache folgt dir.": [
       "audio/a622fc1f7561.mp3",
@@ -3703,25 +3706,25 @@
       "audio/4f390e13a65c.mp3",
       "audio/5ac69f27eb47.mp3",
       "audio/916cd17d1135.mp3",
-      "audio/26fdf6bb407d.mp3"
+      "audio/3dfc4a29027c.mp3"
     ],
     "Zirkus": [
       "audio/c67ccb69f739.mp3",
       "audio/dc7984c6fec6.mp3",
       "audio/1913ec3065e9.mp3",
-      "audio/9f98e4beba52.mp3"
+      "audio/197ba9f8d6d8.mp3"
     ],
     "Zoo": [
       "audio/ea4f0a6b0597.mp3",
       "audio/3de44740fe48.mp3",
       "audio/f7712d99052e.mp3",
-      "audio/34225bba3a37.mp3"
+      "audio/6e76bf2bf6c2.mp3"
     ],
     "Züge": [
       "audio/b8c130e30bb3.mp3",
       "audio/653edeeebe94.mp3",
       "audio/7ac9ff494548.mp3",
-      "audio/fa032aa13d96.mp3"
+      "audio/9e9cae977993.mp3"
     ],
     "Züge mit ü, weil es von Zug kommt.": [
       "audio/6ff954127e07.mp3",
@@ -3732,7 +3735,7 @@
       "audio/de5aef2606a5.mp3",
       "audio/a3d1101f06ed.mp3",
       "audio/dfea0f528b1e.mp3",
-      "audio/0e6f3580370a.mp3"
+      "audio/1f9df4ac43f4.mp3"
     ],
     "Zwei Köpfe sehen doppelt so viel.": [
       "audio/8e23c390fca4.mp3",
@@ -3748,7 +3751,7 @@
       "audio/9c61c42f509b.mp3",
       "audio/08ec9e4ab648.mp3",
       "audio/16e9cde43a8e.mp3",
-      "audio/860276d66347.mp3"
+      "audio/2a60a9dbbae4.mp3"
     ]
   }
 }

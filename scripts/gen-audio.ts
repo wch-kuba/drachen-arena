@@ -3,9 +3,10 @@
 //
 //   npm run audio   make missing clips, delete unused ones, write the manifest and the sources list
 //
-// Voices (decided 2026-11-04, PRODUCT.md › Audio): Knurps narrates every instruction, tip and
-// feedback line in three tones; every word, plural, sound and sentence is made in four voices
-// (Kermy, Hopsi, Emmy, Knurps). The app picks one clip at random each time.
+// Voices (PRODUCT.md › Audio): Knurps narrates every instruction, tip and feedback line in three
+// tones (decided 2026-11-04); every word, plural, sound and sentence is made in four voices
+// (Kermy, Hopsi, Emmy, Carola; Carola replaced Knurps for clearer dictation, 2026-12-06).
+// The app picks one clip at random each time.
 //
 // Needs ELEVENLABS_API_KEY in .env.local (never commit it) and ffmpeg. Prints the credits used.
 // src/content/audio-sources.json lists which voice made each clip (not bundled).
@@ -26,14 +27,22 @@ const VOICES = {
   kermy: 'fO96OTVqTn6bBvyybd7U', // Kermy – Gentle & Froggy
   emmy: 'QNDh5mDABxDpT3PEzjST', // Emmy – Children's Books (cheeky squirrel)
   knurps: '2HDQZbLZn0MJCgru92h7', // Knurps – Playful Chipmunk
+  carola: 'K75lPKuh15SyVhQC1LrE', // Carola – Sharp and Clear (word voice, 2026-12-06)
 } as const
 type Voice = keyof typeof VOICES
 const NARRATOR: Voice = 'knurps'
 /** eleven_v3 audio tags, put before the line and not read aloud: same words, a different mood. */
 const NARRATOR_TONES = ['cheerful', 'playful', 'warmly'] as const
-const WORD_VOICES: Voice[] = ['kermy', 'hopsi', 'emmy', 'knurps']
+const WORD_VOICES: Voice[] = ['kermy', 'hopsi', 'emmy', 'carola']
 /** eleven_v3 has a speed setting (eleven_v4 has none); 0.85 = a little slower for early readers. */
 const MODEL = 'eleven_v3'
+/**
+ * Voices that need another model. Carola is a professional clone verified for multilingual_v2,
+ * not v3: on v3 about 1 in 10 of her clips came back silent, cut off or padded with noise
+ * (2026-12-06). multilingual_v2 has the same speed setting; it has no audio tags (words use none).
+ */
+const VOICE_MODEL: Partial<Record<Voice, string>> = { carola: 'eleven_multilingual_v2' }
+const modelOf = (voice: Voice) => VOICE_MODEL[voice] ?? MODEL
 const SPEED = 0.85
 
 const ROOT = new URL('..', import.meta.url).pathname
@@ -64,7 +73,7 @@ const say = (text: string) => ([...text].length === 1 ? text.toUpperCase() : tex
 
 const clipName = ({ voice, text, tone }: Job) =>
   createHash('sha1')
-    .update(['elevenlabs', MODEL, VOICES[voice], SPEED, ...(tone ? [tone] : []), say(text)].join('\n'))
+    .update(['elevenlabs', modelOf(voice), VOICES[voice], SPEED, ...(tone ? [tone] : []), say(text)].join('\n'))
     .digest('hex')
     .slice(0, 12) + '.mp3'
 
@@ -73,7 +82,7 @@ async function tts({ voice, text, tone }: Job): Promise<Buffer> {
     try {
       const audio = await client.textToSpeech.convert(VOICES[voice], {
         text: tone ? `[${tone}] ${say(text)}` : say(text),
-        modelId: MODEL,
+        modelId: modelOf(voice),
         languageCode: 'de',
         outputFormat: 'pcm_24000',
         voiceSettings: { speed: SPEED },
@@ -141,7 +150,7 @@ async function generate() {
   const todo = jobs.filter((j) => !existsSync(join(OUT_DIR, clipName(j))))
   console.log(
     `${narrator.length} narrator texts (${NARRATOR} × ${NARRATOR_TONES.length} tones) + ${words.length} words × ${WORD_VOICES.length} voices` +
-      ` = ${jobs.length} clips, ${todo.length} to make (${MODEL}, speed ${SPEED}).`,
+      ` = ${jobs.length} clips, ${todo.length} to make (${MODEL}; ${JSON.stringify(VOICE_MODEL)}; speed ${SPEED}).`,
   )
   if (process.argv.includes('--dry')) return
 
@@ -174,7 +183,7 @@ async function generate() {
   if (stale.length) console.log(`Removed ${stale.length} unused clips.`)
 
   const byText = <T>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b, 'de')))
-  const manifest = { provider: 'elevenlabs', model: MODEL, speed: SPEED, narrator: NARRATOR, narratorTones: NARRATOR_TONES, wordVoices: WORD_VOICES, clips: byText(clips) }
+  const manifest = { provider: 'elevenlabs', model: MODEL, voiceModels: VOICE_MODEL, speed: SPEED, narrator: NARRATOR, narratorTones: NARRATOR_TONES, wordVoices: WORD_VOICES, clips: byText(clips) }
   writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n')
   writeFileSync(SOURCES, JSON.stringify(byText(sources), null, 2) + '\n')
   console.log(`Manifest: ${Object.keys(clips).length} of ${narrator.length + words.length} texts have clips.`)

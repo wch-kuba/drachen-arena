@@ -39,6 +39,11 @@ Product facts live in [PRODUCT.md](PRODUCT.md).
 - [ ] **Part 19 – Fangzahn and the big fight** → [plan/v1-19-fangzahn.md](plan/v1-19-fangzahn.md)
   A second boss, open from the start (the egg fights before the first hatch): heard word + picture, typed on a free line, one more letter per wrong try. Both bosses get blow-ups, damage stages and a gloating laugh on a miss.
 
+## v1.2 – Same game on every device
+
+- [ ] **Part 20 – Backend & sync** → [plan/v1-20-backend-sync.md](plan/v1-20-backend-sync.md)
+  Laravel + Filament backend: the app registers itself, the admin sets a login, the child's crystals, dragons and progress follow them to every device.
+
 ## v2 – Parent panel
 
 - [ ] **Part 9 – Parent mode & settings** → [plan/v2-09-parent-mode.md](plan/v2-09-parent-mode.md)

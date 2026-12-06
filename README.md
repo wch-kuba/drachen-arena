@@ -14,7 +14,12 @@ npm run build     # production build → dist/
 npm run preview   # serve dist/ locally (service worker active)
 ```
 
+## Backend
+
+Sync server and admin panel (Laravel + Filament): [backend/](backend/). The game finds it through `VITE_API_URL` (`.env.development`, `.env.production`).
+
 ## Deploy
 
 Laravel Forge static site, web directory `/dist`, Quick Deploy on `main`.
 Deploy script and nginx snippet: [deploy/](deploy/).
+Backend: its own Forge site, see [deploy/forge-backend.md](deploy/forge-backend.md).

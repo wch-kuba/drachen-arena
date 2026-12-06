@@ -283,11 +283,20 @@
     "emmy",
     "knurps"
   ],
+  "Bitte schön! Viel Spaß damit!": [
+    "elinor (playfully)",
+    "elinor (gruffly)"
+  ],
   "bitten": [
     "kermy",
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Blasensturm": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Blätter": [
     "kermy",
@@ -296,6 +305,11 @@
     "knurps"
   ],
   "Blätter mit ä, weil es von Blatt kommt.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Blitzatem": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -554,6 +568,10 @@
     "emmy",
     "knurps"
   ],
+  "Das schmiede ich noch! Komm bald wieder.": [
+    "elinor (playfully)",
+    "elinor (gruffly)"
+  ],
   "Daumen": [
     "kermy",
     "hopsi",
@@ -580,6 +598,10 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Dein Drache sieht jetzt richtig stark aus!": [
+    "elinor (playfully)",
+    "elinor (gruffly)"
   ],
   "Dein Ei leuchtet und kämpft mit!": [
     "knurps (cheerful)",
@@ -1224,6 +1246,10 @@
     "emmy",
     "knurps"
   ],
+  "Drachenkräfte! Tipp drauf, dann zeig ich sie dir.": [
+    "elinor (playfully)",
+    "elinor (gruffly)"
+  ],
   "Dreht das Wasser zu einem wilden Strudel.": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -1280,6 +1306,11 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Eisatem": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Engel": [
     "kermy",
@@ -1378,6 +1409,10 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Erst muss ein Drache groß werden.": [
+    "elinor (playfully)",
+    "elinor (gruffly)"
+  ],
   "Essen": [
     "kermy",
     "hopsi",
@@ -1437,11 +1472,21 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Fell-Lager": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Feuer": [
     "kermy",
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Feueratem": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Fieber": [
     "kermy",
@@ -1632,6 +1677,11 @@
     "knurps (warmly)"
   ],
   "Gleitet durch das Wasser wie ein Rochen.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Goldene Hortrüstung": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -2047,6 +2097,11 @@
     "emmy",
     "knurps"
   ],
+  "Kapitänskissen": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Käse": [
     "kermy",
     "hopsi",
@@ -2154,6 +2209,11 @@
     "emmy",
     "knurps"
   ],
+  "Korallenthron": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Körbe": [
     "kermy",
     "hopsi",
@@ -2175,7 +2235,22 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Krakenschädel": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Kristall-Laterne": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Kristalldrache": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Kristallrüstung": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -2221,6 +2296,11 @@
     "knurps"
   ],
   "Läuse mit äu, weil es von Laus kommt.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Lavastein": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
@@ -2322,6 +2402,10 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Mehr hab ich nicht! Dein Drache trägt schon die beste Rüstung.": [
+    "elinor (playfully)",
+    "elinor (gruffly)"
+  ],
   "Mein Freund hat ein Boot.": [
     "kermy",
     "hopsi",
@@ -2417,6 +2501,16 @@
     "emmy",
     "knurps"
   ],
+  "Muschelbett": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Muschelpanzer": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Mutter": [
     "kermy",
     "hopsi",
@@ -2428,6 +2522,10 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Na? Was darf’s denn sein?": [
+    "elinor (playfully)",
+    "elinor (gruffly)"
   ],
   "Nach dem Essen ist mein Bauch voll.": [
     "kermy",
@@ -2499,6 +2597,10 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Noch nicht genug Kristalle. Bald gehört es dir!": [
+    "elinor (playfully)",
+    "elinor (gruffly)"
   ],
   "Nüsse": [
     "kermy",
@@ -2701,6 +2803,10 @@
     "knurps (playful)",
     "knurps (warmly)"
   ],
+  "Rüstungen für große Drachen. Frisch geschmiedet!": [
+    "elinor (playfully)",
+    "elinor (gruffly)"
+  ],
   "Sag die Mehrzahl laut. Hörst du ä, ö, ü oder äu?": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -2758,6 +2864,11 @@
     "emmy",
     "knurps"
   ],
+  "Schilde und Schwerter": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Schildkrötendrache": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -2785,6 +2896,10 @@
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"
+  ],
+  "Schöne Sachen für deinen Hort.": [
+    "elinor (playfully)",
+    "elinor (gruffly)"
   ],
   "Schrank": [
     "kermy",
@@ -3518,6 +3633,11 @@
     "emmy",
     "knurps"
   ],
+  "Weihnachtsbaum": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Welche Buchstaben fehlen?": [
     "knurps (cheerful)",
     "knurps (playful)",
@@ -3619,6 +3739,11 @@
     "hopsi",
     "emmy",
     "knurps"
+  ],
+  "Wrack-Bronze": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
   ],
   "Würste": [
     "kermy",

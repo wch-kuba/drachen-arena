@@ -324,6 +324,8 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
 
   // What it is, what it costs, and whether it can be had.
   let name: string
+  /** What the speaker reads: the thing's name only (a clip exists for it; the dragon's name has none). */
+  let sayName: string
   let price: number | undefined
   let state: 'buy' | 'missing' | 'owned' | 'placed' | 'inUse' | 'forging' | 'allDone'
   let picture: preact.JSX.Element
@@ -333,6 +335,7 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
     const check = checkArmor(profile, d.kind, hasArt)
     const step = done ? armorStep(profile, d.kind) : n ?? armorStep(profile, d.kind)
     name = n || done ? `${M.armorNames[step - 1]} · ${d.name}` : M.armorFor(d.name)
+    sayName = M.armorNames[Math.max(0, step - 1)]
     price = n ? armorPrice(n) : undefined
     state = done ? 'owned' : check === 'ok' ? 'buy' : check === 'too-few' ? 'missing' : check === 'no-art' ? 'forging' : 'allDone'
     const after = armorPic(d.kind, step)
@@ -348,6 +351,7 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
   } else if (pick.shelf === 'lair') {
     const t = pick.item
     name = M.lairNames[t.id]
+    sayName = name
     price = t.price
     const mine = owns(profile, t.id)
     state = mine ? (profile.lair?.[t.spot] === t.id ? 'placed' : 'owned') : profile.crystals >= t.price ? 'buy' : 'missing'
@@ -356,6 +360,7 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
   } else {
     const id = pick.id
     name = M.powerNames[id]
+    sayName = name
     price = POWERS.find((x) => x.id === id)!.price
     const mine = owns(profile, id)
     state = mine ? (profile.power === id ? 'inUse' : 'owned') : profile.crystals >= price ? 'buy' : 'missing'
@@ -452,7 +457,7 @@ function BuySheet({ pick, profile, hasArt, wallet, onChange, onSay, onClose }: S
           </span>
           <span class="buy-name">
             {name}
-            <Speak text={name} />
+            <Speak text={sayName} />
           </span>
           <span class="buy-price">
             {done ? M.owned : state === 'buy' || state === 'missing' ? <Price n={price!} /> : state === 'placed' ? M.placed : state === 'inUse' ? M.inUse : state === 'owned' ? M.owned : state === 'forging' ? M.forgingSay : M.allDoneSay}

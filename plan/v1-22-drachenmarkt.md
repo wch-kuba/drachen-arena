@@ -85,7 +85,7 @@ A round brings about 30–40 crystals.
 - **Kind states:**
   - "Noch 40 Kristalle" with the gold button disabled.
   - No grown dragon: "Erst muss ein Drache groß werden" over a dragon outline.
-  - Art not made yet: the step under a cloth, "Daran schmiede ich noch".
+  - Art not made yet: the step under a cloth, "Das schmiede ich noch".
   - All 4 steps bought: "Mehr hab ich nicht!".
   - Never countdowns, "sale", flashing or pressure.
 - **Hort-Wächter (user's choice):** the child picks one grown dragon as the guard.
@@ -111,7 +111,7 @@ A round brings about 30–40 crystals.
 - [x] Hort-Wächter on Home (awake, armored, on its bed; hop + roar + breath on tap) and the lair spots (iPad portrait/landscape, iPhone). Built 2026-12-06 (preview `#/grotte-hort`). Changed while building: the guard stands on the **right** of the pile, facing the hoard (a dragon facing right is mirrored), so its breath sweeps over the gold instead of off the screen; the light and the tall floor thing stand on the left, the wall thing hangs behind the guard. The wide scene drops the empty band above the pile, so it renders bigger (most in iPad landscape).
 - [x] Powers: breath on tap on Home (the guard) and the free preview in the market; mouth points per dragon in `content/mouths.ts`.
 - [ ] Powers in the Arena attack and the flight trail.
-- [ ] Oma Gischt's voice (parent picks it in ElevenLabs), her lines and the item names as clips (`npm run audio`, ask before spending).
+- [x] Oma Gischt's voice (parent picks it in ElevenLabs), her lines and the item names as clips (`npm run audio`, ask before spending). Voice: **Elinor – The Gruff Aunt** (picked by the user from four German library previews, 2026-12-06), her 10 lines in two moods (playfully, gruffly); the 17 item names by the narrator. 71 clips. Her lines were checked by an independent German review first (singular in the price label, "Das schmiede ich noch! Komm bald wieder.", the all-done line names the dragon, "Noch nicht genug Kristalle. Bald gehört es dir!" instead of "Spar noch …").
 
 ## Done when
 

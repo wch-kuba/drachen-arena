@@ -79,8 +79,10 @@ export interface Dragon {
 export interface Profile {
   /** Set on first start (v1) or by the parent (v2). Never hard-coded. */
   childName: string
-  /** All crystals ever earned. Only ever goes up. */
+  /** The child's crystals: all earned, minus those taken for wrong taps in quizzes (Part 21). */
   crystals: number
+  /** All crystals ever taken for wrong taps (Part 21). crystals + lost only ever goes up. */
+  lost?: number
   /** Crystals in the current goal: the egg, or the newest dragon's next growth step. */
   goalCrystals: number
   /** Finished rounds, all lands. */

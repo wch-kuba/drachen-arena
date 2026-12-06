@@ -7269,3 +7269,158 @@ svg.cloth .fold {
     height: 1.6rem;
   }
 }
+
+/* ---------- Drachenmarkt: UX-laws pass (2026-12-06) ---------- */
+
+/* Figure and ground: the painted wall steps back (dimmed, softly out of focus), so Oma Gischt
+   and the goods come forward. Same wall, same world; only its depth changes. */
+.market.grotto {
+  background: var(--rock-1);
+}
+
+.market.grotto::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  background: var(--market-wall) 50% 100% / cover no-repeat;
+  filter: blur(3px) brightness(0.55) saturate(0.85);
+}
+
+/* A warm pool of light at her feet (the light comes from below, as everywhere in the grotto). */
+.oma::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -0.6rem;
+  width: 13rem;
+  height: 9rem;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(247 200 110 / 0.5), rgb(247 200 110 / 0.18) 55%, transparent);
+}
+
+/* One calm shelf panel; the tabs are folder tabs on its top edge, the open one joined to it. */
+.market-shelf {
+  margin-inline: 0;
+  padding: 1rem 0.8rem 2.5rem;
+  border: var(--outline) solid var(--ink);
+  border-radius: var(--radius-plaque);
+  background: var(--rock-1);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.45);
+}
+
+.market-tabs {
+  position: relative;
+  z-index: 1;
+  align-items: end;
+  margin-bottom: calc(-0.75rem - var(--outline));
+  padding-inline: 1rem;
+}
+
+.market-tab {
+  border-width: var(--outline);
+  border-radius: 16px 16px 0 0;
+  background: var(--rock-2);
+  color: var(--foam-soft);
+  box-shadow: none;
+}
+
+.market-tab[aria-selected='true'] {
+  min-height: 3.3rem;
+  border-bottom-color: var(--rock-1);
+  background: var(--rock-1);
+  color: var(--gold-300);
+  box-shadow: inset 0 3px 0 var(--gold-300);
+}
+
+.market-tab:active {
+  transform: none;
+}
+
+/* Not affordable yet: the price dims and the tile says how close he is. */
+.tile-price {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+}
+
+.tile-price .price,
+.armor-step-tag[data-short] .price {
+  opacity: 0.6;
+}
+
+.good-need {
+  padding: 0 0.4rem;
+  border-radius: 8px;
+  background: rgb(4 28 34 / 0.82);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--foam-soft);
+}
+
+@media (max-width: 699px) {
+  .market-tabs {
+    margin-bottom: calc(-0.6rem - var(--outline));
+    padding-inline: 0.5rem;
+  }
+
+  .market-shelf {
+    padding: 0.8rem 0.6rem 2rem;
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .market-tabs {
+    margin-bottom: calc(-0.75rem - var(--outline));
+  }
+}
+
+/* Oma Gischt clear of the screen edge and big enough to read as the keeper, on her light. */
+@media (min-width: 700px) {
+  .market-keeper {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .oma {
+    height: 12.5rem;
+  }
+
+  .oma .sprite,
+  .oma > img {
+    width: 13.7rem;
+  }
+
+  .oma::before {
+    width: 15rem;
+    height: 10rem;
+  }
+}
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .market-keeper {
+    grid-template-columns: 1fr;
+  }
+
+  .oma {
+    height: min(18rem, 42dvh);
+  }
+
+  .oma .sprite,
+  .oma > img {
+    width: min(19.5rem, 46dvh);
+  }
+}
+
+@media (max-width: 699px) {
+  .market-tabs {
+    gap: 0.3rem;
+    padding-inline: 0.3rem;
+  }
+
+  .market-tab {
+    padding-inline: 0.25rem;
+    font-size: 0.9rem;
+  }
+}

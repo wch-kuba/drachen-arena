@@ -191,6 +191,8 @@ export const MARKET = {
   price: (n: number) => `${n} ${n === 1 ? 'Kristall' : 'Kristalle'}`,
   buy: 'Kaufen',
   missing: (n: number) => `Noch ${n} ${n === 1 ? 'Kristall' : 'Kristalle'}`,
+  /** On a shelf tile the child cannot afford yet: how close he is. */
+  needShort: (n: number) => `noch ${n}`,
   notYetSay: 'Noch nicht genug Kristalle. Bald gehört es dir!',
   thanksSay: 'Bitte schön! Viel Spaß damit!',
   owned: 'Gehört dir',

@@ -180,6 +180,17 @@ function Price({ n }: { n: number }) {
   )
 }
 
+/** A shelf tile's price; when he cannot afford it yet, the pill dims and says how close he is. */
+function TilePrice({ n, have }: { n: number; have: number }) {
+  if (have >= n) return <Price n={n} />
+  return (
+    <span class="tile-price" data-short="">
+      <Price n={n} />
+      <span class="good-need">{M.needShort(n - have)}</span>
+    </span>
+  )
+}
+
 // ------------------------------------------------------------------------------------------------
 // Shelves
 
@@ -219,7 +230,7 @@ function ArmorShelf({ profile, grown, hasArt, onPick }: { profile: Profile; grow
                   <li>
                     <button type="button" class="armor-step" data-state={state} onClick={() => onPick(d)} aria-label={`${M.step(n)}: ${M.armorNames[i]}`}>
                       <span class="armor-niche">{state === 'forging' || !p ? <Cloth /> : <img src={p.src} alt="" draggable={false} />}</span>
-                      <span class="armor-step-tag">{state === 'next' ? <Price n={armorPrice(n)} /> : M.step(n)}</span>
+                      <span class="armor-step-tag" data-short={state === 'next' && profile.crystals < armorPrice(n) ? '' : undefined}>{state === 'next' ? <Price n={armorPrice(n)} /> : M.step(n)}</span>
                     </button>
                   </li>
                 )
@@ -262,7 +273,7 @@ function LairShelf({ profile, onPick }: { profile: Profile; onPick: (i: LairItem
                   <button type="button" class="good" data-owned={mine ? '' : undefined} onClick={() => onPick(t)}>
                     <span class="niche-arch">{p && <img src={p.src} alt="" draggable={false} />}</span>
                     <span class="good-name">{M.lairNames[t.id]}</span>
-                    {mine ? <span class="good-state">{placed ? M.placed : M.owned}</span> : <Price n={t.price} />}
+                    {mine ? <span class="good-state">{placed ? M.placed : M.owned}</span> : <TilePrice n={t.price} have={profile.crystals} />}
                   </button>
                 </li>
               )
@@ -286,7 +297,7 @@ function PowerShelf({ profile, onPick }: { profile: Profile; onPick: (id: Breath
                 <PowerIcon id={t.id as BreathKind} />
               </span>
               <span class="good-name">{M.powerNames[t.id]}</span>
-              {mine ? <span class="good-state">{profile.power === t.id ? M.inUse : M.owned}</span> : <Price n={t.price} />}
+              {mine ? <span class="good-state">{profile.power === t.id ? M.inUse : M.owned}</span> : <TilePrice n={t.price} have={profile.crystals} />}
             </button>
           </li>
         )

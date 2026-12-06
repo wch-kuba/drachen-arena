@@ -19,13 +19,22 @@ export function Breath({ kind, dragon, shot }: Props) {
   if (!shot) return null
   return (
     <svg class="breath" data-kind={kind} viewBox="0 0 100 100" aria-hidden="true" key={shot}>
+      <BreathShapes kind={kind} dragon={dragon} />
+    </svg>
+  )
+}
+
+/** The breath on the picture's 0..100 canvas, for drawing inside another SVG (the hoard scene). */
+export function BreathShapes({ kind, dragon }: { kind: BreathKind; dragon: string }) {
+  return (
+    <g class="breath">
       {mouthsOf(dragon).map((m, i) => (
         // The shapes point right from the mouth; scale(-1) turns them for a dragon facing left.
         <g transform={`translate(${m.x * 100} ${m.y * 100}) scale(${m.dir * 1.35} 1.35)`} key={i}>
           {SHAPES[kind]}
         </g>
       ))}
-    </svg>
+    </g>
   )
 }
 

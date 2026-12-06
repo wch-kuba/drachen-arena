@@ -227,6 +227,8 @@ export const MARKET = {
   takeOffArmor: 'Rüstung ablegen',
   makeGuard: 'Als Wächter wählen',
   isGuard: 'Hält Wache am Hort',
+  /** Home caption when the guard keeps an empty hoard (all dragons found and grown). */
+  guards: (name: string) => `${name} hält Wache bei`,
   toMarket: 'Zu Oma Gischt',
 } as const
 

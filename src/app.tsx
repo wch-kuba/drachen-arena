@@ -5,7 +5,7 @@ import { SEED } from './content/seed.ts'
 import { ARENA } from './content/arena-words.ts'
 import { GameProvider, useGame } from './engine/game.tsx'
 import { arenaOpen, eggKind, goalFill, goalLeft, goalOf, isUnlocked, nextLand, pickDragon, STAGES, stepDue, UNLOCK_ORDER } from './engine/rewards.ts'
-import { earned, setGuard, wearArmor } from './engine/market.ts'
+import { armorWorn, earned, guardOf, setGuard, wearArmor } from './engine/market.ts'
 import { atmosphereHere } from './engine/sfx.ts'
 import { emptyProfile, saveProfile } from './engine/storage.ts'
 import type { Dragon, Profile } from './engine/types.ts'
@@ -15,7 +15,8 @@ import { Flight } from './screens/Flight.tsx'
 import { Grow } from './screens/Grow.tsx'
 import { Hatch } from './screens/Hatch.tsx'
 import { Home } from './screens/Home.tsx'
-import type { OnHoard } from './ui/art.tsx'
+import type { Guard, OnHoard } from './ui/art.tsx'
+import type { BreathKind } from './ui/Breath.tsx'
 import { T } from './strings.ts'
 import { Reward, type RewardGoal } from './screens/Reward.tsx'
 import { Session } from './screens/Session.tsx'
@@ -53,6 +54,7 @@ const SCREENS = {
   'belohnung-perfekt': 'Belohnung, alles beim ersten Mal',
   'belohnung-ei-90': 'Belohnung, Ei fast voll',
   'grotte-ei-90': 'Grotte, Ei fast voll (Demo)',
+  'grotte-hort': 'Grotte mit Hort-Wächter in Rüstung und Hort-Sachen (Demo)',
   karte: 'Drachenkarte (Demo)',
   'karte-ruestung': 'Drachenkarte mit Rüstung (Demo)',
   flug: 'Drachenflug zum Ei',
@@ -145,6 +147,7 @@ function HomeScreen() {
   }
   const last = p.lastLand && isUnlocked(p, p.lastLand) ? p.lastLand : UNLOCK_ORDER[0]
   const { on, hint, step } = homeGoal(p)
+  const guard = guardFor(p)
   return (
     <Home
       name={p.childName}
@@ -166,6 +169,8 @@ function HomeScreen() {
       arenas={arenasOf(p)}
       onArena={(id) => go(ARENA_ROUTE[id])}
       onMarket={() => go('markt')}
+      guard={guard}
+      lair={p.lair}
     />
   )
 }
@@ -178,7 +183,16 @@ const arenasOf = (p: Profile) =>
   MONSTERS.map((m) => ({ id: m.id, place: MONSTER_LINES[m.id].place, what: MONSTER_LINES[m.id].what, open: arenaOpen(p, m.fromStart), beaten: !!p.trophies?.includes(m.id) }))
 
 /** The goal on the hoard: the dragon being fed, or the egg (against the newest dragon, if any). */
-function homeGoal(p: Profile): { on: OnHoard; hint: string; step: string } {
+/** The Hort-Wächter for Home (Part 22): the chosen grown dragon, or the newest grown one. */
+function guardFor(p: Profile): Guard | undefined {
+  const kind = guardOf(p)
+  const d = kind ? p.dragons.find((x) => x.kind === kind) : undefined
+  return d && { kind: d.kind, name: d.name, armor: armorWorn(p, d.kind), power: p.power as BreathKind | undefined }
+}
+
+/** What lies on the hoard. With a guard standing beside it, the guard takes the place of the
+ *  newest dragon that used to sleep by the egg (or on an empty hoard once all are grown). */
+function homeGoal(p: Profile, guard = guardFor(p)?.kind): { on: OnHoard; hint: string; step: string } {
   const goal = goalOf(p)
   const newest = p.dragons.at(-1)
   const left = goalLeft(p)
@@ -189,9 +203,9 @@ function homeGoal(p: Profile): { on: OnHoard; hint: string; step: string } {
     const flies = next === 'grown' && !!pickDragon(p)
     return { on: { dragon: d }, hint: T.nextGrow(d.name), step: flies ? T.fliesOff(left, d.name) : T.growsInto(left, d.name, T.stageInText[next]) }
   }
-  if ('egg' in goal) return { on: { dragon: newest, egg: goal.egg }, hint: T.nextEgg, step: T.eggLeft(left) }
+  if ('egg' in goal) return { on: guard ? { egg: goal.egg } : { dragon: newest, egg: goal.egg }, hint: T.nextEgg, step: T.eggLeft(left) }
   // 'done' always has a newest dragon: every dragon is found and grown.
-  return { on: { dragon: newest }, hint: T.locked, step: newest ? T.fullGrown(newest.name, T.stageInText.grown) : '' }
+  return { on: guard && guard === newest?.kind ? {} : { dragon: newest }, hint: T.locked, step: newest ? T.fullGrown(newest.name, T.stageInText.grown) : '' }
 }
 
 /** A land the child hasn't opened yet (e.g. an old bookmark) goes back home. */
@@ -315,6 +329,8 @@ const demoHome = (p: Profile) => (
     arenas={arenasOf(p)}
     onArena={noop}
     onMarket={noop}
+    guard={guardFor(p)}
+    lair={p.lair}
   />
 )
 
@@ -360,6 +376,8 @@ function render(s: Screen) {
       return demoReward({ dragon: { kind: 'wrack', name: 'Funkel', stage: 'young' } }, 60, false, true)
     case 'belohnung-ei-90':
       return demoReward({ egg: 'tang' }, 93)
+    case 'grotte-hort':
+      return demoHome({ ...DEMO, guard: 'perle', armor: { perle: { step: 4 } }, power: 'fire', owned: ['fur-slab', 'crystal-lantern', 'shields-swords', 'christmas-tree', 'fire'], lair: { bed: 'fur-slab', light: 'crystal-lantern', wall: 'shields-swords', floor: 'christmas-tree' } })
     case 'grotte-ei-90':
       return demoHome({ ...DEMO_EGG, goalCrystals: 93 })
     case 'karte-ruestung':

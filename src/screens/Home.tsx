@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from 'preact/hooks'
 import { LANDS, type LandId } from '../lands.ts'
 import { MARKET, T } from '../strings.ts'
-import { ArenaMouth, CaveMouth, GemPic, HoardScene, IconMusic, IconSoundOff, IconSpeaker, type OnHoard } from '../ui/art.tsx'
+import { ArenaMouth, CaveMouth, GemPic, HoardScene, IconMusic, IconSoundOff, IconSpeaker, type Guard, type OnHoard } from '../ui/art.tsx'
+import type { Profile } from '../engine/types.ts'
 
 interface Props {
   name: string
@@ -30,6 +31,9 @@ interface Props {
   onArena?: (id: string) => void
   /** Oma Gischt's market (Part 22): the counter opens it, and its chamber ends the path. */
   onMarket?: () => void
+  /** The Hort-Wächter and the hoard chamber's spots (Part 22). */
+  guard?: Guard
+  lair?: Profile['lair']
 }
 
 /** The winding path through the chambers: one S-bend per stop (lands, Arenas, the market),
@@ -42,7 +46,7 @@ const pathFor = (stops: number) =>
     return ` S${x} ${y - 60} ${x} ${y}`
   }).join('')
 
-export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena, onMarket }: Props) {
+export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena, onMarket, guard, lair }: Props) {
   // The path's ends sit on the first and last mouth centers, measured, so its bends stay on
   // the mouths whatever the labels' height (seven lands since Part 15).
   const stops = LANDS.length + arenas.length + (onMarket ? 1 : 0)
@@ -100,12 +104,12 @@ export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen
           </div>
         </header>
 
-        <div class="hoard-scene">
-          <HoardScene size={Math.min(1, pile / 1000)} on={on} fill={goalFill} tappable />
+        <div class="hoard-scene" data-wide={guard || (lair && Object.values(lair).some(Boolean)) ? '' : undefined}>
+          <HoardScene size={Math.min(1, pile / 1000)} on={on} fill={goalFill} tappable guard={guard} lair={lair} />
         </div>
 
         <p class="home-caption">
-          {on.dragon ? T.sleepsOn(on.dragon.name) : T.eggLiesOn}{' '}
+          {on.dragon ? T.sleepsOn(on.dragon.name) : !on.egg && guard ? MARKET.guards(guard.name) : T.eggLiesOn}{' '}
           <b>
             {crystals} {T.crystalsWord(crystals)}
           </b>

@@ -10,7 +10,7 @@ import { atmosphereHere } from './engine/sfx.ts'
 import { emptyProfile, saveProfile } from './engine/storage.ts'
 import type { Dragon, Profile } from './engine/types.ts'
 import { Collection } from './screens/Collection.tsx'
-import { Market, type Shelf } from './screens/Market.tsx'
+import { Market, type View } from './screens/Market.tsx'
 import { Flight } from './screens/Flight.tsx'
 import { Grow } from './screens/Grow.tsx'
 import { Hatch } from './screens/Hatch.tsx'
@@ -71,6 +71,8 @@ const SCREENS = {
   'tiefsee-kampf-ei': 'Tiefsee-Arena, Kampf mit dem Ei (Demo)',
   'tiefsee-sieg': 'Tiefsee-Arena, Fangzahn flieht (Demo)',
   markt: 'Drachenmarkt',
+  'markt-laden': 'Drachenmarkt, der Laden (Demo)',
+  'markt-kategorien': 'Drachenmarkt, Kategorien (Demo)',
   'markt-ruestung': 'Drachenmarkt, Rüstung (Demo)',
   'markt-hort': 'Drachenmarkt, Hort (Demo)',
   'markt-kraefte': 'Drachenmarkt, Kräfte (Demo)',
@@ -279,9 +281,9 @@ function CardDemo() {
 }
 
 /** A market preview on a demo profile: buying works, nothing is saved. */
-function MarketDemo({ profile, shelf }: { profile: Profile; shelf: Shelf }) {
+function MarketDemo({ profile, view }: { profile: Profile; view: View }) {
   const [p, setP] = useState(profile)
-  return <Market profile={p} onChange={(f) => setP(f)} onBack={noop} shelf={shelf} />
+  return <Market profile={p} onChange={(f) => setP(f)} onBack={noop} view={view} />
 }
 
 const DEMO: Profile = {
@@ -410,14 +412,18 @@ function render(s: Screen) {
       return <Arena key={s} monster="fangzahn" start="won" demo={DEMO_FIGHTER} onExit={noop} />
     case 'markt':
       return <MarketScreen />
+    case 'markt-laden':
+      return <MarketDemo key={s} profile={DEMO} view="shop" />
+    case 'markt-kategorien':
+      return <MarketDemo key={s} profile={DEMO} view="shelves" />
     case 'markt-ruestung':
-      return <MarketDemo key={s} profile={DEMO} shelf="armor" />
+      return <MarketDemo key={s} profile={DEMO} view="armor" />
     case 'markt-hort':
-      return <MarketDemo key={s} profile={{ ...DEMO, owned: ['clam-bed', 'crystal-lantern'], lair: { bed: 'clam-bed' } }} shelf="lair" />
+      return <MarketDemo key={s} profile={{ ...DEMO, owned: ['clam-bed', 'crystal-lantern'], lair: { bed: 'clam-bed' } }} view="lair" />
     case 'markt-kraefte':
-      return <MarketDemo key={s} profile={{ ...DEMO, owned: ['bubbles'], power: 'bubbles' }} shelf="powers" />
+      return <MarketDemo key={s} profile={{ ...DEMO, owned: ['bubbles'], power: 'bubbles' }} view="powers" />
     case 'markt-leer':
-      return <MarketDemo key={s} profile={{ ...DEMO, crystals: 90, dragons: DEMO.dragons.map((d) => ({ ...d, stage: 'young' })) }} shelf="armor" />
+      return <MarketDemo key={s} profile={{ ...DEMO, crystals: 90, dragons: DEMO.dragons.map((d) => ({ ...d, stage: 'young' })) }} view="armor" />
     case 'demo-drache':
       return <DevDragon />
     case 'arena-pokal':

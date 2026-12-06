@@ -127,6 +127,7 @@ export function spokenRoles(items: Item[]): { narrator: string[]; words: string[
   const said = new Set(n)
   const oma = unique([
     MARKET.helloSay,
+    MARKET.chooseSay,
     ...Object.values(MARKET.shelfSay),
     MARKET.notYetSay,
     MARKET.thanksSay,

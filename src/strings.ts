@@ -181,6 +181,11 @@ export const MARKET = {
   hello: (name: string) => (name ? `Na, ${name}? Was darf’s denn sein?` : 'Na? Was darf’s denn sein?'),
   helloSay: 'Na? Was darf’s denn sein?',
   shelves: { armor: 'Rüstung', lair: 'Hort', powers: 'Kräfte' },
+  /** Under each category on the second step. */
+  shelfWhat: { armor: 'Für große Drachen', lair: 'Für deine Grotte', powers: 'Feuer, Eis und Blitze' },
+  /** The shop front's one gold button. */
+  enter: 'Einkaufen',
+  chooseSay: 'Was suchst du denn?',
   shelfSay: {
     armor: 'Rüstungen für große Drachen. Frisch geschmiedet!',
     lair: 'Schöne Sachen für deinen Hort.',

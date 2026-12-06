@@ -13,12 +13,17 @@ import { Speak } from '../ui/Speak.tsx'
 import { Sprite } from '../ui/Sprite.tsx'
 
 // The Drachenmarkt (Part 22): Oma Gischt's EDEKA, a cluttered nook at the end of the grotto path.
-// She greets the child, he picks a shelf (armor for grown dragons, things for the hoard chamber,
-// breath powers), taps a thing, sees its price against his crystals and buys it with the one gold
-// button. The crystals fly into the thing, she laughs or hands it over; an armor step ends in the
-// reveal. Nothing here changes a rule: market.ts only spends.
+// Three steps, one job each (decided with the parent 2026-12-06): the shop itself (her painted nook,
+// Oma big in the middle, the EDEKA sign, one gold "Einkaufen"), then the three categories, then the
+// goods of one category. A tap on a thing raises the buy sheet: price against his crystals, the one
+// gold button; the crystals fly into the thing, she laughs or hands it over; an armor step ends in
+// the reveal. Nothing here changes a rule: market.ts only spends.
 
 export type Shelf = 'armor' | 'lair' | 'powers'
+/** Where in the shop he is: the shop front, the categories, or one category's goods. */
+export type View = 'shop' | 'shelves' | Shelf
+const SHELVES: Shelf[] = ['armor', 'lair', 'powers']
+const isShelf = (v: View): v is Shelf => (SHELVES as string[]).includes(v)
 type Pick = { shelf: 'armor'; dragon: Dragon } | { shelf: 'lair'; item: LairItem } | { shelf: 'powers'; id: BreathKind }
 type Clip = 'oma-idle' | 'oma-laugh' | 'oma-give' | 'oma-notyet' | 'oma-forge'
 
@@ -27,13 +32,13 @@ interface Props {
   /** Apply a market function (engine/market.ts) to the profile and save it. */
   onChange: (f: (p: Profile) => Profile) => void
   onBack: () => void
-  /** Preview: open on this shelf. */
-  shelf?: Shelf
+  /** Preview: open on this step. The real shop always opens on its front. */
+  view?: View
   hasArt?: HasArmorArt
 }
 
-export function Market({ profile, onChange, onBack, shelf: first = 'armor', hasArt = hasArmorArt }: Props) {
-  const [shelf, setShelf] = useState<Shelf>(first)
+export function Market({ profile, onChange, onBack, view: first = 'shop', hasArt = hasArmorArt }: Props) {
+  const [view, setView] = useState<View>(first)
   const [pick, setPick] = useState<Pick>()
   const [clip, setClip] = useState<Clip>('oma-idle')
   const [line, setLine] = useState<{ show: string; say: string }>({ show: M.hello(profile.childName), say: M.helloSay })
@@ -73,48 +78,101 @@ export function Market({ profile, onChange, onBack, shelf: first = 'armor', hasA
   const grown = [...profile.dragons].filter((d) => d.stage === 'grown').reverse()
 
   const openShelf = (s: Shelf) => {
-    setShelf(s)
+    setView(s)
     if (s === 'armor' && !grown.length) say(M.notGrownSay, M.notGrownSay, 'oma-notyet')
     else say(M.shelfSay[s])
   }
+  const enter = () => {
+    setView('shelves')
+    say(M.chooseSay)
+  }
+  /** Back walks the steps: goods → categories → shop front → the grotto. */
+  const back = () => {
+    if (isShelf(view)) {
+      setView('shelves')
+      say(M.chooseSay)
+    } else if (view === 'shelves') {
+      setView('shop')
+      setLine({ show: M.hello(profile.childName), say: M.helloSay })
+    } else onBack()
+  }
+  const shelf = isShelf(view) ? view : undefined
+
+  const oma = (
+    <div class="oma">
+      <Sprite name={clip} loop={clip === 'oma-idle' || clip === 'oma-forge'} fallback="oma/oma" class="oma-sprite" onEnd={() => setClip('oma-idle')} />
+    </div>
+  )
+  const bubble = (
+    <div class="plaque market-say">
+      <p>{line.show}</p>
+      <Speak text={line.say} />
+    </div>
+  )
 
   return (
-    <div class="market grotto" ref={root}>
+    <div class="market grotto" data-view={shelf ? 'goods' : view} ref={root}>
       <header class="market-top" inert={!!pick}>
-        <button type="button" class="btn-round market-back" aria-label={T.toGrotto} onClick={onBack}>
+        <button type="button" class="btn-round market-back" aria-label={view === 'shop' ? T.toGrotto : M.back} onClick={back}>
           <IconBack />
         </button>
-        <ShopSign />
+        {view === 'shelves' && <ShopSign small />}
+        {shelf && (
+          <h1 class="market-title">
+            <TabPicture shelf={shelf} />
+            {M.shelves[shelf]}
+          </h1>
+        )}
         <span class="plaque counter market-wallet" ref={wallet} aria-label={`${M.wallet}: ${profile.crystals}`}>
           <GemPic />
           {profile.crystals}
         </span>
       </header>
 
-      <section class="market-keeper" aria-label={M.keeper} ref={keeper}>
-        <div class="oma">
-          <Sprite name={clip} loop={clip === 'oma-idle' || clip === 'oma-forge'} fallback="oma/oma" class="oma-sprite" onEnd={() => setClip('oma-idle')} />
-        </div>
-        <div class="plaque market-say">
-          <p>{line.show}</p>
-          <Speak text={line.say} />
-        </div>
-      </section>
-
-      <nav class="market-tabs" role="tablist" aria-label={M.keeper}>
-        {(['armor', 'lair', 'powers'] as const).map((s) => (
-          <button type="button" role="tab" class="market-tab" aria-selected={shelf === s} onClick={() => openShelf(s)}>
-            <TabPicture shelf={s} />
-            <span>{M.shelves[s]}</span>
+      {view === 'shop' && (
+        <section class="shop-front" aria-label={M.keeper}>
+          <ShopSign />
+          {/* A tap on her: she laughs. */}
+          <button type="button" class="shop-stage" aria-label={M.keeper} onClick={() => setClip('oma-laugh')}>
+            {oma}
           </button>
-        ))}
-      </nav>
+          {bubble}
+          <button type="button" class="btn-gold shop-enter" onClick={enter}>
+            {M.enter}
+          </button>
+        </section>
+      )}
 
-      <div class="market-shelf" role="tabpanel" inert={!!pick}>
-        {shelf === 'armor' && <ArmorShelf profile={profile} grown={grown} hasArt={hasArt} onPick={(d) => setPick({ shelf: 'armor', dragon: d })} />}
-        {shelf === 'lair' && <LairShelf profile={profile} onPick={(item) => setPick({ shelf: 'lair', item })} />}
-        {shelf === 'powers' && <PowerShelf profile={profile} onPick={(id) => setPick({ shelf: 'powers', id })} />}
-      </div>
+      {view !== 'shop' && (
+        <section class="market-keeper" aria-label={M.keeper} ref={keeper}>
+          {oma}
+          {bubble}
+        </section>
+      )}
+
+      {view === 'shelves' && (
+        <nav class="shelf-picks" aria-label={M.keeper}>
+          {SHELVES.map((s) => (
+            <button type="button" class="shelf-pick" onClick={() => openShelf(s)}>
+              <span class="niche-arch">
+                <TabPicture shelf={s} />
+              </span>
+              <span class="shelf-pick-text">
+                <b>{M.shelves[s]}</b>
+                <span>{M.shelfWhat[s]}</span>
+              </span>
+            </button>
+          ))}
+        </nav>
+      )}
+
+      {shelf && (
+        <div class="market-shelf" inert={!!pick}>
+          {shelf === 'armor' && <ArmorShelf profile={profile} grown={grown} hasArt={hasArt} onPick={(d) => setPick({ shelf: 'armor', dragon: d })} />}
+          {shelf === 'lair' && <LairShelf profile={profile} onPick={(item) => setPick({ shelf: 'lair', item })} />}
+          {shelf === 'powers' && <PowerShelf profile={profile} onPick={(id) => setPick({ shelf: 'powers', id })} />}
+        </div>
+      )}
 
       {pick && (
         <BuySheet
@@ -134,9 +192,9 @@ export function Market({ profile, onChange, onBack, shelf: first = 'armor', hasA
 
 /** Her shop sign: our own drawing, a gold plaque with an E whose middle bar is a gem (a family
  *  joke on the supermarket; never their logo or colors). */
-function ShopSign() {
+function ShopSign({ small = false }: { small?: boolean }) {
   return (
-    <div class="shop-sign">
+    <div class="shop-sign" data-small={small ? '' : undefined}>
       <svg class="shop-e" viewBox="0 0 64 64" aria-hidden="true">
         <rect x="3" y="3" width="58" height="58" rx="14" class="shop-e-plate" />
         <rect x="9" y="9" width="46" height="46" rx="9" class="shop-e-rim" />
@@ -145,7 +203,7 @@ function ShopSign() {
       </svg>
       <span class="shop-name">
         <span class="shop-title">{M.shop}</span>
-        <span class="shop-long">
+        {!small && <span class="shop-long">
           {M.shopLong.map((w, i) => (
             <span>
               {i > 0 && ' · '}
@@ -153,7 +211,7 @@ function ShopSign() {
               {w.slice(1)}
             </span>
           ))}
-        </span>
+        </span>}
       </span>
     </div>
   )

@@ -76,7 +76,7 @@ A round brings about 30–40 crystals.
   - Look: wild white hair with seaweed, round sea-glass spectacles, a shawl of fishing net with shells, a smith's hammer.
   - One generated picture plus a laughing pose; her lines sit in a speech plaque.
   - **Her own voice** from the ElevenLabs library, picked by the parent.
-- **Layout:** Oma Gischt with her speech plaque on top, the wallet plaque, then 3 big shelf tabs (picture + word: Rüstung, Hort, Kräfte), one shelf at a time.
+- **Layout:** Oma Gischt with her speech plaque on top, the wallet plaque, then 3 big shelf tabs (picture + word: Rüstung, Hort, Kräfte), one shelf at a time. **Replaced 2026-12-06 after the parent tried it** ("a lot is covered by buttons, a lot of space is wasted, the product list is almost invisible"): three steps, one job each: the shop front (her nook in full, Oma big, the EDEKA sign, one gold "Einkaufen"), the categories, the goods; normal-size UI (the child is 6–7).
   - **Rüstung:** one row per grown dragon: a small picture, its name, and 4 step slots (bought = gold, next = its price, later = outline).
   - **Hort:** items grouped by spot.
   - **Kräfte:** 4 breaths, each with a free preview before buying.

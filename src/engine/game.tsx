@@ -5,7 +5,7 @@ import { useContext, useEffect, useRef, useState } from 'preact/hooks'
 import { initVoice } from './audio.ts'
 import { initSfx, setAmbient, setSound } from './sfx.ts'
 import { record } from './leitner.ts'
-import { addCrystals, beatMonster, endRound, FAVORITE_BOX, hatch, learnWord, seeGrowth, takeStep } from './rewards.ts'
+import { addCrystals, beatMonster, endRound, FAVORITE_BOX, hatch, learnWord, seeGrowth, takeCrystals, takeStep } from './rewards.ts'
 import { favoriteWord } from './words.ts'
 import type { Result } from './round.ts'
 import { load, requestPersist, saveAll, saveProfile, saveProgress, type Data } from './storage.ts'
@@ -16,6 +16,8 @@ interface Game {
   data: Data
   /** Save one finished item: progress box and crystals, right away. */
   finishItem: (r: Result) => void
+  /** A wrong tap in a quiz: take up to `n` crystals from the goal, right away. Returns what was taken. */
+  loseCrystals: (n: number) => number
   /** Round bonus and round count; a full goal becomes a ready egg or a grown dragon. */
   finishRound: (land: LandType) => void
   /** Arena round done: the same round bonus and step as any round; a beaten monster becomes a trophy. */
@@ -110,9 +112,16 @@ export function GameProvider({ seed, children }: { seed: Item[]; children: Compo
     if (!local) sync.current?.changed()
   }
 
+  const loseCrystals = (n: number) => {
+    const { profile, taken } = takeCrystals(latest.current!.profile, n)
+    if (taken) changeProfile(() => profile)
+    return taken
+  }
+
   const game: Game = {
     data,
     finishItem,
+    loseCrystals,
     finishRound: (land) => changeProfile((p) => endRound(p, land)),
     finishArena: (monster) => changeProfile((p) => (monster ? beatMonster(endRound(p), monster) : endRound(p))),
     hatchDragon: (name) => changeProfile((p) => hatch(p, name, Date.now())),

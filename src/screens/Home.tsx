@@ -34,6 +34,8 @@ interface Props {
   /** The Hort-Wächter and the hoard chamber's spots (Part 22). */
   guard?: Guard
   lair?: Profile['lair']
+  /** Open a saved game on this device. Given only while this game has no login yet (Part 20). */
+  onLogin?: () => void
 }
 
 /** The winding path through the chambers: one S-bend per stop (lands, Arenas, the market),
@@ -46,7 +48,7 @@ const pathFor = (stops: number) =>
     return ` S${x} ${y - 60} ${x} ${y}`
   }).join('')
 
-export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena, onMarket, guard, lair }: Props) {
+export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena, onMarket, guard, lair, onLogin }: Props) {
   // The path's ends sit on the first and last mouth centers, measured, so its bends stay on
   // the mouths whatever the labels' height (seven lands since Part 15).
   const stops = LANDS.length + arenas.length + (onMarket ? 1 : 0)
@@ -175,6 +177,11 @@ export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen
                 <span class="land-name">{MARKET.place}</span>
                 <span class="land-what">{MARKET.what}</span>
               </span>
+            </button>
+          )}
+          {onLogin && (
+            <button type="button" class="reward-home home-login" onClick={onLogin}>
+              {T.loginEntry}
             </button>
           )}
           <p class="build-tag">v{__APP_BUILD__}</p>

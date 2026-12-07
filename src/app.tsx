@@ -15,6 +15,7 @@ import { Flight } from './screens/Flight.tsx'
 import { Grow } from './screens/Grow.tsx'
 import { Hatch } from './screens/Hatch.tsx'
 import { Home } from './screens/Home.tsx'
+import { Login } from './screens/Login.tsx'
 import type { Guard, OnHoard } from './ui/art.tsx'
 import type { BreathKind } from './ui/Breath.tsx'
 import { T } from './strings.ts'
@@ -41,6 +42,8 @@ const SCREENS = {
   ie: 'i oder ie?',
   drachen: 'Drachen',
   willkommen: 'Erster Start',
+  anmelden: 'Anmelden',
+  'anmelden-fehler': 'Anmelden, falsche Daten (Demo)',
   belohnung: 'Belohnung',
   'belohnung-ei': 'Belohnung, Ei voll',
   'belohnung-drache': 'Belohnung, Drache wird gefüttert',
@@ -116,7 +119,9 @@ function HomeScreen() {
   useEffect(() => {
     if (due) game.takeStep()
   }, [due])
-  if (!p.childName) return <Welcome onName={setChildName} />
+  // A saved game can be opened here while this one has no login of its own (Part 20).
+  const onLogin = game.account && !game.account.hasLogin ? () => go('anmelden') : undefined
+  if (!p.childName) return <Welcome onName={setChildName} onLogin={onLogin} />
   if (due) return null
   const kind = p.pendingHatch ?? hatching
   if (kind) {
@@ -173,6 +178,7 @@ function HomeScreen() {
       onMarket={() => go('markt')}
       guard={guard}
       lair={p.lair}
+      onLogin={onLogin}
     />
   )
 }
@@ -208,6 +214,15 @@ function homeGoal(p: Profile, guard = guardFor(p)?.kind): { on: OnHoard; hint: s
   if ('egg' in goal) return { on: guard ? { egg: goal.egg } : { dragon: newest, egg: goal.egg }, hint: T.nextEgg, step: T.eggLeft(left) }
   // 'done' always has a newest dragon: every dragon is found and grown.
   return { on: guard && guard === newest?.kind ? {} : { dragon: newest }, hint: T.locked, step: newest ? T.fullGrown(newest.name, T.stageInText.grown) : '' }
+}
+
+/** Opens a saved game on this device. Without a sync server there is nothing to log in to. */
+function LoginScreen() {
+  const { account, login } = useGame()
+  useEffect(() => {
+    if (!account) go('')
+  }, [])
+  return account ? <Login onLogin={login} onDone={() => go('')} onBack={() => go('')} /> : null
 }
 
 /** A land the child hasn't opened yet (e.g. an old bookmark) goes back home. */
@@ -333,6 +348,7 @@ const demoHome = (p: Profile) => (
     onMarket={noop}
     guard={guardFor(p)}
     lair={p.lair}
+    onLogin={noop}
   />
 )
 
@@ -353,7 +369,11 @@ function render(s: Screen) {
     case 'drachen':
       return <CollectionScreen />
     case 'willkommen':
-      return <Welcome onName={noop} />
+      return <Welcome onName={noop} onLogin={noop} />
+    case 'anmelden':
+      return <LoginScreen />
+    case 'anmelden-fehler':
+      return <Login initial="wrong" onLogin={async () => 'wrong'} onDone={noop} onBack={noop} />
     case 'belohnung':
       return demoReward({ egg: 'tang' }, 64)
     case 'belohnung-ei':
@@ -443,7 +463,7 @@ export function App() {
             <a href={`#/${s}`}>{SCREENS[s]}</a>
           ))}
         </nav>
-        {(Object.keys(SCREENS) as Screen[]).filter((s) => s !== 'demo-drache').map((s) => (
+        {(Object.keys(SCREENS) as Screen[]).filter((s) => s !== 'demo-drache' && s !== 'anmelden').map((s) => (
           <div class="preview-screen" id={`v-${s}`}>
             {render(s)}
           </div>

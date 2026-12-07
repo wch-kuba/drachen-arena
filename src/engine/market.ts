@@ -6,8 +6,9 @@
 import { ARMOR_PRICES, ARMOR_STEPS, LAIR, POWERS } from '../content/market.ts'
 import type { LairSpot, Profile } from './types.ts'
 
-/** Every crystal ever earned. Only ever goes up: the hoard pile and the sync leader use it. */
-export const earned = (p: Profile): number => p.crystals + (p.spent ?? 0)
+/** Every crystal ever earned: those on Home, those spent here, those taken for wrong taps
+ *  (Part 21). Only ever goes up: the hoard pile and the sync leader use it. */
+export const earned = (p: Pick<Profile, 'crystals' | 'spent' | 'lost'>): number => p.crystals + (p.spent ?? 0) + (p.lost ?? 0)
 
 const thing = (id: string) => LAIR.find((t) => t.id === id) ?? POWERS.find((t) => t.id === id)
 const isLair = (id: string) => LAIR.some((t) => t.id === id)

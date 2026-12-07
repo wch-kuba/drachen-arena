@@ -532,6 +532,16 @@
     "emmy",
     "knurps"
   ],
+  "Das kostet einen Kristall.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Das kostet zwei Kristalle.": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
   "Das Mädchen sitzt auf der Schaukel.": [
     "kermy",
     "hopsi",
@@ -2335,6 +2345,11 @@
     "knurps"
   ],
   "Lies den Satz. Welches Wort passt?": [
+    "knurps (cheerful)",
+    "knurps (playful)",
+    "knurps (warmly)"
+  ],
+  "Lies genau, sonst kostet es Kristalle.": [
     "knurps (cheerful)",
     "knurps (playful)",
     "knurps (warmly)"

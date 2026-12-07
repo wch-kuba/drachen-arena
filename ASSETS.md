@@ -32,6 +32,7 @@ Free libraries checked 2026-11-04 (Kenney, OpenGameArt, itch.io, OpenMoji, Twemo
 | wings (`.mp3`) | Generated 2026-11-16 the same way (dragon take-off for the flight) | As above |
 | blast, flee, rise (`.mp3`) | Generated 2026-11-29 the same way (the Arena: the dragon's hit, the monster fleeing, the monster rising) | As above |
 | laugh1–3, boom, mega, clang (`.mp3`) | Generated 2026-12-02 the same way (Part 19: the monster's gloating laugh on a miss, the stage blow-up, the finale, the shield) | As above |
+| lose (`.mp3`) | Generated 2026-12-06 the same way (Part 21: crystals tumbling away on a wrong tap in a quiz) | As above |
 | music (`.mp3`) | Generated 2026-11-05 with ElevenLabs Music (`music_v1`, instrumental) by `scripts/gen-music.ts`; prompt and loop points in that file | ElevenLabs paid plan: commercial use of generated music allowed. Re-check the terms before a commercial release. |
 
 ## Voice clips (`public/audio/`)

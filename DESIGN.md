@@ -339,6 +339,12 @@ Rounded arches carved into rock (rock-3 with the Niche hollow shadow), in a grid
 ### Name entry
 Used twice: the child's own name on first start ("Wie heißt du?") and a new dragon's name after hatching. A plaque holds the question with its read-aloud button and a foam name line (2.2rem, 700) with a still gold-600 caret (the caret never blinks: only a new egg may). Below it, the built-in keyboard; shift is on for the first letter, because names start with a capital. Up to 12 letters. The Fertig button stays disabled until there is a letter. On iPad landscape the name entry is the right pane.
 
+### Login (Part 20)
+- **Use:** once per device, to open a game saved on our server; a parent sits next to the child. Reached by quiet text links only (the `reward-home` style): "Ich habe schon einen Drachenhort" under the keyboard on first start, "Anmelden" at the end of the grotto path on Home (only while the game has no login).
+- **Form:** one plaque at the top of the screen (so the system keyboard never covers the button): lead line, two labelled fields, message, gold button. Round back button and a gold-300 title on the rock, as in the collection.
+- **Fields:** the only **native inputs** in the app (logins hold digits and "-", password managers can fill them). Foam pane, ink outline, radius 14px, gold caret: the name line's look. "Zeigen/Verstecken" is quiet ink-soft text inside the password field.
+- **Message:** coral-100 pane with a full coral border (never red, never a side bar); it takes no room while empty.
+
 ### Reward and egg
 - **Round summary:** score headline, the round's crystals including the bonus, then the bonus line in gold-300 ("+10 extra für die ganze Runde!"). Only the goal stands on the hoard: the egg in its dragon's colors, or the dragon being fed (happy pose, sized 0.53 / 0.69 / 0.85 of the pile by stage, so a baby still reads at a glance). A dragon that just grew still shows its old size here; the grow screen reveals the new one.
 - **Goal meter:** ten gem slots, one per 10 crystals of the 100 every step needs, with "Noch 36 Kristalle, dann schlüpft dein Ei." or "Noch 40 Kristalle, dann wächst Funkel." under it. With every dragon found and grown, the meter is gone and the newest dragon stands on the pile.
@@ -417,6 +423,15 @@ Three beats on one screen. **Egg:** "Dein Ei wackelt! Gleich schlüpft es." over
 ### Feedback lines
 A right answer shows one praise line from a short list, in turn, never the same twice in a row. The first hint after a wrong try leads with a warm line from a second list ("Noch nicht ganz.", "Gleich hast du es!") on its own line, then the rule. Both lines are read aloud with the hint.
 
+### Loss moment (Part 21)
+A wrong tap in a quiz (Laute, Kurz oder lang, Austernbank's pearls, Walbucht, Flaschenpost, Satzfalle, a wrong *Fertig* in sentence coloring) costs 2 crystals, and the child must see it at once. Chosen with the user 2026-12-06: it plays **at the tapped button**, where the finger and the eyes are, not in the top bar.
+- **The chip:** a coral pill with the gem and "−2" (Andika 700, 2.4rem, ink on coral, dark-teal outline, plaque lift). It rises out of the button's top edge, overshoots a little, holds about 1.5 s and fades upward (2 s in all). Coral, never red; it does not blink. Placement: above the button; a word inside a sentence (Satzfalle) gets it a line higher so the sentence stays readable; a full-width button (*Fertig*) gets it centered on itself, so it never sits on another option. Kept 90 px clear of the screen's edges.
+- **The crystals:** as many gems as were taken pop out of the button, up and off to both sides, then fall faster and faster past the bottom edge, spinning (1.25 s, fast-slow-fast timing, 110 ms apart). They pass behind the chip, so the number is never hidden. A gem that leaves the hoard falls into the dark: the opposite of the right answer's gem, which arcs up into the track.
+- **The pane:** the coral hint pane leads with the loss line ("Das kostet zwei Kristalle.", with a small inline gem) instead of the warm opener, then the usual tip. Both are read aloud from the pane's speaker; the narrator says the loss line at once on the tap.
+- **Nothing to take** (an empty goal): no chip, no gems, the "blub"; the pane says "Lies genau, sonst kostet es Kristalle."
+- **Round summary:** under "+… Kristalle für deinen Schatz" and the round bonus, a coral 700 line "−4 Kristalle verloren", only when something was lost.
+- **Reduced motion:** the chip stands still above the button for its 2 s; no gems fly. The pane and the line stay.
+
 ### Drawn art and illustration
 Two kinds of art share one look (dark-teal ink outline, light from below):
 - **Drawn (inline SVG, `src/ui/art.tsx`):** only small UI pieces that must stay crisp: the slot gems of the progress track and the egg meter, the carved egg slots of dragons still to find, the lock, and the icons (one stroke family on a 24-unit grid, 2.6 stroke width, round caps and joins, `currentColor`).
@@ -472,6 +487,7 @@ Short effects made with ElevenLabs sound effects (`npm run sfx`, prompts in `scr
 - **Drachenflug:** the music plays at full level for the whole flight, also when the Musik switch is off (Töne off still silences it): the theme was written as a dragon ride, and this is the ride. Take-off: three heavy wing beats and a whoosh (`wings`). Each jellyfish: the gem clink, a step higher each time. Landing: the land whoosh, then the roar.
 - **Switches:** two round buttons next to the crystal counter on Home: Töne (speaker; crossed speaker when off) and Musik (two beamed notes, shown only while Töne is on). Off is clouded glass with soft ink. The voice is never muted by them.
 - A wrong answer never gets a harsh sound; only the hint's "blub". The one exception is the Arena (Part 19): there the *monster* gloats with a cartoon villain laugh and a shield clang; the task itself still stays calm and kind.
+- **Loss (Part 21):** a wrong tap in a quiz that costs crystals plays `lose` instead of the "blub": two small glass crystals slipping off the pile and tumbling away down rocks, a short falling run of clinks ending in a soft plop into deep water. Clear that something is gone, never harsh.
 
 ## Do's and Don'ts
 

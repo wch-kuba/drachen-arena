@@ -174,6 +174,7 @@ p {
 .reward,
 .welcome,
 .hatch,
+.login,
 .collection {
   border-top: var(--safe-top) solid transparent;
   border-bottom: var(--safe-bottom) solid transparent;
@@ -304,6 +305,7 @@ p {
 .reward.grotto,
 .collection.grotto,
 .welcome.grotto,
+.login.grotto,
 .hatch.grotto {
   /* border-box: the painted wall runs on under the notch and the home indicator. */
   background: var(--backdrop) 50% 100% / cover no-repeat border-box, var(--rock-1);
@@ -2093,10 +2095,141 @@ b.hl {
 }
 
 /* Hatch: the full egg, tapped to crack it open. */
-.welcome .name-entry,
+.welcome-act,
 .hatch .name-entry,
 .hatch-tip {
   grid-area: act;
+}
+
+/* First start: the name field, and under it the quiet way in to a game that already exists. */
+.welcome-act {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.welcome-login {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* ---------- Login (Part 20) ---------- */
+
+/* The form sits at the top, so the system keyboard never covers the gold button. */
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1rem 1rem 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+
+.login-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.login-top h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--gold-300);
+}
+
+.login-form {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  padding: 1.25rem;
+}
+
+.login-lead {
+  margin: 0;
+  font-size: 1.15rem;
+  text-wrap: balance;
+}
+
+.login-field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Same foam pane and gold caret as the name line, written with the system keyboard. */
+.login-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.4rem;
+  padding: 0 0.85rem;
+  border: var(--outline) solid var(--ink);
+  border-radius: 14px;
+  background: var(--foam);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.5rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.login-field input:focus-visible {
+  outline-color: var(--gold-600);
+  outline-offset: 2px;
+}
+
+.login-secret {
+  position: relative;
+}
+
+.login-secret input {
+  padding-right: 7.5rem;
+}
+
+.login-show {
+  position: absolute;
+  inset: 0 0.35rem 0 auto;
+  min-width: var(--tap);
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gold-600);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* What went wrong, in coral (never red). Always in the page, so a screen reader hears it
+   arrive; empty, it takes no room. */
+.login-problem {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border: 3px solid var(--coral);
+  border-radius: 14px;
+  background: var(--coral-100);
+  font-size: 1.05rem;
+  text-wrap: balance;
+}
+
+.login-problem[data-empty] {
+  /* Out of the grid's flow: no row, no gap. */
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.home-login {
+  display: block;
+  margin: 1.5rem auto 0;
+  font-size: 1.05rem;
 }
 
 .hatch-egg {
@@ -7662,5 +7795,135 @@ svg.cloth .fold {
     left: 50%;
     bottom: calc(1.25rem + var(--safe-bottom) + 3.4rem + 0.7rem);
     transform: translateX(-50%);
+  }
+}
+
+/* ---------- Raten kostet Kristalle (Part 21) ---------- */
+
+/* The loss moment: a wrong tap in a quiz. A coral "−2" rises above the tapped button and holds;
+   the taken crystals jump out of it and tumble down off the screen, gone. Coral, never red,
+   nothing blinks. The hint pane leads with the same line (.feedback-loss). */
+.loss-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.loss-chip {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.95rem 0.15rem 0.4rem;
+  background: var(--coral);
+  color: var(--ink);
+  border: var(--outline) solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translate(-50%, -115%);
+  animation: loss-chip 2000ms var(--ease-out) both;
+}
+
+.loss-chip .gem-pic {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+@keyframes loss-chip {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.6);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -128%) scale(1.08);
+  }
+  26% {
+    transform: translate(-50%, -115%) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -115%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(1);
+  }
+}
+
+/* A taken crystal: popped out of the button, up and aside, then gone past the screen's edge. */
+.losing-gem {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  offset-path: var(--loss-path);
+  offset-rotate: 0deg;
+  /* Fast out, a hang at the top, then faster and faster down: a thrown thing. */
+  animation: loss-fall 1250ms cubic-bezier(0.15, 0.5, 0.85, 0.5) both;
+}
+
+.losing-gem .gem-pic {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes loss-fall {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    transform: scale(0.6) rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  18% {
+    transform: scale(1.15) rotate(calc(var(--spin) * 0.15));
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    transform: scale(0.9) rotate(var(--spin));
+  }
+}
+
+/* The hint pane's first line after a wrong tap: what it cost, on its own line (also on a phone). */
+.feedback .feedback-loss {
+  display: block;
+}
+
+.feedback .loss-gem {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.3em;
+  vertical-align: -0.4em;
+}
+
+/* The round summary: what was lost, under what was won. */
+.reward-lost {
+  margin-top: 0.3rem;
+  color: var(--coral);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loss-chip {
+    animation: none !important;
+  }
+
+  .losing-gem {
+    display: none;
   }
 }

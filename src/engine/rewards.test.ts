@@ -22,6 +22,7 @@ import {
   seeGrowth,
   stageBefore,
   stepDue,
+  takeCrystals,
   takeStep,
 } from './rewards.ts'
 import type { Profile } from './types.ts'
@@ -234,5 +235,55 @@ describe('Walbucht (Part 16)', () => {
     expect(UNLOCK_ORDER).not.toContain('gross')
     expect(nextLand(emptyProfile())).toBe('umlaut')
     expect(ALWAYS_OPEN.has('gross')).toBe(true)
+  })
+})
+
+describe('quiz penalty (Part 21)', () => {
+  it('takes from the crystals and the goal, and counts what was taken', () => {
+    const { profile, taken } = takeCrystals({ ...emptyProfile(), crystals: 50, goalCrystals: 20 }, 2)
+    expect(taken).toBe(2)
+    expect(profile.crystals).toBe(48)
+    expect(profile.goalCrystals).toBe(18)
+    expect(profile.lost).toBe(2)
+    expect(takeCrystals(profile, 2).profile.lost).toBe(4)
+  })
+
+  it('never takes more than the child still holds (after shopping)', () => {
+    const { profile, taken } = takeCrystals({ ...emptyProfile(), crystals: 1, spent: 60, goalCrystals: 40 }, 2)
+    expect(taken).toBe(1)
+    expect(profile).toMatchObject({ crystals: 0, goalCrystals: 39, lost: 1 })
+    expect(takeCrystals(profile, 2).taken).toBe(0)
+  })
+
+  it('never takes more than the goal holds', () => {
+    const one = takeCrystals({ ...emptyProfile(), crystals: 101, goalCrystals: 1 }, 2)
+    expect(one.taken).toBe(1)
+    expect(one.profile.goalCrystals).toBe(0)
+    expect(one.profile.crystals).toBe(100)
+    const empty = takeCrystals(one.profile, 2)
+    expect(empty.taken).toBe(0)
+    expect(empty.profile).toBe(one.profile)
+  })
+
+  it('never undoes a step: a ready egg, a growth and the open lands stay', () => {
+    const p: Profile = {
+      ...withDragon('young'),
+      crystals: 300,
+      goalCrystals: 0,
+      pendingHatch: 'perle',
+      pendingGrowth: { id: 'd', land: 'luecke' },
+    }
+    const { profile, taken } = takeCrystals(p, 2)
+    expect(taken).toBe(0)
+    expect(profile.dragons).toEqual(p.dragons)
+    expect(profile.unlockedWorlds).toEqual(p.unlockedWorlds)
+    expect(profile.pendingHatch).toBe('perle')
+    expect(profile.pendingGrowth).toEqual(p.pendingGrowth)
+  })
+
+  it('a full goal that drops below the step cost takes no step at the end of the round', () => {
+    const full = { ...emptyProfile(), crystals: STEP_COST - ROUND_BONUS, goalCrystals: STEP_COST - ROUND_BONUS }
+    expect(endRound(full).pendingHatch).toBeDefined()
+    expect(endRound(takeCrystals(full, 2).profile).pendingHatch).toBeUndefined()
   })
 })

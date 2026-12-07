@@ -44,7 +44,7 @@ interface Props {
 }
 
 export function Arena({ monster: id = 'krake', onExit, start = 'intro', demo }: Props) {
-  const { data, finishItem, finishArena } = useGame()
+  const { data, finishItem, finishArena, loseCrystals } = useGame()
   const p = data.profile
   const m = MONSTERS.find((x) => x.id === id) ?? MONSTERS[0]
   const lines = MONSTER_LINES[m.id]
@@ -81,6 +81,7 @@ export function Arena({ monster: id = 'krake', onExit, start = 'intro', demo }: 
         total={done.items.length}
         crystals={roundCrystals(done)}
         bonus={done.results.length ? ROUND_BONUS : 0}
+        lost={done.lost}
         goal={rewardGoal(p)}
         filled={p.goalCrystals}
         of={STEP_COST}
@@ -124,6 +125,7 @@ export function Arena({ monster: id = 'krake', onExit, start = 'intro', demo }: 
         key={n}
         items={items}
         onItemDone={onItemDone}
+        onLoss={loseCrystals}
         onWrong={() => {
           setFight((f) => block(f))
           setBlockN((b) => b + 1)

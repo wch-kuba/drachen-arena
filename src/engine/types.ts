@@ -82,9 +82,12 @@ export interface Dragon {
 export interface Profile {
   /** Set on first start (v1) or by the parent (v2). Never hard-coded. */
   childName: string
-  /** The child's crystals, shown on Home: all earned, minus what was spent in the Drachenmarkt
-   *  (Part 22). Everything ever earned is `earned()` in market.ts and only ever goes up. */
+  /** The child's crystals, shown on Home: all earned, minus those taken for wrong taps in quizzes
+   *  (Part 21) and what was spent in the Drachenmarkt (Part 22). Everything ever earned is
+   *  `earned()` in market.ts and only ever goes up. */
   crystals: number
+  /** All crystals ever taken for wrong taps (Part 21). */
+  lost?: number
   /** Crystals spent in the Drachenmarkt (Part 22). */
   spent?: number
   /** Drachenmarkt things bought (Part 22): hoard-chamber items and powers, by id. */

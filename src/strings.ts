@@ -68,6 +68,13 @@ export const T = {
   locked: 'Noch verschlossen',
   nextEgg: 'Öffnet sich mit dem nächsten Ei',
   roundBonus: (n: number) => `+${n} extra für die ganze Runde!`,
+  // Part 21: a wrong tap in a quiz costs crystals. Said at once and leading the hint pane.
+  lossTwo: 'Das kostet zwei Kristalle.',
+  lossOne: 'Das kostet einen Kristall.',
+  lossNone: 'Lies genau, sonst kostet es Kristalle.',
+  /** The line for what a wrong tap took: 2, 1 (the goal had only one left) or 0 (it was empty). */
+  loss: (taken: number): string => (taken >= 2 ? T.lossTwo : taken === 1 ? T.lossOne : T.lossNone),
+  roundLost: (n: number) => `−${n} ${n === 1 ? 'Kristall' : 'Kristalle'} verloren`,
   eggLeft: (n: number) => `Noch ${n} ${n === 1 ? 'Kristall' : 'Kristalle'}, dann schlüpft dein Ei.`,
   eggReady: 'Dein Ei wackelt! Gleich schlüpft es.',
   toEgg: 'Zum Ei!',
@@ -77,6 +84,27 @@ export const T = {
   helloDragon: (name: string) => `Hallo, ${name}!`,
   newLand: (land: string) => `Eine neue Grotte ist offen: ${land}`,
   toGrotto: 'Zur Grotte',
+  // Opening a saved game on another device (Part 20)
+  back: 'Zurück',
+  /** First start, under the name field: this device joins a game that already exists. */
+  loginHave: 'Ich habe schon einen Drachenhort',
+  /** Home, at the end of the path, while the game has no login yet. */
+  loginEntry: 'Anmelden',
+  loginTitle: 'Dein Drachenhort',
+  loginLead: 'Frag deine Eltern nach Name und Passwort.',
+  loginName: 'Anmeldename',
+  loginPassword: 'Passwort',
+  loginShow: 'Zeigen',
+  loginHide: 'Verstecken',
+  loginGo: 'Anmelden',
+  loginBusy: 'Einen Moment …',
+  loginProblem: {
+    wrong: 'Das passt nicht. Schau noch einmal genau hin.',
+    wait: 'Zu viele Versuche. Warte ein paar Minuten.',
+    offline: 'Kein Internet. Versuch es später noch einmal.',
+    update: 'Diese App ist zu alt. Aktualisiere sie zuerst.',
+    error: 'Das hat nicht geklappt. Versuch es noch einmal.',
+  },
   dragonCount: (n: number) => (n === 1 ? '1 Drache' : `${n} Drachen`),
   stage: { hatchling: 'Drachenbaby', young: 'Junger Drache', grown: 'Großer Drache' },
   /** The dragon being fed (round summary): "Noch 40 Kristalle, dann wächst Funkel." */

@@ -553,6 +553,16 @@
       "audio/762ffd4c2bb8.mp3",
       "audio/056166671435.mp3"
     ],
+    "Das kostet einen Kristall.": [
+      "audio/a2281ede9b1f.mp3",
+      "audio/ffa051b057b5.mp3",
+      "audio/39a7205bb385.mp3"
+    ],
+    "Das kostet zwei Kristalle.": [
+      "audio/0d9841291ee5.mp3",
+      "audio/d9a183504c5b.mp3",
+      "audio/0a00f6fb5b0f.mp3"
+    ],
     "Das Mädchen sitzt auf der Schaukel.": [
       "audio/6eb3a7b41a4d.mp3",
       "audio/553dff1e8705.mp3",
@@ -2359,6 +2369,11 @@
       "audio/af8d51f68a6c.mp3",
       "audio/982ce943392b.mp3",
       "audio/3c2947b9eaaf.mp3"
+    ],
+    "Lies genau, sonst kostet es Kristalle.": [
+      "audio/5c5516d2ae31.mp3",
+      "audio/1d10bdc75df3.mp3",
+      "audio/812d47d9a4a3.mp3"
     ],
     "Löffel": [
       "audio/40776db52499.mp3",

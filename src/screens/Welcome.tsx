@@ -7,7 +7,8 @@ import { NameEntry } from '../ui/NameEntry.tsx'
 // In v2 the parent sets and changes the name in parent mode. The child's first egg already
 // lies on the hoard: the story starts on the very first screen.
 
-export function Welcome({ onName }: { onName: (name: string) => void }) {
+/** `onLogin`: the quiet way in for a device that should open a game saved on the server (Part 20). */
+export function Welcome({ onName, onLogin }: { onName: (name: string) => void; onLogin?: () => void }) {
   return (
     <div class="welcome grotto">
       <div class="welcome-head">
@@ -16,7 +17,14 @@ export function Welcome({ onName }: { onName: (name: string) => void }) {
           <HoardScene size={0.25} on={{ egg: DRAGONS[0].id }} />
         </div>
       </div>
-      <NameEntry label={T.askName} onDone={onName} />
+      <div class="welcome-act">
+        <NameEntry label={T.askName} onDone={onName} />
+        {onLogin && (
+          <button type="button" class="reward-home welcome-login" onClick={onLogin}>
+            {T.loginHave}
+          </button>
+        )}
+      </div>
     </div>
   )
 }

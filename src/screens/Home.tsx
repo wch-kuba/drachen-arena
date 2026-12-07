@@ -26,6 +26,8 @@ interface Props {
   /** The Arena chambers at the end of the path (Parts 18, 19), one per monster. */
   arenas?: { id: string; place: string; what: string; open: boolean; beaten: boolean }[]
   onArena?: (id: string) => void
+  /** Open a saved game on this device. Given only while this game has no login yet (Part 20). */
+  onLogin?: () => void
 }
 
 /** The winding path through the chambers: one S-bend per land, alternating sides, 100 units apart. */
@@ -38,7 +40,7 @@ const PATH =
     return ` S${x} ${y - 60} ${x} ${y}`
   }).join('')
 
-export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena }: Props) {
+export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena, onLogin }: Props) {
   // The path's ends sit on the first and last mouth centers, measured, so its bends stay on
   // the mouths whatever the labels' height (seven lands since Part 15).
   const landsRef = useRef<HTMLDivElement>(null)
@@ -150,6 +152,11 @@ export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint,
               </span>
             </button>
           ))}
+          {onLogin && (
+            <button type="button" class="reward-home home-login" onClick={onLogin}>
+              {T.loginEntry}
+            </button>
+          )}
           <p class="build-tag">v{__APP_BUILD__}</p>
         </div>
       </section>

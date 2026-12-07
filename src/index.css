@@ -174,6 +174,7 @@ p {
 .reward,
 .welcome,
 .hatch,
+.login,
 .collection {
   border-top: var(--safe-top) solid transparent;
   border-bottom: var(--safe-bottom) solid transparent;
@@ -304,6 +305,7 @@ p {
 .reward.grotto,
 .collection.grotto,
 .welcome.grotto,
+.login.grotto,
 .hatch.grotto {
   /* border-box: the painted wall runs on under the notch and the home indicator. */
   background: var(--backdrop) 50% 100% / cover no-repeat border-box, var(--rock-1);
@@ -2093,10 +2095,141 @@ b.hl {
 }
 
 /* Hatch: the full egg, tapped to crack it open. */
-.welcome .name-entry,
+.welcome-act,
 .hatch .name-entry,
 .hatch-tip {
   grid-area: act;
+}
+
+/* First start: the name field, and under it the quiet way in to a game that already exists. */
+.welcome-act {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.welcome-login {
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* ---------- Login (Part 20) ---------- */
+
+/* The form sits at the top, so the system keyboard never covers the gold button. */
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1rem 1rem 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+
+.login-top {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.login-top h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--gold-300);
+}
+
+.login-form {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  padding: 1.25rem;
+}
+
+.login-lead {
+  margin: 0;
+  font-size: 1.15rem;
+  text-wrap: balance;
+}
+
+.login-field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Same foam pane and gold caret as the name line, written with the system keyboard. */
+.login-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 3.4rem;
+  padding: 0 0.85rem;
+  border: var(--outline) solid var(--ink);
+  border-radius: 14px;
+  background: var(--foam);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.5rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.login-field input:focus-visible {
+  outline-color: var(--gold-600);
+  outline-offset: 2px;
+}
+
+.login-secret {
+  position: relative;
+}
+
+.login-secret input {
+  padding-right: 7.5rem;
+}
+
+.login-show {
+  position: absolute;
+  inset: 0 0.35rem 0 auto;
+  min-width: var(--tap);
+  padding: 0 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--gold-600);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+/* What went wrong, in coral (never red). Always in the page, so a screen reader hears it
+   arrive; empty, it takes no room. */
+.login-problem {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border: 3px solid var(--coral);
+  border-radius: 14px;
+  background: var(--coral-100);
+  font-size: 1.05rem;
+  text-wrap: balance;
+}
+
+.login-problem[data-empty] {
+  /* Out of the grid's flow: no row, no gap. */
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.home-login {
+  display: block;
+  margin: 1.5rem auto 0;
+  font-size: 1.05rem;
 }
 
 .hatch-egg {

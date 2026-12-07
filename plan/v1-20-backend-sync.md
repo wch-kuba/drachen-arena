@@ -37,17 +37,23 @@
 - [x] `VITE_API_URL` (`.env.production`, `.env.development`); no URL → sync off.
 
 ### Deploy, phase A (by hand, with the user; one step per message)
-- [ ] DNS: `api.drachen.webchefs.software` → the Forge server.
-- [ ] Forge site: repo `drachen-arena`, root `backend`, web directory `/public`, PHP 8.2+, deploy script and `.env` from `deploy/forge-backend.md`, HTTPS.
-- [ ] `php artisan make:filament-user` on the server.
-- [ ] Merge to `main`, update the app on the iPad → the player shows up in the panel with the right name, crystals, dragons and device.
-- [ ] Play one round → "Last save" and the crystals in the panel follow.
+- [x] DNS: `api.drachen.webchefs.software` → the Forge server.
+- [x] Forge site: repo `drachen-arena`, root `backend`, web directory `/public`, PHP 8.2+, deploy script and `.env` from `deploy/forge-backend.md`, HTTPS.
+- [x] `php artisan make:filament-user` on the server.
+- [x] Merge to `main`, update the app on the iPad → the player shows up in the panel with the right name, crystals, dragons and device.
+- [x] Play one round → "Last save" and the crystals in the panel follow.
 - [ ] Nightly copy of `storage/app/database.sqlite` (Forge backup or a cron `cp`).
 
-### Phase B (later session, after the check above)
-- [ ] `/impeccable shape`: "Ich habe schon einen Drachenhort" on first start, "Anmelden" on Home (only while the game has no login), the login form and its messages (wrong data, too many tries, no internet, app too old). Draft brief agreed in outline on 2026-12-06: quiet text entries, native inputs, gold button, coral messages.
-- [ ] Login screen (`#/anmelden`), strings; `game.login` is ready.
+### Phase B (started 2026-12-07, after the user saw the child's game in the panel)
+- [x] Brief (outline agreed 2026-12-06, built 2026-12-07): quiet text entries, native inputs, gold button, coral messages. Recorded in DESIGN.md › Login.
+- [x] Login screen (`#/anmelden`, preview `#/anmelden-fehler`), entries on Welcome and Home (only with a sync server and while the game has no login), strings.
+- [ ] Forge: the backend site follows `main` instead of `feat/backend-sync`.
 - [ ] Set login + password in the panel, log in on the iPhone → same crystals and dragons; play a round on one, see it on the other.
+
+**Asked by the user on 2026-12-07:**
+- *Stay logged in:* yes. A device's token never expires; it ends only when the app's data is wiped or the device is deleted in the panel.
+- *Saved after every step:* yes, 1.5 s after each finished task or profile change; offline changes wait on the device.
+- *Two devices at once:* not blocked (a lock would need the server and break offline play). Each device takes the newer game when it comes to the front; changes made apart are merged (see Decisions).
 
 ## Done when
 Phase A: the iPad's existing game shows up in the panel by itself and follows every round. Phase B: with the login set there, the iPhone opens the same game; a round played on either device shows on the other after it comes to the front; with no network both keep working and catch up later.

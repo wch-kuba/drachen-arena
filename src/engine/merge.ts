@@ -1,6 +1,7 @@
 // What leaves the device for sync (plan/v1-20-backend-sync.md), and how two copies of the
 // game become one. Pure functions; sync.ts does the talking.
 
+import { earned } from './market.ts'
 import { STAGES } from './rewards.ts'
 import type { Data } from './storage.ts'
 import type { Dragon, Item, Profile, Progress } from './types.ts'
@@ -47,16 +48,30 @@ function mergeDragons(win: Dragon[], lose: Dragon[]): Dragon[] {
   return [...kept, ...lose.filter((d) => !kinds.has(d.kind))].sort((a, b) => a.hatchedAt - b.hatchedAt)
 }
 
+/** Armor per dragon kind: the higher step wins; the leader decides whether it is worn. */
+function mergeArmor(win: Profile['armor'], lose: Profile['armor']): Profile['armor'] {
+  if (!win && !lose) return undefined
+  const out: NonNullable<Profile['armor']> = { ...lose, ...win }
+  for (const [kind, a] of Object.entries(lose ?? {})) {
+    const w = win?.[kind]
+    if (w && a.step > w.step) out[kind] = { ...w, step: a.step }
+  }
+  return out
+}
+
 /**
  * Two copies that changed apart (two devices played at once, or a device logs in to an
- * existing game). The copy with more crystals (then more rounds, then `local`) leads; dragons,
- * lands, trophies and word progress are joined, so nothing either device earned is lost.
- * Crystals earned apart are not added up.
+ * existing game). The copy that earned more crystals (then more rounds, then `local`) leads;
+ * dragons, lands, trophies, Drachenmarkt purchases and word progress are joined, so nothing
+ * either device earned or bought is lost. Crystals earned apart are not added up.
+ * The leader is picked by crystals ever earned, not the crystals shown: buying lowers those.
  */
 export function mergeSnapshots(local: Snapshot, remote: Snapshot): Snapshot {
   const a = local.profile
   const b = remote.profile
-  const remoteLeads = b.crystals !== a.crystals ? b.crystals > a.crystals : b.rounds > a.rounds
+  const ea = earned(a as Profile)
+  const eb = earned(b as Profile)
+  const remoteLeads = eb !== ea ? eb > ea : b.rounds > a.rounds
   const [win, lose] = remoteLeads ? [b, a] : [a, b]
 
   const dragons = mergeDragons(win.dragons, lose.dragons)
@@ -71,6 +86,10 @@ export function mergeSnapshots(local: Snapshot, remote: Snapshot): Snapshot {
   }
   const trophies = union(win.trophies, lose.trophies)
   if (trophies.length) profile.trophies = trophies
+  const owned = union(win.owned, lose.owned)
+  if (owned.length) profile.owned = owned
+  const armor = mergeArmor(win.armor, lose.armor)
+  if (armor) profile.armor = armor
 
   const progress: Record<string, Progress> = { ...remote.progress }
   for (const [id, p] of Object.entries(local.progress)) {

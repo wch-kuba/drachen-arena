@@ -129,6 +129,71 @@
     "prompt": "scripts/gen-flap.ts",
     "made": "2026-12-02"
   },
+  "img/arena/oma-fish.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-forge.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-give.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-idle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-jig.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-juggle.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-laugh.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-notyet.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/arena/oma-sneeze.webp": {
+    "model": "gemini-omni-1.2-flash",
+    "prompt": "scripts/gen-flap.ts",
+    "made": "2026-12-06"
+  },
+  "img/armor/perle-step1.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "ddd676357450",
+    "made": "2026-12-06"
+  },
+  "img/armor/perle-step2.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "9c73862fa56a",
+    "made": "2026-12-06"
+  },
+  "img/armor/perle-step3.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "733b529e6069",
+    "made": "2026-12-06"
+  },
+  "img/armor/perle-step4.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "5dc8c468fb38",
+    "made": "2026-12-06"
+  },
   "img/backdrop/landscape.webp": {
     "model": "gpt-image-1.5",
     "prompt": "e115a6363bf7",
@@ -183,6 +248,11 @@
     "model": "gpt-image-1.5",
     "prompt": "d5b109d79274",
     "made": "2026-11-04"
+  },
+  "img/cave/market.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "127e97e442d6",
+    "made": "2026-12-06"
   },
   "img/cave/mehrzahl.webp": {
     "model": "gpt-image-1.5",
@@ -1194,6 +1264,101 @@
     "prompt": "cd1c8d23fce2",
     "made": "2026-11-16"
   },
+  "img/goods/breath-bubbles.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "f31a903486d0",
+    "made": "2026-12-06"
+  },
+  "img/goods/breath-fire.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "821d1b6e79b5",
+    "made": "2026-12-06"
+  },
+  "img/goods/breath-ice.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "552e71e32302",
+    "made": "2026-12-06"
+  },
+  "img/goods/breath-lightning.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "3af9bed1bcbe",
+    "made": "2026-12-06"
+  },
+  "img/goods/forging.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "3a223e98ffda",
+    "made": "2026-12-06"
+  },
+  "img/goods/ledge.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "c2d2fdefdfe6",
+    "made": "2026-12-06"
+  },
+  "img/goods/power-bubbles.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "23ad7107946b",
+    "made": "2026-12-06"
+  },
+  "img/goods/power-fire.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "e7fe29f6ecc4",
+    "made": "2026-12-06"
+  },
+  "img/goods/power-ice.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "2783c9f73cf6",
+    "made": "2026-12-06"
+  },
+  "img/goods/power-lightning.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "d00bfa7f0696",
+    "made": "2026-12-06"
+  },
+  "img/lair/christmas-tree.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "14c5eb7d486a",
+    "made": "2026-12-06"
+  },
+  "img/lair/clam-bed.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "1effbdc02d3f",
+    "made": "2026-12-06"
+  },
+  "img/lair/coral-throne.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "d529206a746a",
+    "made": "2026-12-06"
+  },
+  "img/lair/crystal-lantern.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "63d67b4c22b3",
+    "made": "2026-12-06"
+  },
+  "img/lair/fur-slab.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "c529e64d0429",
+    "made": "2026-12-06"
+  },
+  "img/lair/kraken-skull.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "c455b098d286",
+    "made": "2026-12-06"
+  },
+  "img/lair/lava-stone.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "d692be8d656d",
+    "made": "2026-12-06"
+  },
+  "img/lair/shields-swords.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "c747ad9f6fda",
+    "made": "2026-12-06"
+  },
+  "img/lair/velvet-cushion.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "d087fe98908b",
+    "made": "2026-12-06"
+  },
   "img/land/einzahl.webp": {
     "model": "gpt-image-1.5",
     "prompt": "085d4a1defcb",
@@ -1243,6 +1408,41 @@
     "model": "gpt-image-1.5",
     "prompt": "4fac0aa2c0c1",
     "made": "2026-11-16"
+  },
+  "img/market/landscape-sign.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "ae4b72fd2d65",
+    "made": "2026-12-06"
+  },
+  "img/market/landscape.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "faeed86f4ce2",
+    "made": "2026-12-06"
+  },
+  "img/market/portrait-sign.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "ae4b72fd2d65",
+    "made": "2026-12-06"
+  },
+  "img/market/portrait.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "faeed86f4ce2",
+    "made": "2026-12-06"
+  },
+  "img/oma/oma-forge.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "815aa97b11a1",
+    "made": "2026-12-06"
+  },
+  "img/oma/oma-laugh.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "8aa9f5ee7140",
+    "made": "2026-12-06"
+  },
+  "img/oma/oma.webp": {
+    "model": "gpt-image-2.6-flare",
+    "prompt": "59aa33b826c1",
+    "made": "2026-12-06"
   },
   "img/prop/gem.webp": {
     "model": "gpt-image-1.5",

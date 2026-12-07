@@ -217,6 +217,9 @@ interface ArenaClip {
   cut?: number
   /** How long the whole sheet plays (a loop: one cycle at the clip's own speed). */
   ms?: number
+  /** Clips of one character that the app swaps between share one crop box, so it never jumps
+   *  or changes size between sheets (Oma Gischt). Others get a box of their own. */
+  group?: string
 }
 
 const ARENA_DIR = join(ROOT, 'public/img/arena')
@@ -274,6 +277,31 @@ function arenaClips(): ArenaClip[] {
       prompt: (k) => `Animate this picture-book sea dragon attacking, seen exactly from the side, facing right. It rears back, then lunges forward to the right with a powerful strike, mouth open in a roar, wings or fins spread wide, then pulls back and returns to exactly the pose it started with. It stays inside the frame. ${STYLE_LOCK} No fire, no breath, no beams, no effects. ${flatBg(k)}`,
     })
   }
+  // Oma Gischt, who keeps the Drachenmarkt (Part 22). The same sheets as the Arena, from her stills
+  // (art-raw/oma, `npm run images`). Blue key: her coral dress and shells are too close to magenta,
+  // her kelp and boots too close to green.
+  const omaStill = (key: string) => join(RAW, 'oma', `${key}-v${picks[`oma/${key}`] ?? 1}.png`)
+  const lady = 'tiny, funny old sea lady from a picture book (wild white hair with kelp and a little hermit crab, huge round sea-glass spectacles, a fishing-net shawl with a small bell, a leather smith apron)'
+  const back = 'then she returns to exactly the pose she started with.'
+  const stay = 'She stays the same size in the centre of the frame. The video ends on exactly the same pose it starts with, so it loops.'
+  const oma = (name: string, still: string, move: string, loop: boolean, frames: number, ms?: number): ArenaClip | undefined =>
+    existsSync(omaStill(still))
+      ? { name, src: omaStill(still), flop: false, key: 'blue', back: true, loop, frames, ms, group: 'oma', prompt: (k) => `Animate this ${lady}, seen from the front at a slight angle, facing right. ${move} Her face stays friendly and funny, never scary. ${STYLE_LOCK} ${flatBg(k)}` }
+      : undefined
+  list.push(
+    ...[
+      oma('oma-idle', 'oma', `She leans on her big hammer and chuckles to herself: she pushes her big spectacles up her nose with one finger, her wild hair and kelp sway softly, the little hermit crab peeks out of her hair and hides again, she rocks gently on her heels. Slow and calm. ${stay}`, true, 24),
+      oma('oma-laugh', 'oma', `She bursts out cackling with laughter: she throws her head back, slaps her knee, her shoulders shake, the bell on her shawl swings, the hammer bounces; ${back}`, false, 16, 1600),
+      oma('oma-forge', 'oma-forge', `She hammers the glowing armor piece on the anvil in a steady rhythm, two strong strikes, a few small gold sparks at each strike, the tip of her tongue sticking out in concentration. ${stay}`, true, 24),
+      oma('oma-give', 'oma', `She leans forward to the right with a big gold-toothed grin, holds out one open hand as if handing over a treasure, gives a little bow; ${back}`, false, 16, 1500),
+      oma('oma-notyet', 'oma', `She shakes her head kindly, wags one finger with a wink and counts on her fingers, as if saying "not yet, save a little more"; ${back}`, false, 16, 1800),
+      // Silly moves for the shop front's rotation (the parent's ask, 2026-12-06).
+      oma('oma-sneeze', 'oma', `The little hermit crab climbs out of her wild hair onto her long nose and pinches it; her eyes go cross-eyed behind the big spectacles, she wrinkles her nose and lets out a huge funny sneeze that makes her hair fly up, and the crab tumbles back into her hair; ${back}`, false, 16, 1800),
+      oma('oma-juggle', 'oma', `She lets go of the hammer handle and clumsily juggles three big pearls just above her head; one pearl bonks her on the head, she blinks and grins sheepishly, catches the pearls and leans on her hammer again; ${back}`, false, 16, 2000),
+      oma('oma-jig', 'oma', `She does a wobbly little jig in her big rubber boots, kicking one boot then the other, holding the hammer handle like a dance partner, the bell on her shawl jingling, her hair bouncing; she stays on the spot; ${back}`, false, 16, 2000),
+      oma('oma-fish', 'oma', `She pulls a small wriggling fish out of her apron pocket, holds it up and looks at it, puzzled, through her big spectacles while it flaps its tail, then shrugs and stuffs it back into the pocket; ${back}`, false, 16, 2000),
+    ].filter((c): c is ArenaClip => !!c),
+  )
   return list
 }
 
@@ -308,23 +336,38 @@ function buildArena() {
   const manifest: Record<string, { src: string; w: number; h: number; cols: number; rows: number; ms: number; frames: number }> = {}
   const sources = existsSync(SOURCES) ? JSON.parse(readFileSync(SOURCES, 'utf8')) : {}
   const tmp = join(VIDEO, 'tmp')
-  for (const c of arenaClips()) {
+  /** The clip's frames with the key color cut out (in `dir`), and one box around the figure in all of them. */
+  const framesOf = (c: ArenaClip, dir: string) => {
     const file = arenaClip(c.name)
-    if (!existsSync(file)) continue
-    rmSync(tmp, { recursive: true, force: true })
-    mkdirSync(tmp, { recursive: true })
-    const key = KEYS[c.key]
+    rmSync(dir, { recursive: true, force: true })
+    mkdirSync(dir, { recursive: true })
     const end = c.loop ? loopEnd(file, 1.5, 2.95) : Math.round((c.cut ?? SECONDS) * FPS)
-    execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-vf', `fps=${FPS},trim=end_frame=${end},colorkey=0x${key}:0.3:0.12,format=rgba`, join(tmp, 'a%03d.png')])
-    const have = Number(execFileSync('sh', ['-c', `ls ${tmp} | wc -l`]).toString().trim())
+    execFileSync('ffmpeg', ['-loglevel', 'error', '-i', file, '-vf', `fps=${FPS},trim=end_frame=${end},colorkey=0x${KEYS[c.key]}:0.3:0.12,format=rgba`, join(dir, 'a%03d.png')])
+    const have = Number(execFileSync('sh', ['-c', `ls ${dir} | wc -l`]).toString().trim())
     const count = Math.min(c.frames, Math.floor(have / ARENA_COLS) * ARENA_COLS)
-    const picked = Array.from({ length: count }, (_, i) => join(tmp, `a${String(1 + Math.floor((i * have) / count)).padStart(3, '0')}.png`))
-    // One box around the figure in all frames, so it does not jump inside the sprite.
+    const picked = Array.from({ length: count }, (_, i) => join(dir, `a${String(1 + Math.floor((i * have) / count)).padStart(3, '0')}.png`))
     const boxes = picked.map((f) => execFileSync('magick', [f, '-alpha', 'extract', '-threshold', '20%', '-format', '%@', 'info:']).toString().match(/(\d+)x(\d+)\+(\d+)\+(\d+)/)?.slice(1).map(Number)).filter((b): b is number[] => !!b && b[0] > 4)
-    const x0 = Math.max(0, Math.min(...boxes.map((b) => b[2])) - 6)
-    const y0 = Math.max(0, Math.min(...boxes.map((b) => b[3])) - 6)
-    const x1 = Math.min(1280, Math.max(...boxes.map((b) => b[2] + b[0])) + 6)
-    const y1 = Math.min(720, Math.max(...boxes.map((b) => b[3] + b[1])) + 6)
+    const box = [Math.min(...boxes.map((b) => b[2])), Math.min(...boxes.map((b) => b[3])), Math.max(...boxes.map((b) => b[2] + b[0])), Math.max(...boxes.map((b) => b[3] + b[1]))]
+    return { end, count, picked, box }
+  }
+  // A shared box per group: the union of its clips' boxes.
+  const groupBox: Record<string, number[]> = {}
+  for (const c of arenaClips()) {
+    if (!c.group || !existsSync(arenaClip(c.name))) continue
+    const b = framesOf(c, join(VIDEO, 'tmp-box')).box
+    const g = groupBox[c.group]
+    groupBox[c.group] = g ? [Math.min(g[0], b[0]), Math.min(g[1], b[1]), Math.max(g[2], b[2]), Math.max(g[3], b[3])] : b
+  }
+  rmSync(join(VIDEO, 'tmp-box'), { recursive: true, force: true })
+  for (const c of arenaClips()) {
+    if (!existsSync(arenaClip(c.name))) continue
+    const { end, count, picked, box } = framesOf(c, tmp)
+    // One box around the figure in all frames (or its group's), so it does not jump inside the sprite.
+    const [bx0, by0, bx1, by1] = (c.group && groupBox[c.group]) || box
+    const x0 = Math.max(0, bx0 - 6)
+    const y0 = Math.max(0, by0 - 6)
+    const x1 = Math.min(1280, bx1 + 6)
+    const y1 = Math.min(720, by1 + 6)
     const cut = picked.map((f, i) => {
       const o = join(tmp, `c${i}.png`)
       execFileSync('magick', [f, '-crop', `${x1 - x0}x${y1 - y0}+${x0}+${y0}`, '+repage', '-resize', `${ARENA_W}x`, o])

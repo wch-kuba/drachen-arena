@@ -14,6 +14,11 @@
     "emmy",
     "knurps"
   ],
+  "oma": "elinor",
+  "omaTones": [
+    "playfully",
+    "gruffly"
+  ],
   "clips": {
     "a": [
       "audio/307cc2ace4e3.mp3",
@@ -299,11 +304,20 @@
       "audio/1eebf8e3468c.mp3",
       "audio/fb36513b1fda.mp3"
     ],
+    "Bitte schön! Viel Spaß damit!": [
+      "audio/a55fbe5735c0.mp3",
+      "audio/fc7cfd13e14e.mp3"
+    ],
     "bitten": [
       "audio/d5bdf2c81431.mp3",
       "audio/92183875d3ec.mp3",
       "audio/4988fa99f31e.mp3",
       "audio/c732af4c4dfc.mp3"
+    ],
+    "Blasensturm": [
+      "audio/141cc05f4516.mp3",
+      "audio/b288296cf9a5.mp3",
+      "audio/1f03decc9311.mp3"
     ],
     "Blätter": [
       "audio/7784ecef8567.mp3",
@@ -315,6 +329,11 @@
       "audio/5d76ece24003.mp3",
       "audio/c671bb49905c.mp3",
       "audio/4d81fcae74e4.mp3"
+    ],
+    "Blitzatem": [
+      "audio/b16966427bc3.mp3",
+      "audio/7a0f857181c9.mp3",
+      "audio/9cbd202f3643.mp3"
     ],
     "Blumen": [
       "audio/fcc9d1bf5c4c.mp3",
@@ -580,6 +599,10 @@
       "audio/568e492d4d79.mp3",
       "audio/cd738b69d586.mp3"
     ],
+    "Das schmiede ich noch! Komm bald wieder.": [
+      "audio/d79b69b35ad6.mp3",
+      "audio/713d13d446e8.mp3"
+    ],
     "Daumen": [
       "audio/3b5bcf295cb8.mp3",
       "audio/47909792ec41.mp3",
@@ -606,6 +629,10 @@
       "audio/7cf41b0ef7a1.mp3",
       "audio/7416850f9d99.mp3",
       "audio/4105192188cd.mp3"
+    ],
+    "Dein Drache sieht jetzt richtig stark aus!": [
+      "audio/7e8961a24ae0.mp3",
+      "audio/4a1b620b02c4.mp3"
     ],
     "Dein Ei leuchtet und kämpft mit!": [
       "audio/13944624a773.mp3",
@@ -1250,6 +1277,10 @@
       "audio/0784811caaac.mp3",
       "audio/167cd0c867c2.mp3"
     ],
+    "Drachenkräfte! Tipp drauf, dann zeig ich sie dir.": [
+      "audio/9162b3066f03.mp3",
+      "audio/237f9b5f6a11.mp3"
+    ],
     "Dreht das Wasser zu einem wilden Strudel.": [
       "audio/8c29c17123ce.mp3",
       "audio/5fecbb5b00aa.mp3",
@@ -1306,6 +1337,11 @@
       "audio/45edc4af67df.mp3",
       "audio/2a0a7d43ace6.mp3",
       "audio/3c042bdbe0ec.mp3"
+    ],
+    "Eisatem": [
+      "audio/02791d790785.mp3",
+      "audio/406908a4d8a1.mp3",
+      "audio/5f864f5720f3.mp3"
     ],
     "Engel": [
       "audio/e34e4dfc0f9b.mp3",
@@ -1404,6 +1440,10 @@
       "audio/39f6c2ee628e.mp3",
       "audio/760c677ec62f.mp3"
     ],
+    "Erst muss ein Drache groß werden.": [
+      "audio/71ac19c82427.mp3",
+      "audio/8e36c18f2ea9.mp3"
+    ],
     "Essen": [
       "audio/1e8b4b3a9b7b.mp3",
       "audio/d001025855fd.mp3",
@@ -1463,11 +1503,21 @@
       "audio/7029ccfe18ee.mp3",
       "audio/7528b3c63d3e.mp3"
     ],
+    "Fell-Lager": [
+      "audio/be0aafeba6d2.mp3",
+      "audio/3b9252f46b98.mp3",
+      "audio/633b685bdd1e.mp3"
+    ],
     "Feuer": [
       "audio/2bf11585ce81.mp3",
       "audio/ff48448cf384.mp3",
       "audio/3be7ae127951.mp3",
       "audio/4a24ba2d7e55.mp3"
+    ],
+    "Feueratem": [
+      "audio/5ff14bd3dd67.mp3",
+      "audio/626950b4b5bc.mp3",
+      "audio/55c1163bf121.mp3"
     ],
     "Fieber": [
       "audio/74442c38651d.mp3",
@@ -1661,6 +1711,11 @@
       "audio/db707de47c0b.mp3",
       "audio/d3567cada828.mp3",
       "audio/47679d0a2b6f.mp3"
+    ],
+    "Goldene Hortrüstung": [
+      "audio/04b8062cef69.mp3",
+      "audio/65fc0008f958.mp3",
+      "audio/1aed2addae66.mp3"
     ],
     "Groß oder klein?": [
       "audio/f263070e9dc2.mp3",
@@ -2073,6 +2128,11 @@
       "audio/66d621c38305.mp3",
       "audio/66b2d768ad10.mp3"
     ],
+    "Kapitänskissen": [
+      "audio/af74e01210fc.mp3",
+      "audio/65b01daf3e22.mp3",
+      "audio/d32496f5dfdc.mp3"
+    ],
     "Käse": [
       "audio/568d4112fac4.mp3",
       "audio/3ade44479944.mp3",
@@ -2180,6 +2240,11 @@
       "audio/434f1c6dbc0c.mp3",
       "audio/6cc170b3d0de.mp3"
     ],
+    "Korallenthron": [
+      "audio/d1c380a5f674.mp3",
+      "audio/c8c81e028705.mp3",
+      "audio/6cde7950acaf.mp3"
+    ],
     "Körbe": [
       "audio/5ffb9f4c0017.mp3",
       "audio/eab33408a4c1.mp3",
@@ -2201,10 +2266,25 @@
       "audio/567b1f0491b8.mp3",
       "audio/71fed63609ea.mp3"
     ],
+    "Krakenschädel": [
+      "audio/b5919ffbb09a.mp3",
+      "audio/a5030fff51aa.mp3",
+      "audio/d8b0ca623f1f.mp3"
+    ],
+    "Kristall-Laterne": [
+      "audio/6251cbbca82b.mp3",
+      "audio/d8d258e06e33.mp3",
+      "audio/cc0188e64947.mp3"
+    ],
     "Kristalldrache": [
       "audio/eb5fcb526ba3.mp3",
       "audio/7a2352876f60.mp3",
       "audio/2632f77752f5.mp3"
+    ],
+    "Kristallrüstung": [
+      "audio/bfc0da2655e6.mp3",
+      "audio/6ab72df750c0.mp3",
+      "audio/6d10bd8ccbe8.mp3"
     ],
     "Küche": [
       "audio/7f0cbb54b712.mp3",
@@ -2250,6 +2330,11 @@
       "audio/677b40b04403.mp3",
       "audio/d548ca0f6b38.mp3",
       "audio/38962e5e3591.mp3"
+    ],
+    "Lavastein": [
+      "audio/77da866e8f88.mp3",
+      "audio/2e2d52ef6edc.mp3",
+      "audio/c9e926fb83cb.mp3"
     ],
     "leise": [
       "audio/791405c96ba2.mp3",
@@ -2353,6 +2438,10 @@
       "audio/11d9a41b74ba.mp3",
       "audio/1121170fafdb.mp3"
     ],
+    "Mehr hab ich nicht! Dein Drache trägt schon die beste Rüstung.": [
+      "audio/101fa74deb06.mp3",
+      "audio/bcf01f487585.mp3"
+    ],
     "Mein Freund hat ein Boot.": [
       "audio/b54a48781a3e.mp3",
       "audio/fc1b8daa5ac6.mp3",
@@ -2448,6 +2537,16 @@
       "audio/9f572bad5071.mp3",
       "audio/75febb8f81b2.mp3"
     ],
+    "Muschelbett": [
+      "audio/4db03e943a59.mp3",
+      "audio/30369806725d.mp3",
+      "audio/24fb547b2171.mp3"
+    ],
+    "Muschelpanzer": [
+      "audio/58fc8f0f51f9.mp3",
+      "audio/d4b898ed02d0.mp3",
+      "audio/f85507072d68.mp3"
+    ],
     "Mutter": [
       "audio/a5b485d845a1.mp3",
       "audio/b8d7b5ea823f.mp3",
@@ -2459,6 +2558,10 @@
       "audio/d8178e923d74.mp3",
       "audio/d67a556235ed.mp3",
       "audio/49c5968cf07f.mp3"
+    ],
+    "Na? Was darf’s denn sein?": [
+      "audio/1ae2c117e719.mp3",
+      "audio/838d06ad132f.mp3"
     ],
     "Nach dem Essen ist mein Bauch voll.": [
       "audio/c43013216ed7.mp3",
@@ -2530,6 +2633,10 @@
       "audio/32f9458c4475.mp3",
       "audio/8ef35469a430.mp3",
       "audio/ddfca5e3f056.mp3"
+    ],
+    "Noch nicht genug Kristalle. Bald gehört es dir!": [
+      "audio/364e8700e55f.mp3",
+      "audio/9243e6c6b974.mp3"
     ],
     "Nüsse": [
       "audio/a7a7c5beab47.mp3",
@@ -2732,6 +2839,10 @@
       "audio/39401cf7b71d.mp3",
       "audio/a7ff63c1a964.mp3"
     ],
+    "Rüstungen für große Drachen. Frisch geschmiedet!": [
+      "audio/60e7011db9f2.mp3",
+      "audio/d85eda98a94b.mp3"
+    ],
     "Sag die Mehrzahl laut. Hörst du ä, ö, ü oder äu?": [
       "audio/06e41d92fc8b.mp3",
       "audio/60c41b2d706d.mp3",
@@ -2789,6 +2900,11 @@
       "audio/64fe0e1311b7.mp3",
       "audio/13a61fce78c3.mp3"
     ],
+    "Schilde und Schwerter": [
+      "audio/572746c08252.mp3",
+      "audio/35afbbc40086.mp3",
+      "audio/dedb8b8e8efc.mp3"
+    ],
     "Schildkrötendrache": [
       "audio/ed1767c49c2a.mp3",
       "audio/c703e7757cc7.mp3",
@@ -2816,6 +2932,10 @@
       "audio/241e516264a3.mp3",
       "audio/b0fc3d3ec91f.mp3",
       "audio/4770f855fb57.mp3"
+    ],
+    "Schöne Sachen für deinen Hort.": [
+      "audio/30dcd98a60bc.mp3",
+      "audio/a9b43ce0286d.mp3"
     ],
     "Schrank": [
       "audio/b9f60bbc4c3d.mp3",
@@ -3543,11 +3663,20 @@
       "audio/db0aa249f55d.mp3",
       "audio/0ba8a3cc69ec.mp3"
     ],
+    "Was suchst du denn?": [
+      "audio/aaae94968b5b.mp3",
+      "audio/21016c1f1336.mp3"
+    ],
     "Wasser": [
       "audio/5658cbac4b5f.mp3",
       "audio/6ee8b34b18c4.mp3",
       "audio/3dc03357aae9.mp3",
       "audio/1790596f1254.mp3"
+    ],
+    "Weihnachtsbaum": [
+      "audio/e4e2f6e62f28.mp3",
+      "audio/5e39ae24590c.mp3",
+      "audio/1bb99b75170c.mp3"
     ],
     "Welche Buchstaben fehlen?": [
       "audio/ddf52dfd5111.mp3",
@@ -3650,6 +3779,11 @@
       "audio/425ee55c3f3a.mp3",
       "audio/c3298037a44d.mp3",
       "audio/883a43777962.mp3"
+    ],
+    "Wrack-Bronze": [
+      "audio/f5fc90a76318.mp3",
+      "audio/c84fce802958.mp3",
+      "audio/a33e864f316c.mp3"
     ],
     "Würste": [
       "audio/698a6da8930f.mp3",

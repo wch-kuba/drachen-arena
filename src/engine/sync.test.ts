@@ -62,6 +62,30 @@ describe('mergeSnapshots', () => {
     expect(m.profile.pendingHatch).toBeUndefined()
   })
 
+  it('leads by crystals ever earned, so a purchase does not make its copy lose (Part 22)', () => {
+    // Local bought armor (300 shown + 450 spent = 750 earned); remote just played on (600).
+    const local = snap({ crystals: 300, spent: 450, rounds: 20, owned: ['fire'], armor: { a: { step: 2 } } })
+    const remote = snap({ crystals: 600, rounds: 18, owned: ['clam-bed'], armor: { a: { step: 1 }, b: { step: 1 } } })
+    const m = mergeSnapshots(local, remote)
+    expect(m.profile).toMatchObject({ crystals: 300, spent: 450 })
+    expect([...(m.profile.owned ?? [])].sort()).toEqual(['clam-bed', 'fire'])
+    expect(m.profile.armor).toEqual({ a: { step: 2 }, b: { step: 1 } })
+  })
+
+  it('keeps the higher armor step and the leader\'s choice to wear it', () => {
+    const local = snap({ crystals: 900, armor: { a: { step: 1, off: true } } })
+    const remote = snap({ crystals: 100, armor: { a: { step: 3 } } })
+    expect(mergeSnapshots(local, remote).profile.armor).toEqual({ a: { step: 3, off: true } })
+    expect(mergeSnapshots(remote, local).profile.armor).toEqual({ a: { step: 3, off: true } })
+  })
+
+  it('lets a copy that paid for wrong taps lead over the older, richer one', () => {
+    const before = snap({ crystals: 100, rounds: 5 })
+    const after = snap({ crystals: 96, lost: 6, rounds: 5 })
+    expect(mergeSnapshots(before, after).profile).toMatchObject({ crystals: 96, lost: 6 })
+    expect(mergeSnapshots(after, before).profile).toMatchObject({ crystals: 96, lost: 6 })
+  })
+
   it('takes the name of the game that leads (a login joins the existing game)', () => {
     expect(mergeSnapshots(snap({ childName: 'Tom', crystals: 3 }), snap({ childName: 'Leo', crystals: 500 })).profile.childName).toBe('Leo')
     expect(mergeSnapshots(snap({ childName: '' }), snap({ childName: 'Leo' })).profile.childName).toBe('Leo')

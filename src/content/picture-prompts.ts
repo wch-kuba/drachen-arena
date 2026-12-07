@@ -331,3 +331,70 @@ export const ARENA_PICTURES: Record<string, string> = {
 }
 
 for (const [key, what] of Object.entries(ARENA_PICTURES)) PICTURE_PROMPTS[key] ??= what
+
+// ------------------------------------------------------------------------------------------------
+// Drachenmarkt (Part 22). Words as in the review batch of 2026-12-06 (art-raw/armor-steps-perle-prompts.json,
+// art-raw/market-prompts.json), which the user approved.
+
+/** Armor on a grown dragon: an edit of its reference, same pose and framing. */
+export const ARMOR_BASE =
+  'Now it wears armor forged to fit its body exactly. Keep the same pose, the same framing and the same size as in the reference. Painted with the same gouache texture and thick dark-teal outlines. Its signature features stay visible. Full body.'
+
+/** The 4 armor steps (sea theme); coverage rises step by step, step 1 still shows most of the dragon. */
+export const ARMOR_STEP_PROMPTS: Record<number, string> = {
+  1: 'Step 1 of 4, a light first armor: a few overlapping scallop shells and sea-glass plates tied on with leather straps, on its chest, its shoulders and the top of its head. Most of its own scales stay visible.',
+  2: 'Step 2 of 4, a sturdy armor: riveted bronze plates salvaged from a shipwreck, a chest plate, shoulder guards, guards on its legs and a bronze head plate, with old rivets and a few barnacles. Its wings stay free.',
+  3: 'Step 3 of 4, a magical armor: plates of glowing turquoise crystal set in dark steel on its chest, shoulders, legs, neck and tail; the crystals glow softly from inside. Its wings stay free.',
+  4: 'Step 4 of 4, the most magnificent armor: polished gold plates with turquoise and ruby gems on its chest, shoulders, neck, legs and tail, a helmet shaped like a crown with openings for its horns, and a short deep-red cape. Its wings stay free.',
+}
+
+/** One thing for the hoard chamber (content/market.ts LAIR), floating alone on transparency. */
+export const LAIR_ITEM = (what: string) =>
+  `Treasure item for a dragon's lair, one object only: ${what} No dragon, no character, no background shape, no frame: the object floats on a fully transparent background.`
+
+export const LAIR_PROMPTS: Record<string, string> = {
+  'clam-bed': "a giant open clam shell used as a dragon's bed, lined with a soft sea-green seaweed cushion, a pearl in the corner.",
+  'fur-slab': "a flat stone slab covered with thick dark furs and a folded woven blanket, a dragon's sleeping place.",
+  'velvet-cushion': "a huge captain's cushion of dark red velvet with gold tassels at the corners and gold embroidery, salvaged from a shipwreck, slightly worn.",
+  'lava-stone': 'a warming lava stone: a dark rock with glowing orange cracks, giving off a warm glow and a little heat shimmer.',
+  'crystal-lantern': 'a lantern made of a large glowing turquoise crystal in a dark iron frame, standing on the ground.',
+  'coral-throne': 'a throne grown from red and orange coral, with a high back of branching coral and a seat worn smooth.',
+  'shields-swords': 'two old round shields with dragon crests and two crossed swords behind them, a wall trophy.',
+  'kraken-skull': 'the huge skull of a sea monster with a curved beak and empty eye holes, half buried in sand with a starfish on it. Impressive, not gory.',
+  'christmas-tree': 'a Christmas tree for a sea grotto: a dark green fir decorated with turquoise glass balls, small gold starfish, shells and pearl garlands, a gold star on top, standing in an old iron-banded ship\'s bucket.',
+}
+
+/** Oma Gischt (Part 22): keeps the Drachenmarkt and forges the armor. User's ask: "old funny lady, weird", "make it cool". */
+export const OMA_PROMPT =
+  'Oma Gischt, the keeper of a treasure market in a sea grotto, who also forges armor for dragons: a tiny, very old, funny and slightly weird sea lady. Wild white hair standing up like sea foam, full of kelp strands, with a starfish hair clip and a tiny hermit crab living in it. Huge round spectacles of turquoise sea glass that make her eyes look enormous. A big crooked grin with one gold tooth, a long pointy nose, rosy cheeks. A shawl of old fishing net with little shells and a small brass bell, a patched coral-red dress, a thick leather smith\'s apron with soot marks, oversized rubber boots. She leans on a huge smith\'s hammer almost as tall as she is. Full figure, standing, three-quarter view facing right, lively and full of character. Painted with the same soft gouache texture and thick dark-teal outlines as the rest of the picture book.'
+
+/** Her other stills, edits of the picked reference (`oma/oma`). */
+export const OMA_POSES: Record<string, string> = {
+  'oma-laugh': 'She throws her head back and cackles with laughter, eyes squeezed shut behind the big spectacles, one hand on her belly, the hammer raised high in the other hand. Full figure.',
+  'oma-forge': 'She stands at a small black anvil and hammers a glowing turquoise armor plate, a few gold sparks flying, the tip of her tongue sticking out in concentration. Full figure, the anvil included, seen from the side, facing right.',
+}
+
+/** The inside of her market (opaque, behind the shelves): calm in the middle, where the shelves sit. */
+export const MARKET_BACKDROP_PROMPT =
+  'A background scene with no characters and no text: the inside of a cozy, cluttered treasure nook in a dark sea-teal grotto. Rough rock shelves carved into the side walls, crowded with glass jars of pearls, old helmets, coiled ropes, fishing nets with shells, bottles with ships inside, and in one lower corner a small glowing forge with an anvil. Warm lantern light. Darkest at the top under stalactites, warm gold light from below. The middle of the picture stays calm, plain rock, not busy, because the market\'s shelves are shown on top of it.'
+
+/** Its entrance on the grotto path, after the Arena. */
+export const MARKET_CAVE = 'a cluttered little treasure shop lit by a warm lantern: shelves of glass jars and pearls, an old helmet, nets with shells, an anvil glowing at the back.'
+
+/** Drachenmarkt goods drawn as painted pictures instead of flat vectors (finish review, 2026-12-06). */
+export const GOODS_PROMPTS: Record<string, string> = {
+  ledge: 'A long, low, horizontal ledge of dark sea-teal grotto rock seen straight from the front, like a stone shelf carved out of the cave wall: a flat top surface to stand things on and a tall, rough, dark rocky front face, with a few small shells, barnacles and a strand of kelp, lit warmly from below. Only the ledge, nothing standing on it, very wide and low. Transparent background.',
+  'power-fire': 'A swirling ball of gold and amber dragon fire, flames curling upward, a bright warm core. One object, no dragon. Transparent background.',
+  'power-ice': 'A cluster of glowing turquoise ice crystals with pale frost around their base, sharp and sparkling. One object, no dragon. Transparent background.',
+  'power-lightning': 'A crackling gold lightning bolt with a few small side sparks, bright and sharp. One object, no dragon. Transparent background.',
+  'power-bubbles': 'A cluster of big round turquoise sea bubbles with white highlights, one large and several small. One object, no dragon. Transparent background.',
+  forging: "A black smith's anvil with a piece of dragon armor on it, covered by an old patched canvas cloth, a smith's hammer leaning against the anvil, a few warm sparks. Only the anvil, the cloth and the hammer. Transparent background.",
+  'breath-fire': 'A stream of dragon fire breath flowing from the left edge to the right: gold and amber flames, wider and wilder toward the right, a bright warm core near the left. Only the fire, no dragon, no mouth. Transparent background.',
+  'breath-ice': 'A blast of icy dragon breath flowing from the left edge to the right: turquoise and pale sea-glass ice shards and frost mist, spreading out toward the right. Only the ice breath, no dragon, no mouth. Transparent background.',
+  'breath-lightning': 'Crackling gold lightning bolts shooting from the left edge to the right, branching and spreading toward the right. Only the lightning, no dragon, no mouth. Transparent background.',
+  'breath-bubbles': 'A stream of turquoise sea bubbles flowing from the left edge to the right, small at the left and bigger toward the right, with white highlights. Only the bubbles, no dragon, no mouth. Transparent background.',
+}
+
+/** The EDEKA family joke painted into her shop (the parent's ask, 2026-12-06: in the picture, not as a UI logo). An edit of the picked inner wall. */
+export const MARKET_SIGN_PROMPT =
+  'Keep this exact picture: the same shelves, jars, nets, forge, colors, light and composition. Add only one thing: a big shop sign hanging from two ropes in the upper part of the picture, centred, a little below the very top edge, in the style of a German supermarket sign: a deep blue board with the word "EDEKA" in big, bold, bright yellow capital letters, and at its left end a big yellow rounded square with a bold blue capital letter E in it. It is Oma Gischt’s homemade version: painted on weathered driftwood planks, the paint a little chipped, a few small shells and a starfish on its corners. The letters read exactly E, D, E, K, A. It is part of the painting, in the same gouache style and thick dark-teal outlines, not a flat graphic. No other text anywhere.'

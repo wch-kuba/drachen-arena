@@ -6,7 +6,10 @@ import { useEffect, useRef, useState } from 'preact/hooks'
 import { fillLevel, type Stage } from '../engine/rewards.ts'
 import { play } from '../engine/sfx.ts'
 import { T } from '../strings.ts'
-import { dragonPic, eggPic, flapPic, flyPic, pic, type Pose } from './images.ts'
+import { armorPic, dragonPic, eggPic, flapPic, flyPic, lairPic, pic, type Pose } from './images.ts'
+import { BreathShapes, type BreathKind } from './Breath.tsx'
+import { mouthsOf } from '../content/mouths.ts'
+import type { LairSpot } from '../engine/types.ts'
 
 const INK = 'var(--ink)'
 
@@ -115,7 +118,17 @@ let bubbleId = 0
  * `tappable` (Home): a tap wakes the dragon, which hops into its happy pose blowing bubbles, then
  * falls asleep again; more taps give more hops, every third a big one with a roar. A lone egg rocks.
  */
-export function HoardScene({ size = 0.6, on, tappable = false, fill = 0 }: { size?: number; on: OnHoard; tappable?: boolean; fill?: number }) {
+/** The Hort-Wächter (Part 22): a grown dragon standing awake beside the hoard, in its armor. */
+export interface Guard {
+  kind: string
+  name: string
+  /** Armor step it wears, 0 for none. */
+  armor: number
+  /** The breath it shows on a tap. */
+  power?: BreathKind
+}
+
+export function HoardScene({ size = 0.6, on, tappable = false, fill = 0, guard, lair }: { size?: number; on: OnHoard; tappable?: boolean; fill?: number; guard?: Guard; lair?: Partial<Record<LairSpot, string>> }) {
   // How close the goal is: the egg cracks, the fed dragon glows from below when it is almost full.
   const near = fillLevel(fill)
   const pile = hoardPic(size)
@@ -130,6 +143,29 @@ export function HoardScene({ size = 0.6, on, tappable = false, fill = 0 }: { siz
   const cx = both ? 180 : 200
   const scale = d ? STAGE_SCALE[d.stage] : 1
   const dragonSize = 290 * scale
+
+  // The hoard chamber (Part 22): with a guard or a thing in a spot, the scene widens on both
+  // sides of the pile; without them it stays exactly as it was.
+  const things = lair ?? {}
+  const wide = !!guard || Object.values(things).some(Boolean)
+  const floor = ABOVE + pileH
+  // Left: the light and the tall floor thing. Right: the guard on its bed, facing the hoard,
+  // so its breath sweeps over the gold instead of off the edge of the screen.
+  const L = wide ? 170 : 0
+  const R = wide ? 190 : 0
+  const thing = (spot: LairSpot) => (things[spot] ? lairPic(things[spot]!) : undefined)
+  const bed = thing('bed')
+  const guardPic = guard ? (guard.armor ? armorPic(guard.kind, guard.armor) : dragonPic(guard.kind, 'grown', 'idle')) : undefined
+  const guardSize = 250
+  const guardCx = 400 + R / 2 - 6
+  // Most dragons face left (toward the hoard from here); one facing right is mirrored.
+  const flip = guard ? mouthsOf(guard.kind)[0].dir === 1 : false
+  const guardGround = bed ? floor - 44 : floor
+  // Wide, the scene starts just above the guard's head instead of keeping the empty band
+  // the plain scene needs; hops and bubbles may rise past its top (overflow: visible).
+  const top = wide ? floor - 340 : 0
+  const guardEl = useRef<SVGGElement>(null)
+  const [shot, setShot] = useState(0)
 
   const [mood, setMoodState] = useState<Pose>('sleeping')
   const moodNow = useRef<Pose>('sleeping')
@@ -191,10 +227,18 @@ export function HoardScene({ size = 0.6, on, tappable = false, fill = 0 }: { siz
     }, after)
   }
 
-  const tap = () => {
+  /** The guard on a tap: a hop, a roar, and its breath. */
+  const guardTap = () => {
+    move(guardEl.current, hopFrames(guardSize * 0.1, -3), 600)
+    play('roar')
+    if (guard?.power) setShot((n) => n + 1)
+  }
+
+  const tap = (e?: MouseEvent) => {
     const now = performance.now()
     if (now - lastTap.current < 220) return
     lastTap.current = now
+    if (guard && ((e?.target as Element | null)?.closest?.('[data-guard]') || (!d && !egg))) return guardTap()
     if (!d) {
       rockEgg()
       play('wobble')
@@ -226,13 +270,24 @@ export function HoardScene({ size = 0.6, on, tappable = false, fill = 0 }: { siz
   const label = d ? `${d.name} schläft auf seinem Schatz` : 'Dein Ei liegt auf dem Schatz'
   const scene = (
     <svg
-      viewBox={`0 0 400 ${ABOVE + pileH}`}
+      viewBox={`${-L} ${top} ${400 + L + R} ${floor - top}`}
       preserveAspectRatio="xMidYMax meet"
       role={tappable ? undefined : 'img'}
       aria-label={tappable ? undefined : label}
       aria-hidden={tappable ? 'true' : undefined}
     >
+      {thing('wall') && <image href={thing('wall')!.src} x={400 + R - 262} y={floor - 330} width="132" height="132" />}
+      {thing('floor') && <Sized href={thing('floor')!.src} cx={-L / 2 - 4} ground={floor - 8} size={215} />}
       <image href={pile.src} x="0" y={ABOVE} width="400" height={pileH} />
+      {thing('light') && <Sized href={thing('light')!.src} cx={-32} ground={floor} size={140} />}
+      {bed && <Sized href={bed.src} cx={guardCx} ground={floor + 4} size={205} />}
+      {guard && guardPic && (
+        <g data-guard="" transform={flip ? `translate(${2 * guardCx} 0) scale(-1 1)` : undefined}>
+          <g ref={guardEl} class="guard-body">
+            <Sized href={guardPic.src} cx={guardCx} ground={guardGround} size={guardSize} />
+          </g>
+        </g>
+      )}
       {sleeper && d && (
         <g class={mood === 'sleeping' ? 'dragon-breathe' : undefined} data-full={near === 3 && !egg ? '' : undefined}>
           <g ref={body} class="dragon-body" data-mood={mood}>
@@ -263,6 +318,14 @@ export function HoardScene({ size = 0.6, on, tappable = false, fill = 0 }: { siz
           </g>
         </g>
       )}
+      {/* The guard's breath, angled down over the gold, below the sleeper's head and its "z z". */}
+      {guard && guard.power && shot > 0 && (
+        <g transform={flip ? `translate(${2 * guardCx} 0) scale(-1 1)` : undefined}>
+          <g key={shot} transform={`translate(${guardCx - guardSize / 2} ${guardGround - guardSize}) scale(${guardSize / 100})`}>
+            <BreathShapes kind={guard.power} dragon={guard.kind} tilt={36} reach={46} />
+          </g>
+        </g>
+      )}
       {bubbles.map((b) => (
         <g key={b.id} class="bubble" style={{ '--dx': `${b.dx}px`, '--rise': `${b.rise}px`, animationDelay: `${b.delay}ms` }}>
           <circle cx={b.x} cy={b.y} r={b.r} />
@@ -273,7 +336,7 @@ export function HoardScene({ size = 0.6, on, tappable = false, fill = 0 }: { siz
   )
   if (!tappable) return scene
   return (
-    <button type="button" class="hoard-tap" aria-label={d ? T.wakeDragon(d.name) : T.tapEgg} onClick={tap}>
+    <button type="button" class="hoard-tap" aria-label={d ? T.wakeDragon(d.name) : guard ? T.wakeDragon(guard.name) : T.tapEgg} onClick={tap}>
       {scene}
     </button>
   )

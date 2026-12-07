@@ -41,7 +41,8 @@ export function addCrystals(p: Profile, n: number): Profile {
  * really taken, for the loss moment and the round's summary.
  */
 export function takeCrystals(p: Profile, n: number): { profile: Profile; taken: number } {
-  const taken = Math.max(0, Math.min(n, p.goalCrystals))
+  // Never more than the child still holds: the Drachenmarkt (Part 22) may have emptied the purse.
+  const taken = Math.max(0, Math.min(n, p.goalCrystals, p.crystals))
   if (!taken) return { profile: p, taken }
   return {
     profile: { ...p, crystals: p.crystals - taken, goalCrystals: p.goalCrystals - taken, lost: (p.lost ?? 0) + taken },

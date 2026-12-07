@@ -5,7 +5,7 @@ import { normalize } from '../engine/check.ts'
 import type { Item } from '../engine/types.ts'
 import { becauseOf, isGapSentence, isSentence, pearlVowel, singularChange, umlautChange, wordOf } from '../engine/words.ts'
 import { DRAGONS } from './dragons.ts'
-import { ASK, ASK_ENDE, ASK_GROUP, ASK_SATZ, DEFAULT_HINT, HINT_ENDE, MONSTER_LINES, T, GENTLE, PRAISE } from '../strings.ts'
+import { ASK, ASK_ENDE, ASK_GROUP, ASK_SATZ, DEFAULT_HINT, HINT_ENDE, MARKET, MONSTER_LINES, T, GENTLE, PRAISE } from '../strings.ts'
 
 /** Clip lookup key: same text → same clip, regardless of stray spaces or Unicode form. */
 export const speechKey = (text: string) => normalize(text)
@@ -68,9 +68,10 @@ export const singularOf = (item: Item) => (item.article ? `${item.article} ${ite
 /**
  * Every spoken text, by who says it. The narrator (one voice) reads instructions, tips and
  * feedback; words, plurals, sounds and sentences come in several voices, picked at random
- * each time (decided 2026-11-04, see PRODUCT.md › Audio).
+ * each time (decided 2026-11-04, see PRODUCT.md › Audio). Oma Gischt (Part 22) speaks her own lines
+ * in her own voice; the names of her goods are read by the narrator.
  */
-export function spokenRoles(items: Item[]): { narrator: string[]; words: string[] } {
+export function spokenRoles(items: Item[]): { narrator: string[]; words: string[]; oma: string[] } {
   const narrator = [
     ...Object.values(ASK),
     ASK_SATZ,
@@ -116,6 +117,9 @@ export function spokenRoles(items: Item[]): { narrator: string[]; words: string[
     ...items.flatMap((i) => (i.type === 'umlaut' ? [pearlAskOf(i)] : [])),
     ...items.flatMap((i) => (i.type === 'einzahl' ? [becauseLine(i) ?? ''] : [])),
     ...items.flatMap((i) => (i.type === 'gross' && i.kind ? [kindLineOf(i)] : [])),
+    ...MARKET.armorNames,
+    ...Object.values(MARKET.lairNames),
+    ...Object.values(MARKET.powerNames),
   ]
   const words = items.flatMap((i) => [
     wordOf(i),
@@ -124,13 +128,24 @@ export function spokenRoles(items: Item[]): { narrator: string[]; words: string[
   ])
   const n = unique(narrator)
   const said = new Set(n)
-  return { narrator: n, words: unique(words).filter((w) => !said.has(w)) }
+  const oma = unique([
+    MARKET.helloSay,
+    MARKET.chooseSay,
+    ...Object.values(MARKET.shelfSay),
+    MARKET.notYetSay,
+    MARKET.thanksSay,
+    MARKET.forgingSay,
+    MARKET.notGrownSay,
+    MARKET.allDoneSay,
+    MARKET.revealSay,
+  ]).filter((t) => !said.has(t))
+  return { narrator: n, words: unique(words).filter((w) => !said.has(w)), oma }
 }
 
 /** All spoken texts, each once. */
 export function spokenTexts(items: Item[]): string[] {
-  const { narrator, words } = spokenRoles(items)
-  return [...narrator, ...words]
+  const { narrator, words, oma } = spokenRoles(items)
+  return [...narrator, ...words, ...oma]
 }
 
 const unique = (texts: string[]) => [...new Set(texts.map(speechKey))].filter(Boolean)

@@ -248,6 +248,13 @@ describe('quiz penalty (Part 21)', () => {
     expect(takeCrystals(profile, 2).profile.lost).toBe(4)
   })
 
+  it('never takes more than the child still holds (after shopping)', () => {
+    const { profile, taken } = takeCrystals({ ...emptyProfile(), crystals: 1, spent: 60, goalCrystals: 40 }, 2)
+    expect(taken).toBe(1)
+    expect(profile).toMatchObject({ crystals: 0, goalCrystals: 39, lost: 1 })
+    expect(takeCrystals(profile, 2).taken).toBe(0)
+  })
+
   it('never takes more than the goal holds', () => {
     const one = takeCrystals({ ...emptyProfile(), crystals: 101, goalCrystals: 1 }, 2)
     expect(one.taken).toBe(1)

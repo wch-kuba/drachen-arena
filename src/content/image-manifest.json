@@ -1,4 +1,24 @@
 {
+  "armor/perle-step1": {
+    "src": "img/armor/perle-step1.webp",
+    "w": 640,
+    "h": 640
+  },
+  "armor/perle-step2": {
+    "src": "img/armor/perle-step2.webp",
+    "w": 640,
+    "h": 640
+  },
+  "armor/perle-step3": {
+    "src": "img/armor/perle-step3.webp",
+    "w": 640,
+    "h": 640
+  },
+  "armor/perle-step4": {
+    "src": "img/armor/perle-step4.webp",
+    "w": 640,
+    "h": 640
+  },
   "backdrop/landscape": {
     "src": "img/backdrop/landscape.webp",
     "w": 1400,
@@ -51,6 +71,11 @@
   },
   "cave/luecke": {
     "src": "img/cave/luecke.webp",
+    "w": 480,
+    "h": 480
+  },
+  "cave/market": {
+    "src": "img/cave/market.webp",
     "w": 480,
     "h": 480
   },
@@ -984,6 +1009,101 @@
     "w": 640,
     "h": 215
   },
+  "goods/breath-bubbles": {
+    "src": "img/goods/breath-bubbles.webp",
+    "w": 640,
+    "h": 232
+  },
+  "goods/breath-fire": {
+    "src": "img/goods/breath-fire.webp",
+    "w": 640,
+    "h": 415
+  },
+  "goods/breath-ice": {
+    "src": "img/goods/breath-ice.webp",
+    "w": 640,
+    "h": 375
+  },
+  "goods/breath-lightning": {
+    "src": "img/goods/breath-lightning.webp",
+    "w": 640,
+    "h": 417
+  },
+  "goods/forging": {
+    "src": "img/goods/forging.webp",
+    "w": 400,
+    "h": 400
+  },
+  "goods/ledge": {
+    "src": "img/goods/ledge.webp",
+    "w": 1100,
+    "h": 296
+  },
+  "goods/power-bubbles": {
+    "src": "img/goods/power-bubbles.webp",
+    "w": 400,
+    "h": 400
+  },
+  "goods/power-fire": {
+    "src": "img/goods/power-fire.webp",
+    "w": 400,
+    "h": 400
+  },
+  "goods/power-ice": {
+    "src": "img/goods/power-ice.webp",
+    "w": 400,
+    "h": 400
+  },
+  "goods/power-lightning": {
+    "src": "img/goods/power-lightning.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/christmas-tree": {
+    "src": "img/lair/christmas-tree.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/clam-bed": {
+    "src": "img/lair/clam-bed.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/coral-throne": {
+    "src": "img/lair/coral-throne.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/crystal-lantern": {
+    "src": "img/lair/crystal-lantern.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/fur-slab": {
+    "src": "img/lair/fur-slab.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/kraken-skull": {
+    "src": "img/lair/kraken-skull.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/lava-stone": {
+    "src": "img/lair/lava-stone.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/shields-swords": {
+    "src": "img/lair/shields-swords.webp",
+    "w": 400,
+    "h": 400
+  },
+  "lair/velvet-cushion": {
+    "src": "img/lair/velvet-cushion.webp",
+    "w": 400,
+    "h": 400
+  },
   "land/einzahl": {
     "src": "img/land/einzahl.webp",
     "w": 1536,
@@ -1033,6 +1153,41 @@
     "src": "img/land/umlaut.webp",
     "w": 1536,
     "h": 1024
+  },
+  "market/landscape": {
+    "src": "img/market/landscape.webp",
+    "w": 1536,
+    "h": 1024
+  },
+  "market/landscape-sign": {
+    "src": "img/market/landscape-sign.webp",
+    "w": 1536,
+    "h": 1024
+  },
+  "market/portrait": {
+    "src": "img/market/portrait.webp",
+    "w": 1024,
+    "h": 1536
+  },
+  "market/portrait-sign": {
+    "src": "img/market/portrait-sign.webp",
+    "w": 1024,
+    "h": 1536
+  },
+  "oma/oma": {
+    "src": "img/oma/oma.webp",
+    "w": 478,
+    "h": 720
+  },
+  "oma/oma-forge": {
+    "src": "img/oma/oma-forge.webp",
+    "w": 489,
+    "h": 720
+  },
+  "oma/oma-laugh": {
+    "src": "img/oma/oma-laugh.webp",
+    "w": 473,
+    "h": 720
   },
   "prop/gem": {
     "src": "img/prop/gem.webp",

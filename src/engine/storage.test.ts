@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { TEST_ITEMS } from '../content/test-items.ts'
 import { createStore, set } from 'idb-keyval'
-import { _resetStore, load, mergeSeed, saveProfile, saveProgress } from './storage.ts'
+import { _resetStore, emptyProfile, load, mergeSeed, saveAll, saveProfile, saveProgress } from './storage.ts'
 import type { Item } from './types.ts'
 
 let n = 0
@@ -79,5 +79,17 @@ describe('migrations', () => {
   it('starts a new child with only the first land open', async () => {
     const { profile } = await load(TEST_ITEMS)
     expect(profile.unlockedWorlds).toEqual(['mehrzahl'])
+  })
+})
+
+describe('saveAll', () => {
+  it('keeps what the device had before a state from the server replaces it', async () => {
+    const first = await load(TEST_ITEMS)
+    await saveProfile({ ...first.profile, childName: 'Leo', crystals: 240 })
+    await saveAll({ ...first, profile: { ...emptyProfile(), childName: 'Leo', crystals: 5 } })
+    expect((await load(TEST_ITEMS)).profile.crystals).toBe(5)
+    const { get } = await import('idb-keyval')
+    const backup = await get<{ profile: { crystals: number } }>('backup', createStore(name, 'kv'))
+    expect(backup?.profile.crystals).toBe(240)
   })
 })

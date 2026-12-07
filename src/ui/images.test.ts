@@ -4,9 +4,25 @@ import { describe, expect, it } from 'vitest'
 import { DRAGONS } from '../content/dragons.ts'
 import { SEED } from '../content/seed.ts'
 import { LANDS } from '../lands.ts'
-import { flapPic, hasPic } from './images.ts'
+import { flapPic, hasArmorArt, hasPic } from './images.ts'
 import { MONSTERS } from '../content/monsters.ts'
+import { ARMOR_STEPS, LAIR } from '../content/market.ts'
+import manifest from '../content/image-manifest.json'
 import { sheetOf } from './Sprite.tsx'
+
+describe('Drachenmarkt art (Part 22)', () => {
+  it('has every hoard-chamber thing', () => {
+    expect(LAIR.map((t) => `lair/${t.id}`).filter((k) => !hasPic(k))).toEqual([])
+  })
+
+  it('has armor for a dragon in all 4 steps or none, and only for real dragons', () => {
+    const kinds = new Set(Object.keys(manifest).filter((k) => k.startsWith('armor/')).map((k) => k.slice('armor/'.length).replace(/-step\d$/, '')))
+    expect([...kinds].filter((k) => !DRAGONS.some((d) => d.id === k))).toEqual([])
+    const partial = [...kinds].filter((k) => Array.from({ length: ARMOR_STEPS }, (_, i) => hasArmorArt(k, i + 1)).includes(false))
+    expect(partial).toEqual([])
+    expect(kinds.has('perle')).toBe(true)
+  })
+})
 
 describe('art', () => {
   it('has every Arena monster with its three moves and every dragon attack (Part 18)', () => {

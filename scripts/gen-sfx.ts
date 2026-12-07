@@ -57,6 +57,8 @@ export const EFFECTS: Record<string, Effect> = {
   boom: { prompt: 'A big punchy underwater explosion: a deep thump, a burst of rushing water and fizzing bubbles, debris rattling. Exciting action-adventure for kids, impactful but not harsh. No speech, no music.', seconds: 1.6, lufs: -19 },
   mega: { prompt: 'An epic final chain of three huge underwater explosions getting bigger, then a deep rumbling shockwave and a long rush of bubbles settling. Triumphant action-movie finale for a kids adventure, powerful but not harsh. No speech, no music.', seconds: 3.2, lufs: -18 },
   clang: { prompt: 'A magic shield blocks a blast underwater: a short deep metallic clang with a shimmering echo and a puff of bubbles. Cartoon action for kids. No speech, no music.', seconds: 0.9, lufs: -22 },
+  // Part 21: a wrong tap in a quiz costs crystals. Clear that something is lost, never harsh.
+  lose: { prompt: `Two small glass crystals slip off a treasure pile and tumble away down rocks, a short falling run of light clinks ending in a soft "plop" into deep water. ${TOON}`, seconds: 1.2, lufs: -22 },
   // Quiet water under the background music (Home and reward only, off by default).
   grotto: { prompt: 'Calm underwater sea grotto ambience: soft distant water, gentle drips, faint bubbles. Seamless, no music.', seconds: 12, loop: true, lufs: -34 },
 }

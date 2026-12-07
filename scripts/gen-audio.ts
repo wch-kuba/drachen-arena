@@ -28,12 +28,16 @@ const VOICES = {
   emmy: 'QNDh5mDABxDpT3PEzjST', // Emmy – Children's Books (cheeky squirrel)
   knurps: '2HDQZbLZn0MJCgru92h7', // Knurps – Playful Chipmunk
   carola: 'K75lPKuh15SyVhQC1LrE', // Carola – Sharp and Clear (word voice, 2026-12-06)
+  elinor: 'gDQfVolj9RbmXgumLcOq', // Elinor – The Gruff Aunt: Oma Gischt (Part 22), picked by the parent 2026-12-06
 } as const
 type Voice = keyof typeof VOICES
 const NARRATOR: Voice = 'knurps'
 /** eleven_v3 audio tags, put before the line and not read aloud: same words, a different mood. */
 const NARRATOR_TONES = ['cheerful', 'playful', 'warmly'] as const
 const WORD_VOICES: Voice[] = ['kermy', 'hopsi', 'emmy', 'carola']
+/** Oma Gischt, the Drachenmarkt's keeper (Part 22): her lines in two moods. */
+const OMA: Voice = 'elinor'
+const OMA_TONES = ['playfully', 'gruffly'] as const
 /** eleven_v3 has a speed setting (eleven_v4 has none); 0.85 = a little slower for early readers. */
 const MODEL = 'eleven_v3'
 /**
@@ -142,14 +146,16 @@ const credits = async () => (await client.user.subscription.get()).characterCoun
 
 async function generate() {
   mkdirSync(OUT_DIR, { recursive: true })
-  const { narrator, words } = spokenRoles([...SEED, ...ARENA])
+  const { narrator, words, oma } = spokenRoles([...SEED, ...ARENA])
   const jobs: Job[] = [
     ...narrator.flatMap((text) => NARRATOR_TONES.map((tone) => ({ text, voice: NARRATOR, tone }))),
     ...words.flatMap((text) => WORD_VOICES.map((voice) => ({ text, voice }))),
+    ...oma.flatMap((text) => OMA_TONES.map((tone) => ({ text, voice: OMA, tone }))),
   ]
   const todo = jobs.filter((j) => !existsSync(join(OUT_DIR, clipName(j))))
   console.log(
     `${narrator.length} narrator texts (${NARRATOR} × ${NARRATOR_TONES.length} tones) + ${words.length} words × ${WORD_VOICES.length} voices` +
+      ` + ${oma.length} Oma Gischt lines (${OMA} × ${OMA_TONES.length})` +
       ` = ${jobs.length} clips, ${todo.length} to make (${MODEL}; ${JSON.stringify(VOICE_MODEL)}; speed ${SPEED}).`,
   )
   if (process.argv.includes('--dry')) return
@@ -183,10 +189,10 @@ async function generate() {
   if (stale.length) console.log(`Removed ${stale.length} unused clips.`)
 
   const byText = <T>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b, 'de')))
-  const manifest = { provider: 'elevenlabs', model: MODEL, voiceModels: VOICE_MODEL, speed: SPEED, narrator: NARRATOR, narratorTones: NARRATOR_TONES, wordVoices: WORD_VOICES, clips: byText(clips) }
+  const manifest = { provider: 'elevenlabs', model: MODEL, voiceModels: VOICE_MODEL, speed: SPEED, narrator: NARRATOR, narratorTones: NARRATOR_TONES, wordVoices: WORD_VOICES, oma: OMA, omaTones: OMA_TONES, clips: byText(clips) }
   writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n')
   writeFileSync(SOURCES, JSON.stringify(byText(sources), null, 2) + '\n')
-  console.log(`Manifest: ${Object.keys(clips).length} of ${narrator.length + words.length} texts have clips.`)
+  console.log(`Manifest: ${Object.keys(clips).length} of ${narrator.length + words.length + oma.length} texts have clips.`)
 
   const after = await credits()
   const { characterLimit } = await client.user.subscription.get()

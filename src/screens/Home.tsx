@@ -1,11 +1,14 @@
 import { useLayoutEffect, useRef } from 'preact/hooks'
 import { LANDS, type LandId } from '../lands.ts'
-import { T } from '../strings.ts'
-import { ArenaMouth, CaveMouth, GemPic, HoardScene, IconMusic, IconSoundOff, IconSpeaker, type OnHoard } from '../ui/art.tsx'
+import { MARKET, T } from '../strings.ts'
+import { ArenaMouth, CaveMouth, GemPic, HoardScene, IconMusic, IconSoundOff, IconSpeaker, type Guard, type OnHoard } from '../ui/art.tsx'
+import type { Profile } from '../engine/types.ts'
 
 interface Props {
   name: string
   crystals: number
+  /** Crystals ever earned (Part 22): the pile grows with these, so buying never shrinks it. */
+  pile?: number
   /** The goal on the hoard: the dragon being fed, the egg, or the newest dragon with the egg. */
   on: OnHoard
   /** How full the goal is, 0..1: the egg cracks, the fed dragon glows when it is close. */
@@ -26,21 +29,31 @@ interface Props {
   /** The Arena chambers at the end of the path (Parts 18, 19), one per monster. */
   arenas?: { id: string; place: string; what: string; open: boolean; beaten: boolean }[]
   onArena?: (id: string) => void
+  /** Oma Gischt's market (Part 22): the counter opens it, and its chamber ends the path. */
+  onMarket?: () => void
+  /** The Hort-Wächter and the hoard chamber's spots (Part 22). */
+  guard?: Guard
+  lair?: Profile['lair']
+  /** Open a saved game on this device. Given only while this game has no login yet (Part 20). */
+  onLogin?: () => void
 }
 
-/** The winding path through the chambers: one S-bend per land, alternating sides, 100 units apart. */
-const PATH_H = (LANDS.length - 1) * 100
-const PATH =
+/** The winding path through the chambers: one S-bend per stop (lands, Arenas, the market),
+ *  alternating sides, 100 units apart. */
+const pathFor = (stops: number) =>
   'M0 0 C0 60 100 40 100 100' +
-  Array.from({ length: LANDS.length - 2 }, (_, k) => {
+  Array.from({ length: Math.max(0, stops - 2) }, (_, k) => {
     const y = 200 + k * 100
     const x = k % 2 ? 100 : 0
     return ` S${x} ${y - 60} ${x} ${y}`
   }).join('')
 
-export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena }: Props) {
+export function Home({ name, crystals, pile = crystals, on, goalFill = 0, isOpen, next, nextHint, nextStep, onStart, onLand, onDragons, sound, ambient, onSound, onAmbient, arenas = [], onArena, onMarket, guard, lair, onLogin }: Props) {
   // The path's ends sit on the first and last mouth centers, measured, so its bends stay on
   // the mouths whatever the labels' height (seven lands since Part 15).
+  const stops = LANDS.length + arenas.length + (onMarket ? 1 : 0)
+  const PATH_H = (stops - 1) * 100
+  const PATH = pathFor(stops)
   const landsRef = useRef<HTMLDivElement>(null)
   const pathRef = useRef<SVGSVGElement>(null)
   useLayoutEffect(() => {
@@ -71,10 +84,17 @@ export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint,
         <header class="home-top">
           <h1 class="home-hello">{T.hello(name)}</h1>
           <div class="home-tools">
-            <span class="plaque counter" aria-label={`${crystals} ${T.crystalsWord(crystals)}`}>
-              <GemPic />
-              {crystals}
-            </span>
+            {onMarket ? (
+              <button type="button" class="plaque counter counter-shop" aria-label={`${crystals} ${T.crystalsWord(crystals)}. ${MARKET.open}`} onClick={onMarket}>
+                <GemPic />
+                {crystals}
+              </button>
+            ) : (
+              <span class="plaque counter" aria-label={`${crystals} ${T.crystalsWord(crystals)}`}>
+                <GemPic />
+                {crystals}
+              </span>
+            )}
             <button type="button" class="btn-round sound-toggle" aria-label={T.sounds} aria-pressed={sound} onClick={() => onSound(!sound)}>
               {sound ? <IconSpeaker /> : <IconSoundOff />}
             </button>
@@ -86,12 +106,12 @@ export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint,
           </div>
         </header>
 
-        <div class="hoard-scene">
-          <HoardScene size={Math.min(1, crystals / 1000)} on={on} fill={goalFill} tappable />
+        <div class="hoard-scene" data-wide={guard || (lair && Object.values(lair).some(Boolean)) ? '' : undefined}>
+          <HoardScene size={Math.min(1, pile / 1000)} on={on} fill={goalFill} tappable guard={guard} lair={lair} />
         </div>
 
         <p class="home-caption">
-          {on.dragon ? T.sleepsOn(on.dragon.name) : T.eggLiesOn}{' '}
+          {on.dragon ? T.sleepsOn(on.dragon.name) : !on.egg && guard ? MARKET.guards(guard.name) : T.eggLiesOn}{' '}
           <b>
             {crystals} {T.crystalsWord(crystals)}
           </b>
@@ -150,6 +170,20 @@ export function Home({ name, crystals, on, goalFill = 0, isOpen, next, nextHint,
               </span>
             </button>
           ))}
+          {onMarket && (
+            <button type="button" class="land land-market" onClick={onMarket}>
+              <CaveMouth land="market" />
+              <span>
+                <span class="land-name">{MARKET.place}</span>
+                <span class="land-what">{MARKET.what}</span>
+              </span>
+            </button>
+          )}
+          {onLogin && (
+            <button type="button" class="reward-home home-login" onClick={onLogin}>
+              {T.loginEntry}
+            </button>
+          )}
           <p class="build-tag">v{__APP_BUILD__}</p>
         </div>
       </section>

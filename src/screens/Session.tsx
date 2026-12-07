@@ -13,7 +13,7 @@ import { Reward, type RewardGoal } from './Reward.tsx'
 // The round bonus and a full goal (ready egg, grown dragon) are saved when the round ends.
 
 export function Session({ type, onExit }: { type: LandType; onExit: () => void }) {
-  const { data, finishItem, finishRound } = useGame()
+  const { data, finishItem, finishRound, loseCrystals } = useGame()
   const [n, setN] = useState(0)
   const [items, setItems] = useState(() => pickRound(data.items, data.progress, type, Date.now()))
   const [done, setDone] = useState<Round | null>(null)
@@ -28,6 +28,7 @@ export function Session({ type, onExit }: { type: LandType; onExit: () => void }
         total={done.items.length}
         crystals={roundCrystals(done)}
         bonus={done.results.length ? ROUND_BONUS : 0}
+        lost={done.lost}
         goal={rewardGoal(p)}
         filled={p.goalCrystals}
         of={STEP_COST}
@@ -49,6 +50,7 @@ export function Session({ type, onExit }: { type: LandType; onExit: () => void }
       key={n}
       items={items}
       onItemDone={finishItem}
+      onLoss={loseCrystals}
       onRoundDone={(r) => {
         // An empty land has no round to reward.
         if (r.results.length) finishRound(type)

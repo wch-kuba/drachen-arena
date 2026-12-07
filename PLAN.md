@@ -38,6 +38,18 @@ Product facts live in [PRODUCT.md](PRODUCT.md).
   The child's dragon fights a sea monster; every task is a misspelled spell to type right. Words from the school list.
 - [ ] **Part 19 – Fangzahn and the big fight** → [plan/v1-19-fangzahn.md](plan/v1-19-fangzahn.md)
   A second boss, open from the start (the egg fights before the first hatch): heard word + picture, typed on a free line, one more letter per wrong try. Both bosses get blow-ups, damage stages and a gloating laugh on a miss.
+- [ ] **Part 21 – Raten kostet Kristalle** → [plan/v1-21-quiz-penalty.md](plan/v1-21-quiz-penalty.md)
+  A wrong tap in a quiz costs 2 crystals, shown clearly; a quiz pays only on the first try. Stops guessing for crystals.
+
+## v1.2 – Same game on every device
+
+- [ ] **Part 20 – Backend & sync** → [plan/v1-20-backend-sync.md](plan/v1-20-backend-sync.md)
+  Laravel + Filament backend: the app registers itself, the admin sets a login, the child's crystals, dragons and progress follow them to every device.
+
+## v1.3 – Drachenmarkt
+
+- [ ] **Part 22 – Drachenmarkt** → [plan/v1-22-drachenmarkt.md](plan/v1-22-drachenmarkt.md)
+  Spend crystals: 4 armor steps per grown dragon, things for the hoard chamber (incl. a Christmas tree), dragon powers. Goal, lands and pile untouched.
 
 ## v2 – Parent panel
 

@@ -1,7 +1,8 @@
-// On-device storage (IndexedDB via idb-keyval). Child data never leaves the device.
-// Keys: meta, items, progress, profile. All small enough to read and write whole.
+// On-device storage (IndexedDB via idb-keyval). The game always reads and writes here;
+// sync.ts copies it to our server in the background (plan/v1-20-backend-sync.md).
+// Keys: meta, items, progress, profile, sync, backup. All small enough to read and write whole.
 
-import { createStore, get, set, setMany, update, type UseStore } from 'idb-keyval'
+import { clear, createStore, get, set, setMany, update, type UseStore } from 'idb-keyval'
 import { UNLOCK_ORDER, type Stage } from './rewards.ts'
 import type { Dragon, ExerciseType, Item, Profile, Progress } from './types.ts'
 
@@ -98,17 +99,52 @@ export function mergeSeed(stored: Item[], seed: Item[]): Item[] {
   return [...fromSeed, ...parent]
 }
 
-async function migrate() {
-  const meta = (await get<Meta>('meta', store())) ?? { schema: 0 }
+async function migrate(s = store()) {
+  const meta = (await get<Meta>('meta', s)) ?? { schema: 0 }
   if (meta.schema === 0) {
     // First start (or pre-versioned data): nothing to migrate.
-    await set('meta', { schema: SCHEMA } satisfies Meta, store())
+    await set('meta', { schema: SCHEMA } satisfies Meta, s)
     return
   }
   for (let v = meta.schema; v < SCHEMA; v++) {
-    await MIGRATIONS[v]?.(store())
-    await set('meta', { schema: v + 1 } satisfies Meta, store())
+    await MIGRATIONS[v]?.(s)
+    await set('meta', { schema: v + 1 } satisfies Meta, s)
   }
+}
+
+/** The stored parts of a game, as they travel between devices. */
+export interface Parts {
+  schema: number
+  profile: unknown
+  progress: Record<string, Progress>
+  items: Item[]
+}
+
+/**
+ * Bring a state that an older app version saved (on another device) up to today's schema,
+ * with the same migrations the device's own data gets. Runs in a scratch database.
+ */
+export async function upgradeParts(parts: Parts): Promise<Parts> {
+  if (parts.schema >= SCHEMA) return parts
+  const scratch = createStore('drachen-arena-upgrade', 'kv')
+  await clear(scratch)
+  await setMany(
+    [
+      ['meta', { schema: parts.schema } satisfies Meta],
+      ['profile', parts.profile],
+      ['progress', parts.progress],
+      ['items', parts.items],
+    ],
+    scratch,
+  )
+  await migrate(scratch)
+  const [profile, progress, items] = await Promise.all([
+    get<unknown>('profile', scratch),
+    get<Record<string, Progress>>('progress', scratch),
+    get<Item[]>('items', scratch),
+  ])
+  await clear(scratch)
+  return { schema: SCHEMA, profile, progress: progress ?? {}, items: items ?? [] }
 }
 
 /** Ask the browser not to evict our data. Safari may still say no; that's fine. */
@@ -152,3 +188,37 @@ export function saveProgress(id: string, p: Progress) {
 export function saveProfile(p: Profile) {
   return set('profile', p, store())
 }
+
+/**
+ * Write everything at once (a state that came from the server). What the device had before
+ * is kept under `backup`, so a bad sync can be undone by hand.
+ */
+export async function saveAll(d: Data) {
+  const s = store()
+  const [progress, profile] = await Promise.all([get('progress', s), get('profile', s)])
+  await setMany(
+    [
+      ['backup', { at: Date.now(), progress, profile }],
+      ['items', d.items],
+      ['progress', d.progress],
+      ['profile', d.profile],
+    ],
+    s,
+  )
+}
+
+/** What this device knows about its place on the server. */
+export interface SyncMeta {
+  /** Random, made on first start. Identifies the device to the server; never shown. */
+  deviceId: string
+  token?: string
+  /** The server rev this device's data is built on. */
+  rev: number
+  /** Changes not saved to the server yet. */
+  dirty: boolean
+  /** The player has a login (set by the admin), so other devices can join. */
+  hasLogin: boolean
+}
+
+export const loadSyncMeta = () => get<SyncMeta>('sync', store())
+export const saveSyncMeta = (m: SyncMeta) => set('sync', m, store())

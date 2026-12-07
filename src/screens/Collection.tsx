@@ -3,10 +3,11 @@ import { DRAGONS, kindOf } from '../content/dragons.ts'
 import { cardSay } from '../content/speech.ts'
 import { eggKind, goalFill, goalLeft, growing } from '../engine/rewards.ts'
 import type { Dragon, Profile } from '../engine/types.ts'
-import { T } from '../strings.ts'
+import { MARKET, T } from '../strings.ts'
+import { armorStep, armorWorn, guardOf } from '../engine/market.ts'
 import { DragonPic, EggPic, EggSlot, IconBack, IconFlip, Trophy } from '../ui/art.tsx'
 import { MONSTERS } from '../content/monsters.ts'
-import { pic } from '../ui/images.ts'
+import { armorPic, pic } from '../ui/images.ts'
 import { Speak } from '../ui/Speak.tsx'
 
 // The dragon collection: each hatched dragon rests on its own small hoard in a niche of the
@@ -22,9 +23,19 @@ interface Props {
   onFly?: (d: Dragon) => void
   /** Preview only: open on this dragon's card. */
   card?: string
+  /** Drachenmarkt (Part 22): put a grown dragon's armor on or take it off, or make it the guard. */
+  onWear?: (kind: string, on: boolean) => void
+  onGuard?: (kind: string) => void
 }
 
-export function Collection({ profile, onBack, onFly, card }: Props) {
+/** A dragon's picture with the armor it wears (Part 22), or its plain picture at its stage. */
+function Worn({ profile, dragon, label }: { profile: Profile; dragon: Dragon; label?: string }) {
+  const step = dragon.stage === 'grown' ? armorWorn(profile, dragon.kind) : 0
+  const p = step ? armorPic(dragon.kind, step) : undefined
+  return p ? <img class="dragon-pic" data-stage="grown" src={p.src} width={p.w} height={p.h} alt={label ?? ''} decoding="async" draggable={false} /> : <DragonPic kind={dragon.kind} stage={dragon.stage} label={label} />
+}
+
+export function Collection({ profile, onBack, onFly, card, onWear, onGuard }: Props) {
   const dragons = [...profile.dragons].reverse()
   const ready = !!profile.pendingHatch
   const fed = growing(profile)
@@ -47,7 +58,7 @@ export function Collection({ profile, onBack, onFly, card }: Props) {
           return (
             <button type="button" class="niche" aria-label={T.showCard(d.name)} onClick={() => setOpen(d.id)}>
               <span class="niche-arch" data-stage={stage}>
-                <DragonPic kind={d.kind} stage={stage} />
+                <Worn profile={profile} dragon={d} />
               </span>
               <span class="niche-name">{d.name}</span>
               <span class="niche-meta">
@@ -92,7 +103,17 @@ export function Collection({ profile, onBack, onFly, card }: Props) {
           </section>
         )}
       </div>
-      {shown && <DragonCard key={shown.id} dragon={shown} onClose={() => setOpen(undefined)} onFly={onFly && shown.stage === 'grown' ? () => onFly(shown) : undefined} />}
+      {shown && (
+        <DragonCard
+          key={shown.id}
+          dragon={shown}
+          profile={profile}
+          onClose={() => setOpen(undefined)}
+          onFly={onFly && shown.stage === 'grown' ? () => onFly(shown) : undefined}
+          onWear={onWear}
+          onGuard={onGuard}
+        />
+      )}
     </div>
   )
 }
@@ -101,7 +122,11 @@ export function Collection({ profile, onBack, onFly, card }: Props) {
  * A dragon's card, held up over the niches. Front: the dragon, its name and stage. Back: its
  * kind, power, home, size and favorite word, with a read-aloud button. A tap turns it over.
  */
-function DragonCard({ dragon, onClose, onFly }: { dragon: Dragon; onClose: () => void; onFly?: () => void }) {
+function DragonCard({ dragon, profile, onClose, onFly, onWear, onGuard }: { dragon: Dragon; profile: Profile; onClose: () => void; onFly?: () => void; onWear?: (kind: string, on: boolean) => void; onGuard?: (kind: string) => void }) {
+  const grown = dragon.stage === 'grown'
+  const hasArmor = grown && armorStep(profile, dragon.kind) > 0
+  const wearing = grown && armorWorn(profile, dragon.kind) > 0
+  const guard = grown && guardOf(profile) === dragon.kind
   const [back, setBack] = useState(false)
   const close = useRef<HTMLButtonElement>(null)
   const info = kindOf(dragon.kind)?.card
@@ -132,7 +157,7 @@ function DragonCard({ dragon, onClose, onFly }: { dragon: Dragon; onClose: () =>
           <div class="card-turn">
           <button type="button" class="card-face card-front" aria-label={T.flipCard} aria-hidden={back} tabIndex={back ? -1 : 0} onClick={() => setBack(true)}>
             <span class="card-window">
-              <DragonPic kind={dragon.kind} stage={dragon.stage} label={dragon.name} />
+              <Worn profile={profile} dragon={dragon} label={dragon.name} />
             </span>
             <span class="card-name">{dragon.name}</span>
             <span class="card-stage">{T.stage[dragon.stage]}</span>
@@ -164,10 +189,22 @@ function DragonCard({ dragon, onClose, onFly }: { dragon: Dragon; onClose: () =>
             {T.fly}
           </button>
         )}
-        <button type="button" class="reward-home card-flip" onClick={() => setBack(!back)}>
-          <IconFlip />
-          {T.flipCard}
-        </button>
+        <div class="card-quiet">
+          <button type="button" class="reward-home card-flip" onClick={() => setBack(!back)}>
+            <IconFlip />
+            {T.flipCard}
+          </button>
+          {hasArmor && onWear && (
+            <button type="button" class="reward-home" onClick={() => onWear(dragon.kind, !wearing)}>
+              {wearing ? MARKET.takeOffArmor : MARKET.wearArmor}
+            </button>
+          )}
+          {grown && onGuard && (guard ? <span class="card-guard">{MARKET.isGuard}</span> : (
+            <button type="button" class="reward-home" onClick={() => onGuard(dragon.kind)}>
+              {MARKET.makeGuard}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   )

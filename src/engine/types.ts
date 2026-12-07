@@ -62,6 +62,9 @@ export interface Progress {
 /** Mehrzahl: vowel change missing (Hute), wrong ending (Hüten), or both (Hauten). */
 export type Mistake = 'umlaut' | 'ending' | 'both'
 
+/** Fixed spots in the hoard chamber on Home (Part 22); one item per spot. */
+export type LairSpot = 'bed' | 'light' | 'wall' | 'floor'
+
 export interface Dragon {
   id: string
   /** Dragon kind from `content/dragons.ts` (look and home land). */
@@ -79,8 +82,26 @@ export interface Dragon {
 export interface Profile {
   /** Set on first start (v1) or by the parent (v2). Never hard-coded. */
   childName: string
-  /** All crystals ever earned. Only ever goes up. */
+  /** The child's crystals, shown on Home: all earned, minus those taken for wrong taps in quizzes
+   *  (Part 21) and what was spent in the Drachenmarkt (Part 22). Everything ever earned is
+   *  `earned()` in market.ts and only ever goes up. */
   crystals: number
+  /** All crystals ever taken for wrong taps (Part 21). */
+  lost?: number
+  /** Crystals spent in the Drachenmarkt (Part 22). */
+  spent?: number
+  /** Drachenmarkt things bought (Part 22): hoard-chamber items and powers, by id. */
+  owned?: string[]
+  /** Armor per dragon kind (Part 22): the highest step bought (1–4), and `off` while the child
+   *  has taken it off. Only grown dragons wear armor. */
+  armor?: Record<string, { step: number; off?: boolean }>
+  /** The hoard chamber (Part 22): which owned item stands in each spot. */
+  lair?: Partial<Record<LairSpot, string>>
+  /** The power shown when the child taps the dragon (Part 22), one of the owned powers. */
+  power?: string
+  /** The Hort-Wächter (Part 22): the grown dragon kind the child picked to stand awake by the
+   *  hoard on Home. Unset: the newest grown dragon. */
+  guard?: string
   /** Crystals in the current goal: the egg, or the newest dragon's next growth step. */
   goalCrystals: number
   /** Finished rounds, all lands. */

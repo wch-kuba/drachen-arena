@@ -1,10 +1,13 @@
 // The reward loop (plan/v1-06-rewards.md). Pure functions on the profile; the game hook saves.
-// Nothing is ever taken away: crystals, dragons, growth and open lands only go up.
+// Dragons, growth and open lands only go up. Crystals go up, except for one rule (Part 21):
+// a wrong tap in a quiz costs QUIZ_PENALTY crystals, taken only from the current goal, so a
+// penalty never undoes a hatch, a growth step or an open land.
 // One goal at a time, always filled with crystals:
 //   egg      → STEP_COST crystals, then the child names the baby dragon
 //   feeding  → the newest dragon grows hatchling → young → grown, STEP_COST crystals a step
 //   grown    → it finds the next egg
-//   item done → 3 / 2 / 1 crystals (attempt.ts); round done → +ROUND_BONUS
+//   item done → 3 / 2 / 1 crystals, a quiz 3 or 0 (attempt.ts); round done → +ROUND_BONUS
+//   wrong tap in a quiz → −QUIZ_PENALTY, down to an empty goal at most
 // Every step (hatch, young, grown) opens the next land.
 
 import { DRAGONS } from '../content/dragons.ts'
@@ -13,6 +16,8 @@ import type { Dragon, ExerciseType, LandType, Profile } from './types.ts'
 /** Crystals for each step: the egg, and each growth step after it. */
 export const STEP_COST = 100
 export const ROUND_BONUS = 10
+/** Crystals a wrong tap in a quiz costs (Part 21, decided 2026-12-06). */
+export const QUIZ_PENALTY = 2
 
 /** Mehrzahl first, then its two umlaut lands: umlaut plurals are the child's biggest gap. One more land per step. */
 export const UNLOCK_ORDER: LandType[] = ['mehrzahl', 'umlaut', 'einzahl', 'luecke', 'ie', 'laute', 'kurzlang']
@@ -28,6 +33,21 @@ export type Stage = (typeof STAGES)[number]
 
 export function addCrystals(p: Profile, n: number): Profile {
   return { ...p, crystals: p.crystals + n, goalCrystals: p.goalCrystals + n }
+}
+
+/**
+ * A wrong tap in a quiz: take up to `n` crystals from the current goal, never below an empty
+ * goal. Steps already taken (a ready egg, a growth, an open land) stay. `taken` is what was
+ * really taken, for the loss moment and the round's summary.
+ */
+export function takeCrystals(p: Profile, n: number): { profile: Profile; taken: number } {
+  // Never more than the child still holds: the Drachenmarkt (Part 22) may have emptied the purse.
+  const taken = Math.max(0, Math.min(n, p.goalCrystals, p.crystals))
+  if (!taken) return { profile: p, taken }
+  return {
+    profile: { ...p, crystals: p.crystals - taken, goalCrystals: p.goalCrystals - taken, lost: (p.lost ?? 0) + taken },
+    taken,
+  }
 }
 
 /** The dragon being fed: the newest one, while it still grows. */

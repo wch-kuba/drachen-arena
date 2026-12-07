@@ -68,6 +68,13 @@ export const T = {
   locked: 'Noch verschlossen',
   nextEgg: 'Öffnet sich mit dem nächsten Ei',
   roundBonus: (n: number) => `+${n} extra für die ganze Runde!`,
+  // Part 21: a wrong tap in a quiz costs crystals. Said at once and leading the hint pane.
+  lossTwo: 'Das kostet zwei Kristalle.',
+  lossOne: 'Das kostet einen Kristall.',
+  lossNone: 'Lies genau, sonst kostet es Kristalle.',
+  /** The line for what a wrong tap took: 2, 1 (the goal had only one left) or 0 (it was empty). */
+  loss: (taken: number): string => (taken >= 2 ? T.lossTwo : taken === 1 ? T.lossOne : T.lossNone),
+  roundLost: (n: number) => `−${n} ${n === 1 ? 'Kristall' : 'Kristalle'} verloren`,
   eggLeft: (n: number) => `Noch ${n} ${n === 1 ? 'Kristall' : 'Kristalle'}, dann schlüpft dein Ei.`,
   eggReady: 'Dein Ei wackelt! Gleich schlüpft es.',
   toEgg: 'Zum Ei!',
@@ -77,6 +84,27 @@ export const T = {
   helloDragon: (name: string) => `Hallo, ${name}!`,
   newLand: (land: string) => `Eine neue Grotte ist offen: ${land}`,
   toGrotto: 'Zur Grotte',
+  // Opening a saved game on another device (Part 20)
+  back: 'Zurück',
+  /** First start, under the name field: this device joins a game that already exists. */
+  loginHave: 'Ich habe schon einen Drachenhort',
+  /** Home, at the end of the path, while the game has no login yet. */
+  loginEntry: 'Anmelden',
+  loginTitle: 'Dein Drachenhort',
+  loginLead: 'Frag deine Eltern nach Name und Passwort.',
+  loginName: 'Anmeldename',
+  loginPassword: 'Passwort',
+  loginShow: 'Zeigen',
+  loginHide: 'Verstecken',
+  loginGo: 'Anmelden',
+  loginBusy: 'Einen Moment …',
+  loginProblem: {
+    wrong: 'Das passt nicht. Schau noch einmal genau hin.',
+    wait: 'Zu viele Versuche. Warte ein paar Minuten.',
+    offline: 'Kein Internet. Versuch es später noch einmal.',
+    update: 'Diese App ist zu alt. Aktualisiere sie zuerst.',
+    error: 'Das hat nicht geklappt. Versuch es noch einmal.',
+  },
   dragonCount: (n: number) => (n === 1 ? '1 Drache' : `${n} Drachen`),
   stage: { hatchling: 'Drachenbaby', young: 'Junger Drache', grown: 'Großer Drache' },
   /** The dragon being fed (round summary): "Noch 40 Kristalle, dann wächst Funkel." */
@@ -162,6 +190,83 @@ export const T = {
   /** The free line has no cells; its label says what goes there. */
   freeLine: 'Hier schreiben',
   trapRing: 'Schau auf das Wort mit dem goldenen Ring.',
+} as const
+
+/**
+ * The Drachenmarkt (Part 22): Oma Gischt's EDEKA. Shown lines may use the child's name (from the
+ * profile); spoken lines (`…Say`) are name-free, because clips are made at build time.
+ * EDEKA is a family joke for this personal app: rename `shop` and the drawn sign before any release.
+ */
+export const MARKET = {
+  shop: 'EDEKA',
+  /** The sign spells it out. */
+  shopLong: ['Eisen', 'Drachenrüstungen', 'Edelsteine', 'Kram', 'Allerlei'],
+  keeper: 'Oma Gischt',
+  /** Her chamber on the grotto path. */
+  place: 'Oma Gischts Laden',
+  what: 'Rüstungen, Schätze, Kräfte',
+  open: 'Zu Oma Gischts Laden',
+  hello: (name: string) => (name ? `Na, ${name}? Was darf’s denn sein?` : 'Na? Was darf’s denn sein?'),
+  helloSay: 'Na? Was darf’s denn sein?',
+  shelves: { armor: 'Rüstung', lair: 'Hort', powers: 'Kräfte' },
+  /** Under each category on the second step. */
+  shelfWhat: { armor: 'Für große Drachen', lair: 'Für deine Grotte', powers: 'Feuer, Eis und Blitze' },
+  /** The shop front's one gold button. */
+  enter: 'Einkaufen',
+  chooseSay: 'Was suchst du denn?',
+  shelfSay: {
+    armor: 'Rüstungen für große Drachen. Frisch geschmiedet!',
+    lair: 'Schöne Sachen für deinen Hort.',
+    powers: 'Drachenkräfte! Tipp drauf, dann zeig ich sie dir.',
+  },
+  spots: { bed: 'Zum Schlafen', light: 'Licht', wall: 'Für die Wand', floor: 'Für den Boden' },
+  wallet: 'Deine Kristalle',
+  price: (n: number) => `${n} ${n === 1 ? 'Kristall' : 'Kristalle'}`,
+  buy: 'Kaufen',
+  missing: (n: number) => `Noch ${n} ${n === 1 ? 'Kristall' : 'Kristalle'}`,
+  /** On a shelf tile the child cannot afford yet: how close he is. */
+  needShort: (n: number) => `noch ${n}`,
+  notYetSay: 'Noch nicht genug Kristalle. Bald gehört es dir!',
+  thanksSay: 'Bitte schön! Viel Spaß damit!',
+  owned: 'Gehört dir',
+  placed: 'Steht im Hort',
+  setUp: 'Aufstellen',
+  use: 'Benutzen',
+  inUse: 'Ist an',
+  back: 'Zurück',
+  close: 'Schließen',
+  forgingSay: 'Das schmiede ich noch! Komm bald wieder.',
+  notGrownSay: 'Erst muss ein Drache groß werden.',
+  allDoneSay: 'Mehr hab ich nicht! Dein Drache trägt schon die beste Rüstung.',
+  step: (n: number) => `Stufe ${n}`,
+  armorFor: (name: string) => `Rüstung für ${name}`,
+  /** Under an armor step's name in the buy sheet. */
+  forDragon: (name: string) => `für ${name}`,
+  reveal: (name: string) => `${name} sieht jetzt richtig stark aus!`,
+  revealSay: 'Dein Drache sieht jetzt richtig stark aus!',
+  preview: 'Noch mal ansehen',
+  takeAway: 'Wegräumen',
+  armorNames: ['Muschelpanzer', 'Wrack-Bronze', 'Kristallrüstung', 'Goldene Hortrüstung'],
+  lairNames: {
+    'clam-bed': 'Muschelbett',
+    'fur-slab': 'Fell-Lager',
+    'velvet-cushion': 'Kapitänskissen',
+    'crystal-lantern': 'Kristall-Laterne',
+    'lava-stone': 'Lavastein',
+    'shields-swords': 'Schilde und Schwerter',
+    'coral-throne': 'Korallenthron',
+    'kraken-skull': 'Krakenschädel',
+    'christmas-tree': 'Weihnachtsbaum',
+  } as Record<string, string>,
+  powerNames: { bubbles: 'Blasensturm', fire: 'Feueratem', ice: 'Eisatem', lightning: 'Blitzatem' } as Record<string, string>,
+  /** On a grown dragon's card. */
+  wearArmor: 'Rüstung anziehen',
+  takeOffArmor: 'Rüstung ablegen',
+  makeGuard: 'Als Wächter wählen',
+  isGuard: 'Hält Wache am Hort',
+  /** Home caption when the guard keeps an empty hoard (all dragons found and grown). */
+  guards: (name: string) => `${name} hält Wache bei`,
+  toMarket: 'Zu Oma Gischt',
 } as const
 
 /** What each Arena monster says and shows (Parts 18, 19), by monster id. Spoken lines are name-free. */

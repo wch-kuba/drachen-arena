@@ -42,6 +42,14 @@ export const flightPic = (key: string) => pic(`flight/${key}`)
 export const eggPic = (kind: string) => pic(`egg/${kind}`)
 export const shellPic = (kind: string, half: 'top' | 'bottom') => pic(`shell/${kind}-${half}`)
 export const landPic = (land: string) => pic(`land/${land}`)
+/** A grown dragon in an armor step (Part 22), awake (grown idle). Made when the dragon grows, so
+ *  it can be missing: the market sells a step only once its picture exists. */
+export const armorPic = (kind: string, step: number) => pic(`armor/${kind}-step${step}`)
+export const hasArmorArt = (kind: string, step: number) => `armor/${kind}-step${step}` in ALL
+/** The market's painted goods (Part 22): power pictures, breath streams, the anvil, the rock ledge. */
+export const goodsPic = (key: string) => pic(`goods/${key}`)
+/** A thing for the hoard chamber (Part 22). */
+export const lairPic = (id: string) => pic(`lair/${id}`)
 
 /** Every key the app may ask for, so a test can check the art is complete. */
 export const hasPic = (key: string) => key in ALL

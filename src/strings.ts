@@ -77,6 +77,27 @@ export const T = {
   helloDragon: (name: string) => `Hallo, ${name}!`,
   newLand: (land: string) => `Eine neue Grotte ist offen: ${land}`,
   toGrotto: 'Zur Grotte',
+  // Opening a saved game on another device (Part 20)
+  back: 'Zurück',
+  /** First start, under the name field: this device joins a game that already exists. */
+  loginHave: 'Ich habe schon einen Drachenhort',
+  /** Home, at the end of the path, while the game has no login yet. */
+  loginEntry: 'Anmelden',
+  loginTitle: 'Dein Drachenhort',
+  loginLead: 'Frag deine Eltern nach Name und Passwort.',
+  loginName: 'Anmeldename',
+  loginPassword: 'Passwort',
+  loginShow: 'Zeigen',
+  loginHide: 'Verstecken',
+  loginGo: 'Anmelden',
+  loginBusy: 'Einen Moment …',
+  loginProblem: {
+    wrong: 'Das passt nicht. Schau noch einmal genau hin.',
+    wait: 'Zu viele Versuche. Warte ein paar Minuten.',
+    offline: 'Kein Internet. Versuch es später noch einmal.',
+    update: 'Diese App ist zu alt. Aktualisiere sie zuerst.',
+    error: 'Das hat nicht geklappt. Versuch es noch einmal.',
+  },
   dragonCount: (n: number) => (n === 1 ? '1 Drache' : `${n} Drachen`),
   stage: { hatchling: 'Drachenbaby', young: 'Junger Drache', grown: 'Großer Drache' },
   /** The dragon being fed (round summary): "Noch 40 Kristalle, dann wächst Funkel." */

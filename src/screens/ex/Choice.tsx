@@ -9,7 +9,7 @@ import { Feedback, HintFeedback, NextButton, RightFeedback, type Play } from '..
 
 // The choice exercises: Laute with one sound (1, mode A) and Kurz oder lang (4).
 // A wrong option nudges and goes quiet; the rule hint follows. When one option is left,
-// it is pointed out. Nothing is ever taken away.
+// it is pointed out. Each wrong tap costs crystals (Part 21, charged in RoundPlayer).
 
 export function useChoice({ item, attempt: a, submit }: Play, options: string[]) {
   const [wrong, setWrong] = useState<string[]>([])

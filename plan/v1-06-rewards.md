@@ -1,6 +1,6 @@
 # Part 6 – Rewards & worlds
 
-**Goal:** the dragon game around the exercises. Progress is clear and fair: no random loot, nothing taken away.
+**Goal:** the dragon game around the exercises. Progress is clear and fair: no random loot, nothing taken away. (Changed for quizzes on 2026-12-06: a wrong tap costs 2 crystals, see [Part 21](v1-21-quiz-penalty.md).)
 
 ← [Back to plan](../PLAN.md)
 

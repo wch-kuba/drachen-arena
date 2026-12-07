@@ -12,7 +12,7 @@ import { Typed } from './Typed.tsx'
 // get two dots for the plural? The "Zwei Punkte" option carries its dots as two pearls; a right
 // choice sends them arcing onto the vowel, which turns into ä, ö, ü or äu. Then the plural is
 // typed as in the Mehrzahl land. A wrong choice counts as a wrong try (crystals) and gets a
-// hint, never a penalty; with two options the other one is then pointed out.
+// hint and costs crystals (Part 21); with two options the other one is then pointed out.
 
 type Choice = 'yes' | 'no'
 const FLY_MS = 760

@@ -6124,3 +6124,133 @@ button.niche:active .niche-arch {
     transform: rotate(-4deg);
   }
 }
+
+/* ---------- Raten kostet Kristalle (Part 21) ---------- */
+
+/* The loss moment: a wrong tap in a quiz. A coral "−2" rises above the tapped button and holds;
+   the taken crystals jump out of it and tumble down off the screen, gone. Coral, never red,
+   nothing blinks. The hint pane leads with the same line (.feedback-loss). */
+.loss-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  pointer-events: none;
+}
+
+.loss-chip {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.95rem 0.15rem 0.4rem;
+  background: var(--coral);
+  color: var(--ink);
+  border: var(--outline) solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.35);
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translate(-50%, -115%);
+  animation: loss-chip 2000ms var(--ease-out) both;
+}
+
+.loss-chip .gem-pic {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+@keyframes loss-chip {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.6);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -128%) scale(1.08);
+  }
+  26% {
+    transform: translate(-50%, -115%) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -115%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -140%) scale(1);
+  }
+}
+
+/* A taken crystal: popped out of the button, up and aside, then gone past the screen's edge. */
+.losing-gem {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  offset-path: var(--loss-path);
+  offset-rotate: 0deg;
+  /* Fast out, a hang at the top, then faster and faster down: a thrown thing. */
+  animation: loss-fall 1250ms cubic-bezier(0.15, 0.5, 0.85, 0.5) both;
+}
+
+.losing-gem .gem-pic {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes loss-fall {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    transform: scale(0.6) rotate(0deg);
+  }
+  8% {
+    opacity: 1;
+  }
+  18% {
+    transform: scale(1.15) rotate(calc(var(--spin) * 0.15));
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    transform: scale(0.9) rotate(var(--spin));
+  }
+}
+
+/* The hint pane's first line after a wrong tap: what it cost, on its own line (also on a phone). */
+.feedback .feedback-loss {
+  display: block;
+}
+
+.feedback .loss-gem {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.3em;
+  vertical-align: -0.4em;
+}
+
+/* The round summary: what was lost, under what was won. */
+.reward-lost {
+  margin-top: 0.3rem;
+  color: var(--coral);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loss-chip {
+    animation: none !important;
+  }
+
+  .losing-gem {
+    display: none;
+  }
+}

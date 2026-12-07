@@ -27,6 +27,8 @@ interface Props {
   /** Crystals from the items, without the round bonus. */
   crystals: number
   bonus: number
+  /** Crystals taken for wrong taps in quizzes this round (Part 21). */
+  lost?: number
   goal: RewardGoal
   /** Crystals in the goal, 0 … of. */
   filled: number
@@ -48,7 +50,7 @@ const METER = 10
 const RAIN = [6, 58, 24, 86, 40, 72, 14, 94, 50, 32, 80, 66, 20, 44, 10, 62, 36, 90, 54, 28].map((x, i) => ({ x, size: 1.5 + ((i * 7) % 5) * 0.28, delay: 200 + i * 75, coin: i % 3 !== 1 }))
 const ROAR_PITCH = { hatchling: 1.3, young: 1.12, grown: 1 } as const
 
-export function Reward({ score, total, crystals, bonus, goal, filled, of, ready, perfect = false, onAgain, onHome, onReady, trophy }: Props) {
+export function Reward({ score, total, crystals, bonus, lost = 0, goal, filled, of, ready, perfect = false, onAgain, onHome, onReady, trophy }: Props) {
   useEffect(() => play('round'), [])
   const roarAs = 'dragon' in goal ? goal.dragon.stage : 'done' in goal ? goal.done?.stage : undefined
   useEffect(() => {
@@ -92,6 +94,7 @@ export function Reward({ score, total, crystals, bonus, goal, filled, of, ready,
           <GemPic class="inline-gem" /> {T.roundCrystals(crystals + bonus)}
         </p>
         {bonus > 0 && <p class="reward-bonus">{T.roundBonus(bonus)}</p>}
+        {lost > 0 && <p class="reward-lost">{T.roundLost(lost)}</p>}
         {trophy && (
           <p class="reward-trophy">
             <Trophy />

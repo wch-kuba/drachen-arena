@@ -9,7 +9,7 @@ import { Typed } from './Typed.tsx'
 
 // Satzfalle (Arena, Part 18): the monster hid one misspelled word in a short sentence. First the
 // child taps it; then types it right (the typed step, with the sentence on the plaque). A wrong
-// tap counts as a wrong try (crystals, box) and gets a hint, never a penalty; after two the right
+// tap counts as a wrong try (crystals, box), costs crystals (Part 21) and gets a hint; after two the right
 // word gets a gold ring. The sentence is not read aloud: hearing it would point at the word.
 
 const FOUND_MS = 700

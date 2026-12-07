@@ -3,7 +3,7 @@ import { TEST_ITEMS } from '../content/test-items.ts'
 import { crystalsFor, firstTry, miss, revealCount, startAttempt, submit } from './attempt.ts'
 import { check } from './check.ts'
 import { BOX_INTERVAL, MAX_BOX1, pickRound, record } from './leitner.ts'
-import { answer, next, roundCrystals, startRound } from './round.ts'
+import { answer, chargeLoss, next, roundCrystals, startRound } from './round.ts'
 import type { Item, Progress } from './types.ts'
 
 const item = (answer: string, prompt = 'der Hut'): Item => ({
@@ -46,13 +46,13 @@ describe('attempt and hints', () => {
     expect(a.lastWrong).toBe('Hauten')
     a = submit(a, hut, 'Hüte')
     expect(a.done).toBe(true)
-    expect(crystalsFor(a)).toBe(1)
+    expect(crystalsFor(a, hut)).toBe(1)
   })
   it('almost right is not a wrong try', () => {
     let a = submit(startAttempt(), hut, 'hüte')
     expect(a.wrongs).toBe(0)
     a = submit(a, hut, 'Hüte')
-    expect(crystalsFor(a)).toBe(3)
+    expect(crystalsFor(a, hut)).toBe(3)
   })
   it('reveals up to the changed vowel, at most half the word', () => {
     expect(revealCount(item('Hüte'))).toBe(2)
@@ -181,13 +181,53 @@ describe('spoken texts', async () => {
 
 describe('pearl decision (Part 15)', () => {
   it('counts a wrong decision for the crystals but not for the typing hints', () => {
+    const hut: Item = { id: 'x', type: 'umlaut', prompt: 'der Hut', answer: 'Hüte', source: 'seed', active: true }
     let a = miss(startAttempt())
     expect(a.hint).toBe(0)
     expect(a.mistakes).toEqual(['umlaut'])
-    a = submit(a, { id: 'x', type: 'umlaut', prompt: 'der Hut', answer: 'Hüte', source: 'seed', active: true }, 'Hüte')
+    a = submit(a, hut, 'Hüte')
     expect(a.done).toBe(true)
-    expect(crystalsFor(a)).toBe(2)
+    // The wrong tap was charged on its own (Part 21); the typing still pays.
+    expect(crystalsFor(a, hut)).toBe(2)
     expect(firstTry(a)).toBe(false)
+  })
+})
+
+describe('quiz penalty (Part 21)', () => {
+  const ei: Item = { id: 'ei', type: 'laute', prompt: 'ei', answer: 'Zwielaut', source: 'seed', active: true }
+  const hut = item('Hüte')
+
+  it('pays a quiz only when right on the first try', () => {
+    expect(crystalsFor(submit(startAttempt(), ei, 'Zwielaut'), ei)).toBe(3)
+    let a = submit(startAttempt(), ei, 'Umlaut')
+    a = submit(a, ei, 'Zwielaut')
+    expect(crystalsFor(a, ei)).toBe(0)
+    a = submit(submit(submit(startAttempt(), ei, 'Umlaut'), ei, 'Selbstlaut'), ei, 'Zwielaut')
+    expect(crystalsFor(a, ei)).toBe(0)
+  })
+
+  it('charges every wrong tap in a quiz, and nothing in a typed task', () => {
+    let r = startRound([ei, hut])
+    let res = answer(r, 'Umlaut')
+    expect(res.charged).toBe(true)
+    res = answer(res.round, 'Selbstlaut')
+    expect(res.charged).toBe(true)
+    res = answer(res.round, 'Zwielaut')
+    expect(res.charged).toBe(false)
+    expect(res.finished?.crystals).toBe(0)
+    r = next(res.round)
+    res = answer(r, 'Hute')
+    expect(res.charged).toBe(false)
+    res = answer(res.round, 'hüte')
+    expect(res.charged).toBe(false)
+    res = answer(res.round, 'Hüte')
+    expect(res.finished?.crystals).toBe(2)
+  })
+
+  it('counts what was really taken for the summary', () => {
+    const r = chargeLoss(chargeLoss(startRound([ei]), 2), 1)
+    expect(r.lost).toBe(3)
+    expect(startRound([ei]).lost).toBe(0)
   })
 })
 

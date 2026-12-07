@@ -3,11 +3,11 @@
 // iOS only lets audio start inside a tap, so the context is created and resumed on the
 // first touch or key. Effects are on by default; the atmosphere (music + water) is off by default.
 
-export type Sfx = 'right' | 'gem' | 'key' | 'hint' | 'round' | 'wobble' | 'hatch' | 'land' | 'wake' | 'roar' | 'wings' | 'blast' | 'flee' | 'rise' | 'laugh1' | 'laugh2' | 'laugh3' | 'boom' | 'mega' | 'clang'
+export type Sfx = 'right' | 'gem' | 'key' | 'hint' | 'round' | 'wobble' | 'hatch' | 'land' | 'wake' | 'roar' | 'wings' | 'blast' | 'flee' | 'rise' | 'laugh1' | 'laugh2' | 'laugh3' | 'boom' | 'mega' | 'clang' | 'lose'
 type Loop = 'music' | 'grotto'
 
 // The music loop (~25 MB decoded) loads only when the atmosphere is first wanted.
-const ALL: Sfx[] = ['right', 'gem', 'key', 'hint', 'round', 'wobble', 'hatch', 'land', 'wake', 'roar', 'wings', 'blast', 'flee', 'rise', 'laugh1', 'laugh2', 'laugh3', 'boom', 'mega', 'clang']
+const ALL: Sfx[] = ['right', 'gem', 'key', 'hint', 'round', 'wobble', 'hatch', 'land', 'wake', 'roar', 'wings', 'blast', 'flee', 'rise', 'laugh1', 'laugh2', 'laugh3', 'boom', 'mega', 'clang', 'lose']
 const FILE: Partial<Record<Sfx | Loop, string>> = { key: 'key.wav' }
 /** Sounds repeated in quick runs get a small random pitch, so typing doesn't sound mechanical. */
 const VARY: Partial<Record<Sfx, number>> = { key: 0.06, wake: 0.05, roar: 0.04, blast: 0.08, boom: 0.06 }
